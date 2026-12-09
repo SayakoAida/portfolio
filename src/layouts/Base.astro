@@ -9,6 +9,9 @@ import { localizePath, withBase } from "../i18n/ui.js";
 
 const { lang = "en", path = "/", title, description = "", showCta = false } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
+// 仮アドレス（github.io/portfolio）で公開しているあいだは、検索結果に出さない。
+// astro.config.mjs の base を "/" に変えると、自動で外れます。
+const noindex = import.meta.env.BASE_URL.replace(/\/$/, "") !== "";
 const font = (f) => withBase(`/fonts/${f}`);
 ---
 <!doctype html>
@@ -19,6 +22,7 @@ const font = (f) => withBase(`/fonts/${f}`);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en"))} />
     <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja"))} />
     <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en"))} />
