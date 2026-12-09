@@ -6,7 +6,7 @@ const t = useTranslations(lang);
 const prev = getProject(previous);
 const nxt = getProject(next);
 ---
-<section class="other">
+<section class="other" data-reveal>
   <p class="body">{t("common.otherProject")}</p>
   <div class="other__thumbs">
     <a href={projectHref(prev, lang)}><img src={img(prev.thumb ?? prev.hero, 800)} alt={prev.title[lang]} loading="lazy" /></a>

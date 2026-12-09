@@ -1,6 +1,7 @@
 ---
 // 全ページ共通の外枠（head、ナビ、CTA、フッター）
 import "../styles/global.css";
+import "../styles/motion.css";
 import Navbar from "../components/Navbar.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
@@ -14,6 +15,7 @@ const font = (f) => withBase(`/fonts/${f}`);
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -41,5 +43,34 @@ const font = (f) => withBase(`/fonts/${f}`);
     <main><slot /></main>
     {showCta && <Cta lang={lang} />}
     <Footer lang={lang} />
+    <script is:inline>
+      // 見出しを単語ごとに分ける（日本語は文節ごと）
+      const seg = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
+      document.querySelectorAll("[data-words]").forEach((el) => {
+        const walk = (node) => {
+          [...node.childNodes].forEach((child) => {
+            if (child.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              let i = Number(el.dataset.count || 0);
+              for (const { segment } of seg.segment(child.textContent)) {
+                const s = document.createElement("span");
+                s.className = "w";
+                s.style.setProperty("--i", i++);
+                s.textContent = segment;
+                frag.appendChild(s);
+              }
+              el.dataset.count = i;
+              child.replaceWith(frag);
+            } else if (child.nodeType === 1) walk(child);
+          });
+        };
+        walk(el);
+      });
+      // 画面に入ったら表示
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { threshold: 0.2 });
+      document.querySelectorAll("[data-reveal], [data-words]").forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

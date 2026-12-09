@@ -3,7 +3,7 @@
 import { img } from "../../i18n/ui.js";
 const { images } = Astro.props;
 ---
-<section class="pair">
+<section class="pair" data-reveal>
   {images.map((id) => <img src={img(id, 1600)} alt="" loading="lazy" />)}
 </section>
 <style>

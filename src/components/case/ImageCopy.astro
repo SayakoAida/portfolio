@@ -4,7 +4,7 @@
 import { img } from "../../i18n/ui.js";
 const { image, blocks, lang, imageSide = "left" } = Astro.props;
 ---
-<section class={`ic ic--${imageSide}`}>
+<section class={`ic ic--${imageSide}`} data-reveal>
   <img class="ic__img" src={img(image, 1600)} alt="" loading="lazy" />
   <div class={`ic__copy ${blocks.length === 1 ? "ic__copy--bottom" : ""}`}>
     {blocks.map((b) => (

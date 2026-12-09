@@ -5,7 +5,7 @@ const { data, lang } = Astro.props;
 const t = useTranslations(lang);
 const pick = (v) => (typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
 ---
-<section class="info">
+<section class="info" data-reveal>
   <div class="info__panel">
     <p class="body info__bg">{pick(data.background)}</p>
     <div class="info__meta">
