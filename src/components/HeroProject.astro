@@ -1,0 +1,30 @@
+---
+import { useTranslations, img } from "../i18n/ui.js";
+const { lang, left, right, title, href } = Astro.props;
+const t = useTranslations(lang);
+---
+<a class="hero" href={href}>
+  <div class="hero__images">
+    <img src={img(left, 2000)} alt="" />
+    <img src={img(right, 2000)} alt="" />
+  </div>
+  <div class="hero__labels">
+    <span>{t("hero.label")}</span>
+    <span class="hero__title">{title}</span>
+    <span class="hero__view">{t("hero.view")}</span>
+  </div>
+</a>
+
+<style>
+  .hero { position: relative; display: block; height: 100vh; min-height: 560px; overflow: hidden; color: var(--white); }
+  .hero__images { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .hero__images img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .hero:hover .hero__images img { transform: scale(1.03); }
+  .hero__labels { position: absolute; left: var(--pad); right: var(--pad); top: 50%; display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.02em; }
+  .hero__title { text-align: center; }
+  .hero__view { text-align: right; text-transform: none; }
+  @media (max-width: 809px) {
+    .hero__images { grid-template-columns: 1fr; }
+    .hero__images img:last-child { display: none; }
+  }
+</style>

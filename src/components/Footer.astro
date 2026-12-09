@@ -1,0 +1,29 @@
+---
+import { useTranslations } from "../i18n/ui.js";
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__col">
+      <p class="h5">{t("footer.email")}</p>
+      <a class="body-small" href="mailto:sayako.aida@gmail.com">sayako.aida@gmail.com</a>
+    </div>
+    <div class="footer__col">
+      <p class="h5">{t("footer.phone")}</p>
+      <a class="body-small" href="tel:+16477630109">+1 647 763 0109</a>
+    </div>
+  </div>
+  <div class="footer__bottom body-small">
+    <span>© 2026 Sayako Aida</span>
+    <span>{t("footer.made")}</span>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--bg-footer); padding: 60px var(--pad) 24px; }
+  .footer__top { display: flex; justify-content: flex-end; gap: 60px; margin-bottom: 100px; }
+  .footer__col { display: flex; flex-direction: column; gap: 10px; min-width: 160px; }
+  .footer__bottom { display: flex; justify-content: space-between; }
+  @media (max-width: 809px) { .footer__top { justify-content: flex-start; gap: 32px; margin-bottom: 60px; } .footer__col { min-width: 0; } }
+</style>

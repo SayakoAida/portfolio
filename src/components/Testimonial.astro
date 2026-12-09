@@ -1,0 +1,28 @@
+---
+import { img } from "../i18n/ui.js";
+const { item, lang } = Astro.props;
+---
+<article class="testi" style={`background-image:url(${img(item.bg, 1200)})`}>
+  <div class="testi__panel">
+    <p class="testi__title">{item.title[lang]}</p>
+    <p class="testi__body">{item.body[lang]}</p>
+    <div class="testi__footer">
+      <div>
+        <p>{item.name}</p>
+        <p class="testi__role">{item.company}<span>{item.role[lang]}</span></p>
+      </div>
+      <img src={img(item.logo, 400)} alt={item.company} loading="lazy" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .testi { flex: 1; background: var(--bg-darker) center / cover no-repeat; padding: 60px 0; }
+  .testi__panel { background: rgba(250, 246, 240, 0.92); padding: 40px 30px; display: flex; flex-direction: column; gap: 16px; height: 100%; }
+  .testi__title { font-family: var(--font-display); font-weight: 300; font-size: 1.44rem; line-height: 1.1; color: var(--black-60); }
+  .testi__body { font-family: var(--font-body-alt); font-size: 12px; line-height: 1.5; color: var(--black-80); flex: 1; }
+  .testi__footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; font-family: var(--font-body-alt); font-size: 11px; color: var(--black-80); }
+  .testi__footer > div { display: flex; flex-direction: column; gap: 8px; }
+  .testi__role span { margin-left: 8px; }
+  .testi__footer img { max-height: 28px; width: auto; max-width: 110px; object-fit: contain; }
+</style>

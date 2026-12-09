@@ -1,0 +1,60 @@
+# sayakoaida.com 英語と日本語の試作
+
+Framer の今のサイトを元に、Home と Fashion Connect を英語と日本語の両方で作った試作です。
+
+## ページ
+
+| 英語 | 日本語 |
+| --- | --- |
+| / | /ja/ |
+| /works/fashion-connect | /ja/works/fashion-connect |
+
+ほかの作品、Works、About、Contact はまだ移していないので、作品カードは今の Framer サイトにリンクしています。
+
+## どこを編集すればいいか
+
+| 変えたいもの | ファイル |
+| --- | --- |
+| ナビ、ボタン、トップページの文章 | src/i18n/ui.js |
+| 作品一覧（タイトル、年、画像、トップに出すか） | src/data/projects.js |
+| クライアントの声 | src/data/testimonials.js |
+| Fashion Connect の文章と画像 | src/data/case-studies/fashion-connect.js |
+| 色、文字の大きさ | src/styles/global.css |
+| フォントの読み込み | src/layouts/Base.astro |
+
+英語と日本語は同じファイルに `en:` と `ja:` で並べて書いてあるので、片方だけ直し忘れることが起きにくくなっています。
+レイアウトは1つなので、デザインを変えると両方の言語に反映されます。
+
+## 新しい作品を足すとき
+
+1. src/data/projects.js に作品を1行足す
+2. src/data/case-studies/ に文章ファイルを作る（fashion-connect.js をコピーして書き換える）
+3. src/views/works/ にページの組み立てファイルを作る（FashionConnect.astro をコピーして、セクションの並びを作品に合わせる）
+4. src/pages/works/ と src/pages/ja/works/ に、3行だけのページファイルを作る
+5. projects.js でその作品を `ready: true` にする
+
+セクションの部品は src/components/case/ にあります（画像2枚並び、画像と文章、概要など）。
+
+## 手元で見る
+
+Node.js を入れてから、このフォルダで次を実行します。
+
+```
+npm install
+npm run dev
+```
+
+表示された http://localhost:4321 をブラウザで開くと確認できます。
+
+## GitHub Pages で公開する
+
+1. GitHub で新しいリポジトリを作り、このフォルダの中身をアップロードする
+2. リポジトリの Settings > Pages で、Source を「GitHub Actions」にする
+3. main ブランチに変更を送るたびに、自動でビルドされて公開されます
+4. sayakoaida.com で公開するときは、Settings > Pages の Custom domain に入力し、ドメイン側の DNS を GitHub の案内どおりに設定する（Framer から切り替えるのは、全ページの移行が終わってから）
+
+## 本番前にやること
+
+- 画像：今は Framer のサーバーから読み込んでいます。Framer を解約する前に画像を public/images/ に保存し、src/i18n/ui.js の `img()` を書き換えてください
+- フォント：public/fonts/README.txt を参照
+- 日本語訳：すべてたたき台です。自分の言葉に直してください

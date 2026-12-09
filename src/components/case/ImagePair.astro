@@ -1,0 +1,13 @@
+---
+// 画像を2枚並べるセクション
+import { img } from "../../i18n/ui.js";
+const { images } = Astro.props;
+---
+<section class="pair">
+  {images.map((id) => <img src={img(id, 1600)} alt="" loading="lazy" />)}
+</section>
+<style>
+  .pair { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--pad) 30px; }
+  .pair img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 809px) { .pair { grid-template-columns: 1fr; } }
+</style>

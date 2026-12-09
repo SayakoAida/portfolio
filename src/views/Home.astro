@@ -1,0 +1,131 @@
+---
+// トップページの中身。英語版と日本語版の両方がこのファイルを使います。
+import Base from "../layouts/Base.astro";
+import HeroProject from "../components/HeroProject.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Testimonial from "../components/Testimonial.astro";
+import { useTranslations, localizePath, pageHref, img } from "../i18n/ui.js";
+import { featuredProjects, uxProjects, getProject, projectHref } from "../data/projects.js";
+import { testimonials } from "../data/testimonials.js";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const hero = getProject("fashion-connect");
+const spans = [4, 3, 3, 4];
+const count = (n) => `(${String(n).padStart(2, "0")})`;
+---
+<Base
+  lang={lang}
+  path="/"
+  title={lang === "ja" ? "Sayako Aida | グラフィックデザイナー" : "Sayako Aida | Graphic Designer"}
+  description={t("home.intro.lead")}
+  showCta
+>
+  <HeroProject
+    lang={lang}
+    left="BSPCHMs7d6kTvTcn0jqgyoKPy4.webp"
+    right="uzYy9yflRZCBAXxmRJYM7heHPY.webp"
+    title={hero.title[lang]}
+    href={projectHref(hero, lang)}
+  />
+
+  <section class="section intro">
+    <div class="container intro__inner">
+      <h1 class="h2 intro__text">
+        <span>{t("home.intro.lead")}</span>
+        <span class="intro__rest">{t("home.intro.rest")}</span>
+      </h1>
+      <a class="btn" href={pageHref("/about", lang)}>{t("home.intro.button")}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2 class="h3">{t("home.featured")} {count(featuredProjects.length)}</h2>
+      <div class="grid-featured">
+        {featuredProjects.map((p, i) => (
+          <div style={`grid-column: span ${spans[i] ?? 4}`}>
+            <ProjectCard project={p} index={i} lang={lang} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
+      <div class="grid-ux">
+        {uxProjects.map((p, i) => <ProjectCard project={p} index={i} lang={lang} height="489px" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2 class="h3">{t("home.testimonials")} {count(testimonials.length)}</h2>
+      <div class="testimonials">
+        {testimonials.map((item) => <Testimonial item={item} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="h2 quote">{t("home.quote")}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story">
+      <img class="story__portrait" src={img("mc7pCjxZFCcVIaFBvD7ynUgFk7Y.jpg", 1200)} alt="Sayako Aida" loading="lazy" />
+      <div class="story__right">
+        <img class="story__image" src={img("zx24XDyhhbejqKvKO5Wubc8x30.jpg", 2000)} alt="" loading="lazy" />
+        <div class="story__text body">
+          {t("home.story").map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="back-to-top"><a class="link-small" href="#top">{t("common.backToTop")}</a></div>
+</Base>
+
+<style>
+  .intro { min-height: 600px; }
+  .intro__inner { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 70px; min-height: 420px; }
+  .intro__text { width: 50%; }
+  .intro__text span { display: inline; }
+  .intro__rest { color: var(--black-50); }
+  .stack { display: flex; flex-direction: column; gap: 50px; }
+  .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
+  .grid-ux { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .testimonials { display: flex; gap: 20px; }
+  .quote { width: 39%; margin: 0 auto; text-align: center; }
+  :global(html[lang="ja"]) .quote { width: 50%; }
+  .story { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 90px; }
+  .story__portrait { grid-column: span 2; width: 100%; height: 450px; object-fit: cover; }
+  .story__right { grid-column: span 5; display: flex; flex-direction: column; gap: 50px; }
+  .story__image { width: 100%; height: 500px; object-fit: cover; }
+  .story__text { width: 70%; display: flex; flex-direction: column; gap: 1.3em; }
+  .story__text p:first-child { text-indent: 6em; }
+
+  @media (max-width: 1199px) {
+    .intro__text { width: 75%; }
+    .quote { width: 60%; }
+    .story { column-gap: 40px; }
+    .story__text { width: 100%; }
+  }
+  @media (max-width: 809px) {
+    .intro { min-height: 0; }
+    .intro__inner { min-height: 0; gap: 40px; }
+    .intro__text, .quote { width: 100%; }
+    .grid-featured, .grid-ux { grid-template-columns: 1fr; }
+    .grid-featured > div { grid-column: auto !important; }
+    .testimonials { flex-direction: column; }
+    .story { grid-template-columns: 1fr; row-gap: 30px; }
+    .story__portrait, .story__right { grid-column: auto; }
+    .story__portrait { height: 420px; }
+    .story__image { height: 300px; }
+  }
+</style>

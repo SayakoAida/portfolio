@@ -1,0 +1,82 @@
+/* ========== 色と文字（Framer のスタイルと同じ値） ========== */
+:root {
+  --black: rgb(13, 12, 12);
+  --black-80: rgb(51, 51, 51);
+  --black-60: rgb(102, 102, 102);
+  --black-50: rgb(128, 128, 128);
+  --white: #fff;
+  --bg: rgb(252, 249, 245);
+  --bg-darker: rgb(242, 237, 228);
+  --bg-footer: rgb(227, 219, 211);
+  --brown: rgb(71, 38, 15);
+  --brown-hover: rgb(156, 84, 33);
+  --beige: rgb(223, 207, 185);
+  --beige-hover: rgb(199, 170, 133);
+
+  --font-display: "Romie", "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "PP Neue Montreal Text", "Helvetica Neue", Arial, sans-serif;
+  --font-body-alt: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+
+  --pad: 30px;
+  --section: 90px;
+}
+
+/* 日本語ページでは、日本語の文字だけ Noto フォントで表示 */
+html[lang="ja"] {
+  --font-display: "Romie", "Noto Serif JP", serif;
+  --font-body: "PP Neue Montreal Text", "Noto Sans JP", sans-serif;
+  --font-body-alt: "PP Neue Montreal", "Noto Sans JP", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--black); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
+
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: 50px; line-height: 1.17; }
+.h3 { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
+.h5 { font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; line-height: 1.1; }
+.h6 { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; line-height: 1.4; letter-spacing: 0.01em; }
+.body { font-size: 14px; line-height: 1.3; font-weight: 350; color: var(--black-80); }
+.body-bold { font-family: var(--font-body-alt); font-size: 14px; line-height: 1.3; letter-spacing: 0.04em; color: var(--black); }
+.body-small { font-family: var(--font-body-alt); font-size: 12px; line-height: 1.5; letter-spacing: 0.05em; color: var(--black-80); }
+html[lang="ja"] .body { line-height: 1.8; }
+html[lang="ja"] .h2 { line-height: 1.4; font-size: 42px; }
+html[lang="ja"] .h3 { font-size: 34px; }
+/* 日本語の改行を文節単位にして、行末の1文字だけの改行を防ぐ */
+html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
+
+/* ========== 共通レイアウト ========== */
+.section { padding: var(--section) var(--pad); }
+.container { max-width: 1440px; margin: 0 auto; width: 100%; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 4px; font-size: 0.91rem; line-height: 1; background: var(--brown); color: var(--white); transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.02em; }
+.btn:hover { background: var(--brown-hover); }
+.btn--beige { background: var(--beige); color: var(--black); text-transform: none; }
+.btn--beige:hover { background: var(--beige-hover); }
+.link-small { font-size: 0.8rem; color: var(--black); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.link-small:hover { border-color: currentColor; }
+
+.back-to-top { display: flex; justify-content: center; padding: 0 var(--pad) var(--section); }
+
+/* ========== タブレット ========== */
+@media (max-width: 1199px) {
+  .h2 { font-size: 40px; }
+  .h3 { font-size: 32px; }
+  .body { font-size: 12px; }
+  .body-bold { font-size: 13px; }
+  .body-small { font-size: 10px; }
+}
+
+/* ========== スマホ ========== */
+@media (max-width: 809px) {
+  html[lang="ja"] .h2 { font-size: 28px; }
+  html[lang="ja"] .h3 { font-size: 22px; }
+  :root { --pad: 16px; --section: 60px; }
+  .h2 { font-size: 32px; }
+  .h3 { font-size: 22px; }
+  .body { font-size: 13px; }
+  .body-bold, .body-small { font-size: 11px; }
+}

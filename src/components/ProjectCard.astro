@@ -1,0 +1,23 @@
+---
+import { img } from "../i18n/ui.js";
+import { projectHref } from "../data/projects.js";
+const { project, index, lang, height = "460px" } = Astro.props;
+const num = `(${String(index + 1).padStart(2, "0")})`;
+---
+<a class="card" href={projectHref(project, lang)} style={`--h:${height}`}>
+  <div class="card__img"><img src={img(project.hero, 1600)} alt={project.title[lang]} loading="lazy" /></div>
+  <div class="card__meta body-small">
+    <span class="card__num">{num}</span>
+    <span class="card__title">{project.title[lang]}</span>
+    <span class="card__date">{project.date}</span>
+  </div>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .card__img { height: var(--h); overflow: hidden; background: var(--bg-darker); }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .card__img img { transform: scale(1.03); }
+  .card__meta { display: grid; grid-template-columns: 100px 1fr auto; color: var(--black); font-size: 11px; }
+  @media (max-width: 809px) { .card__img { height: 300px; } .card__meta { grid-template-columns: 48px 1fr auto; } }
+</style>

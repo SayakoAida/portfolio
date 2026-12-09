@@ -1,0 +1,11 @@
+---
+import { img } from "../../i18n/ui.js";
+const { image, mobile, alt = "" } = Astro.props;
+---
+<picture class="case-hero">
+  {mobile && <source media="(max-width: 809px)" srcset={img(mobile, 1200)} />}
+  <img src={img(image, 2400)} alt={alt} />
+</picture>
+<style>
+  .case-hero img { width: 100%; height: 100vh; min-height: 560px; object-fit: cover; }
+</style>

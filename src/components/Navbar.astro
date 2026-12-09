@@ -1,0 +1,40 @@
+---
+import { useTranslations, localizePath, pageHref, img } from "../i18n/ui.js";
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+---
+<header class="nav">
+  <a class="nav__logo" href={localizePath("/", lang)}>
+    <img src={img("NCWILcnMRMSimEkstIBdm3IlkG0.png", 200)} alt="" width="20" height="20" />
+    <span>Sayako Aida</span>
+  </a>
+  <nav class="nav__links">
+    <a href={pageHref("/works", lang)}>{t("nav.works")}</a>
+    <a href={pageHref("/about", lang)}>{t("nav.about")}</a>
+    <a href="https://www.sayakoaida.me/" target="_blank" rel="noopener">{t("nav.personal")}</a>
+  </nav>
+  <div class="nav__right">
+    <div class="nav__lang" aria-label="Language">
+      <a href={localizePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+      <span>/</span>
+      <a href={localizePath(path, "ja")} aria-current={lang === "ja" ? "true" : undefined}>JA</a>
+    </div>
+    <a class="nav__cta" href={pageHref("/contact", lang)}>{t("nav.contact")}</a>
+  </div>
+</header>
+
+<style>
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px var(--pad); color: var(--white); font-size: 1rem; }
+  .nav__logo { display: flex; align-items: center; gap: 8px; }
+  .nav__links { display: flex; gap: 28px; }
+  .nav__right { display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+  .nav__lang { display: flex; gap: 6px; font-size: 0.85rem; opacity: 0.7; }
+  .nav__lang a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+  .nav a { transition: opacity 0.2s; }
+  .nav a:hover { opacity: 0.6; }
+  @media (max-width: 809px) {
+    .nav { grid-template-columns: 1fr auto; font-size: 0.9rem; }
+    .nav__links { display: none; }
+    .nav__cta { display: none; }
+  }
+</style>

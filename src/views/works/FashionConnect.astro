@@ -1,0 +1,27 @@
+---
+// Fashion Connect のケーススタディ。英語版と日本語版の両方がこのファイルを使います。
+// 文章を変えたいときは src/data/case-studies/fashion-connect.js を編集します。
+import Base from "../../layouts/Base.astro";
+import CaseHero from "../../components/case/CaseHero.astro";
+import Info from "../../components/case/Info.astro";
+import Label from "../../components/case/Label.astro";
+import ImagePair from "../../components/case/ImagePair.astro";
+import ImageCopy from "../../components/case/ImageCopy.astro";
+import OtherProjects from "../../components/case/OtherProjects.astro";
+import { useTranslations } from "../../i18n/ui.js";
+import data from "../../data/case-studies/fashion-connect.js";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="/works/fashion-connect" title={`${data.title} | Sayako Aida`} description={data.background[lang]}>
+  <CaseHero image={data.hero} mobile={data.heroMobile} alt={data.title} />
+  <Info data={data} lang={lang} />
+  <Label text={data.moodBoard.label[lang]} />
+  <ImagePair images={data.moodBoard.images} />
+  <ImageCopy image={data.research.image} blocks={data.research.blocks} lang={lang} imageSide="left" />
+  <ImagePair images={data.gallery} />
+  <ImageCopy image={data.results.image} blocks={[data.results]} lang={lang} imageSide="right" />
+  <OtherProjects previous={data.previous} next={data.next} lang={lang} />
+  <div class="back-to-top"><a class="link-small" href="#top">{t("common.backToTop")}</a></div>
+</Base>
