@@ -35,7 +35,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
         <span>{t("home.intro.lead")}</span>
         <span class="intro__rest">{t("home.intro.rest")}</span>
       </h1>
-      <a class="btn" href={pageHref("/about", lang)}>{t("home.intro.button")}</a>
     </div>
   </section>
 
@@ -93,7 +92,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
 <style>
   .intro { min-height: 600px; }
-  .intro__inner { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 70px; min-height: 420px; }
+  .intro__inner { display: flex; flex-direction: column; align-items: flex-start; }
   .intro__text { width: 50%; }
   .intro__text span { display: inline; }
   .intro__rest { color: var(--black-50); }
