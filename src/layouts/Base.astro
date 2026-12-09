@@ -26,10 +26,11 @@ const font = (f) => withBase(`/fonts/${f}`);
     <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en"))} />
     <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja"))} />
     <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en"))} />
-    {/* フォント：見出しの Romie は public/fonts/ のファイルを使用。本文の Host Grotesk は Google Fonts から読み込み */}
+    {/* フォント：見出しの Romie は public/fonts/ のファイルを使用。本文の Host Grotesk は Google Fonts から読み込み。本文の数字（0から9）だけは Manrope（public/fonts/Manrope-Digits.woff2）で表示 */}
     <style set:html={`
       @font-face { font-family: "Romie"; src: url("${font("Romie-Regular.woff2")}") format("woff2"); font-weight: 400; font-display: swap; }
       @font-face { font-family: "Romie"; src: url("${font("Romie-Light.woff2")}") format("woff2"); font-weight: 300; font-display: swap; }
+      @font-face { font-family: "Manrope Digits"; src: url("${font("Manrope-Digits.woff2")}") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0030-0039; }
     `} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

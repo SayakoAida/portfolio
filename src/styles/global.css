@@ -14,8 +14,8 @@
   --beige-hover: rgb(199, 170, 133);
 
   --font-display: "Romie", "Cormorant Garamond", "Times New Roman", serif;
-  /* 英語の飾り文字（Romie）以外は、すべて Host Grotesk（Google Fonts の無料フォント） */
-  --font-body: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  /* 英語の飾り文字（Romie）以外は、すべて Host Grotesk（Google Fonts の無料フォント）。数字だけ Manrope */
+  --font-body: "Manrope Digits", "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body-alt: var(--font-body);
 
   --pad: 30px;
@@ -26,7 +26,7 @@
 html[lang="ja"] {
   /* 英語の文字は英語のフォントで、日本語の文字だけ Noto で表示する（Noto は必ず最後に置く） */
   --font-display: "Romie", "Cormorant Garamond", "Times New Roman", "Noto Serif JP", serif;
-  --font-body: "Host Grotesk", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+  --font-body: "Manrope Digits", "Host Grotesk", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
   --font-body-alt: var(--font-body);
 }
 
