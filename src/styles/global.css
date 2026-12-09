@@ -15,7 +15,7 @@
 
   --font-display: "Romie", "Cormorant Garamond", "Times New Roman", serif;
   /* 英語の飾り文字（Romie）以外は、すべて PP Neue Montreal Text Book */
-  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", sans-serif;
+  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
   --font-body-alt: var(--font-body);
 
   --pad: 30px;
@@ -24,8 +24,9 @@
 
 /* 日本語ページでは、日本語の文字だけ Noto フォントで表示 */
 html[lang="ja"] {
-  --font-display: "Romie", "Noto Serif JP", serif;
-  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", "Noto Sans JP", sans-serif;
+  /* 英語の文字は英語のフォントで、日本語の文字だけ Noto で表示する（Noto は必ず最後に置く） */
+  --font-display: "Romie", "Cormorant Garamond", "Times New Roman", "Noto Serif JP", serif;
+  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", "PP Neue Montreal", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
   --font-body-alt: var(--font-body);
 }
 
