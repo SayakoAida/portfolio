@@ -14,8 +14,9 @@
   --beige-hover: rgb(199, 170, 133);
 
   --font-display: "Romie", "Cormorant Garamond", "Times New Roman", serif;
-  --font-body: "PP Neue Montreal Text", "Helvetica Neue", Arial, sans-serif;
-  --font-body-alt: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  /* 英語の飾り文字（Romie）以外は、すべて PP Neue Montreal Text Book */
+  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", sans-serif;
+  --font-body-alt: var(--font-body);
 
   --pad: 30px;
   --section: 90px;
@@ -24,8 +25,8 @@
 /* 日本語ページでは、日本語の文字だけ Noto フォントで表示 */
 html[lang="ja"] {
   --font-display: "Romie", "Noto Serif JP", serif;
-  --font-body: "PP Neue Montreal Text", "Noto Sans JP", sans-serif;
-  --font-body-alt: "PP Neue Montreal", "Noto Sans JP", sans-serif;
+  --font-body: "PP Neue Montreal Text Book", "PP Neue Montreal Text", "Noto Sans JP", sans-serif;
+  --font-body-alt: var(--font-body);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

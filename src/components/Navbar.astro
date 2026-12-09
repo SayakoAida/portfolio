@@ -25,16 +25,16 @@ const t = useTranslations(lang);
 
 <style>
   /* 白い文字に「除外（exclusion）」をかけて、下の画像や背景に合わせて色が反転して見えるようにしています（Framer と同じ設定） */
-  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; mix-blend-mode: exclusion; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px var(--pad); color: var(--white); font-size: 1rem; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; mix-blend-mode: exclusion; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px var(--pad); color: #fff; font-family: var(--font-body); font-size: 18px; font-weight: 350; line-height: 18px; }
   .nav__logo { display: flex; align-items: center; gap: 8px; }
   .nav__links { display: flex; gap: 28px; }
   .nav__right { display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
-  .nav__lang { display: flex; gap: 6px; font-size: 0.85rem; opacity: 0.7; }
+  .nav__lang { display: flex; gap: 6px; opacity: 0.7; }
   .nav__lang a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
   .nav a { transition: opacity 0.2s; }
   .nav a:hover { opacity: 0.6; }
   @media (max-width: 809px) {
-    .nav { grid-template-columns: 1fr auto; font-size: 0.9rem; }
+    .nav { grid-template-columns: 1fr auto; }
     .nav__links { display: none; }
     .nav__cta { display: none; }
   }
