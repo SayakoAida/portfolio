@@ -47,6 +47,16 @@ const font = (f) => withBase(`/fonts/${f}`);
     <main><slot /></main>
     {showCta && <Cta lang={lang} />}
     <Footer lang={lang} />
+    <script>
+      // なめらかなスクロール（Framer の Smooth Scroll と同じ役割）。動きを減らす設定の人には使いません
+      import Lenis from "lenis";
+      import "lenis/dist/lenis.css";
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const lenis = new Lenis({ lerp: 0.1, anchors: true });
+        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    </script>
     <script is:inline>
       // 文字を単語ごとに分ける（Framer の「word」と同じく、スペースで区切る）
       document.querySelectorAll("[data-words]").forEach((el) => {
