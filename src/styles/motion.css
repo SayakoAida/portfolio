@@ -5,7 +5,7 @@
    ・data-reveal="zoom"     1.05倍からフェードインしながら元の大きさへ
    ・data-words             単語ごとに、ぼかし10px・10px下から浮かび上がる
        --stagger  単語と単語の間隔（紹介文 0.02s、引用 0.05s）
-   ・.hero-drop             トップ画像の文字が1つずつ上から降りてくる（0.2s から 0.1s ずつずらす）
+   ・.hero-drop             トップ画像が表示されたあと、文字が1つずつ上から降りてくる（0.2s から 0.1s ずつずらす）
    JavaScript が動かない環境や、動きを減らす設定の人には、最初から全部表示されます。 */
 
 :root {
@@ -40,13 +40,14 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 
 /* トップ画像の文字：1つずつ 0.1秒ずらして、上 50px から 0.4秒で降りてくる */
 @keyframes drop-in { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
-.hero-drop > * { animation: drop-in 0.4s var(--ease-appear) both; }
+.js .hero-drop > * { opacity: 0; }
+.js .is-in .hero-drop > * { animation-name: drop-in; animation-duration: 0.4s; animation-timing-function: var(--ease-appear); animation-fill-mode: both; }
 .hero-drop > :nth-child(1) { animation-delay: 0.2s; }
 .hero-drop > :nth-child(2) { animation-delay: 0.3s; }
 .hero-drop > :nth-child(3) { animation-delay: 0.4s; }
 .hero-drop > :nth-child(4) { animation-delay: 0.5s; }
 
 @media (prefers-reduced-motion: reduce) {
-  body, .hero-drop > * { animation: none; }
+  body, .hero-drop > * { animation: none !important; opacity: 1 !important; }
   .js [data-reveal], .js [data-words] .w { opacity: 1; transform: none; filter: none; transition: none; }
 }
