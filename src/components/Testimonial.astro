@@ -1,15 +1,15 @@
 ---
-import { img } from "../i18n/ui.js";
+import { img, tr } from "../i18n/ui.js";
 const { item, lang } = Astro.props;
 ---
 <article class="testi" data-reveal="zoom" style={`background-image:url(${img(item.bg, 1200)})`}>
   <div class="testi__panel">
-    <p class="testi__title">{item.title[lang]}</p>
-    <p class="testi__body">{item.body[lang]}</p>
+    <p class="testi__title">{tr(item.title, lang)}</p>
+    <p class="testi__body">{tr(item.body, lang)}</p>
     <div class="testi__footer">
       <div>
         <p>{item.name}</p>
-        <p class="testi__role">{item.company}<span>{item.role[lang]}</span></p>
+        <p class="testi__role">{item.company}<span>{tr(item.role, lang)}</span></p>
       </div>
       <img src={img(item.logo, 400)} alt={item.company} loading="lazy" />
     </div>

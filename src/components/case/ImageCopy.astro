@@ -1,7 +1,7 @@
 ---
 // 片側に画像、反対側に文章のセクション。imageSide="left" か "right"
 // blocks が2つ以上あると上下に振り分け、1つだけなら下にそろえます。
-import { img } from "../../i18n/ui.js";
+import { img, tr } from "../../i18n/ui.js";
 const { image, blocks, lang, imageSide = "left" } = Astro.props;
 ---
 <section class={`ic ic--${imageSide}`} data-reveal>
@@ -9,8 +9,8 @@ const { image, blocks, lang, imageSide = "left" } = Astro.props;
   <div class={`ic__copy ${blocks.length === 1 ? "ic__copy--bottom" : ""}`}>
     {blocks.map((b) => (
       <div class="ic__block">
-        <h3 class="h6">{b.heading[lang]}</h3>
-        <p class="body">{b.body[lang]}</p>
+        <h3 class="h6">{tr(b.heading, lang)}</h3>
+        <p class="body">{tr(b.body, lang)}</p>
       </div>
     ))}
   </div>

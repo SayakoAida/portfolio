@@ -8,16 +8,16 @@ import Label from "../../components/case/Label.astro";
 import ImagePair from "../../components/case/ImagePair.astro";
 import ImageCopy from "../../components/case/ImageCopy.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
-import { useTranslations } from "../../i18n/ui.js";
+import { useTranslations, tr } from "../../i18n/ui.js";
 import data from "../../data/case-studies/fashion-connect.js";
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<Base lang={lang} path="/works/fashion-connect" title={`${data.title} | Sayako Aida`} description={data.background[lang]}>
+<Base lang={lang} path="/works/fashion-connect" title={`${data.title} | Sayako Aida`} description={tr(data.background, lang)}>
   <CaseHero image={data.hero} mobile={data.heroMobile} alt={data.title} />
   <Info data={data} lang={lang} />
-  <Label text={data.moodBoard.label[lang]} />
+  <Label text={tr(data.moodBoard.label, lang)} />
   <ImagePair images={data.moodBoard.images} />
   <ImageCopy image={data.research.image} blocks={data.research.blocks} lang={lang} imageSide="left" />
   <ImagePair images={data.gallery} />

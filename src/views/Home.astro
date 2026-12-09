@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import HeroProject from "../components/HeroProject.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Testimonial from "../components/Testimonial.astro";
-import { useTranslations, localizePath, pageHref, img } from "../i18n/ui.js";
+import { useTranslations, localizePath, pageHref, img, tr } from "../i18n/ui.js";
 import { featuredProjects, uxProjects, getProject, projectHref } from "../data/projects.js";
 import { testimonials } from "../data/testimonials.js";
 
@@ -17,7 +17,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 <Base
   lang={lang}
   path="/"
-  title={lang === "ja" ? "Sayako Aida | グラフィックデザイナー" : "Sayako Aida | Graphic Designer"}
+  title="Sayako Aida | Graphic Designer"
   description={t("home.intro.lead")}
   showCta
 >
@@ -25,7 +25,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     lang={lang}
     front="BSPCHMs7d6kTvTcn0jqgyoKPy4.webp"
     back="uzYy9yflRZCBAXxmRJYM7heHPY.webp"
-    title={hero.title[lang]}
+    title={tr(hero.title, lang)}
     href={projectHref(hero, lang)}
   />
 
@@ -102,7 +102,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .grid-ux { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .testimonials { display: flex; gap: 20px; }
   .quote { width: 39%; margin: 0 auto; text-align: center; }
-  :global(html[lang="ja"]) .quote { width: 50%; }
   .story { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 90px; }
   .story__portrait { grid-column: span 2; width: 100%; height: 450px; object-fit: cover; }
   .story__right { grid-column: span 5; display: flex; flex-direction: column; gap: 50px; }

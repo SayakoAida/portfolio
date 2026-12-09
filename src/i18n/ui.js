@@ -42,44 +42,23 @@ export const ui = {
     "case.team": "Team",
   },
 
+  // 日本語版は英語版の複製です。日本語にするのは本文の文章だけで、
+  // ここに書いていないもの（見出し、ナビ、ボタンなど）は自動で英語版と同じになります。
   ja: {
-    "nav.works": "作品",
-    "nav.about": "プロフィール",
-    "nav.personal": "個人サイト",
-    "nav.contact": "お問い合わせ",
-
-    "hero.label": "注目のプロジェクト",
-    "hero.view": "プロジェクトを見る",
-
-    "home.intro.lead": "グラフィックデザイナーとして6年以上の経験があります。",
-    "home.intro.rest":
-      "ブランドの見た目とふるまいがひとつにそろい、人との意味のあるつながりを生むブランド体験をつくることを大切にしています。",
-    "home.intro.button": "プロフィール",
-    "home.featured": "クライアントワーク",
-    "home.ux": "UXコンセプトワーク",
-    "home.testimonials": "クライアントの声",
-    "home.quote": "東京からトロントへ。好奇心が私を動かし、今も動かし続けています。",
     "home.story": [
       "東京のデザインスタジオで数年間働くうちに、日本を外側から見てみたいと思うようになりました。1年間、フリーランスと夜のバーテンダーで資金を貯め、移住への一歩を踏み出しました。",
       "トロントでの暮らしは、人、文化、デザインについての考え方を大きく変えてくれました。世界でもっとも多様な都市のひとつで暮らすことで視野が広がり、仕事でも私生活でも、自分が大切にしている価値観に気づくことができました。",
       "日本の見え方も変わりました。中にいたころよりも、ここからのほうが日本をよく理解できていると感じることも多く、その良さを改めて実感しています。",
       "私にとって意味のあるデザインは、共感と観察、そして異なる視点を本気で理解しようとする気持ちから始まります。",
     ],
-
-    "common.backToTop": "トップへ戻る",
-    "common.otherProject": "ほかの作品",
-
-    "cta.title": "まずはお気軽にご相談ください。",
-    "cta.button": "お問い合わせ",
-
-    "footer.email": "メール",
-    "footer.phone": "電話",
-    "footer.made": "@Toronto/Made in Japan",
-
-    "case.contribution": "担当",
-    "case.team": "チーム",
   },
 };
+
+// { en: "...", ja: "..." } の形の値から、その言語の文を取り出す。ja がなければ英語を使う
+export function tr(value, lang) {
+  if (value && typeof value === "object" && !Array.isArray(value)) return value[lang] ?? value.en;
+  return value;
+}
 
 export function useTranslations(lang) {
   return (key) => ui[lang]?.[key] ?? ui.en[key];

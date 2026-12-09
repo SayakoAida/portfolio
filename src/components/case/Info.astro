@@ -1,9 +1,9 @@
 ---
 // 概要セクション（左にプロジェクト説明と情報、右に画像）
-import { useTranslations, img } from "../../i18n/ui.js";
+import { useTranslations, img, tr } from "../../i18n/ui.js";
 const { data, lang } = Astro.props;
 const t = useTranslations(lang);
-const pick = (v) => (typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
+const pick = (v) => tr(v, lang);
 ---
 <section class="info" data-reveal>
   <div class="info__panel">
