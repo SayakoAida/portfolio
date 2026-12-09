@@ -1,3 +1,2 @@
-ここに Romie と PP Neue Montreal のフォントファイル（.woff2）を置きます。
-ファイル名は src/layouts/Base.astro の @font-face に書いてある名前に合わせてください。
-有料フォントなので、公開リポジトリに置いてよいかライセンスを確認してください。
+見出しの Romie（Light と Regular）を Web 用の形式（.woff2）にして置いています。
+本文の Host Grotesk は Google Fonts から読み込んでいるので、ここには置いていません。
