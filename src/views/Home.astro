@@ -31,7 +31,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section intro">
     <div class="container intro__inner">
-      <h1 class="h2 intro__text" data-words>
+      <h1 class="h2 intro__text" data-words style="--stagger: 0.02s">
         <span>{t("home.intro.lead")}</span>
         <span class="intro__rest">{t("home.intro.rest")}</span>
       </h1>
@@ -41,8 +41,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3" data-words>{t("home.featured")} {count(featuredProjects.length)}</h2>
-      <div class="grid-featured">
+      <h2 class="h3">{t("home.featured")} {count(featuredProjects.length)}</h2>
+      <div class="grid-featured" data-reveal>
         {featuredProjects.map((p, i) => (
           <div style={`grid-column: span ${spans[i] ?? 4}`}>
             <ProjectCard project={p} index={i} lang={lang} />
@@ -54,8 +54,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3" data-words>{t("home.ux")} {count(uxProjects.length)}</h2>
-      <div class="grid-ux">
+      <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
+      <div class="grid-ux" data-reveal>
         {uxProjects.map((p, i) => <ProjectCard project={p} index={i} lang={lang} height="489px" />)}
       </div>
     </div>
@@ -63,7 +63,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3" data-words>{t("home.testimonials")} {count(testimonials.length)}</h2>
+      <h2 class="h3">{t("home.testimonials")} {count(testimonials.length)}</h2>
       <div class="testimonials">
         {testimonials.map((item) => <Testimonial item={item} lang={lang} />)}
       </div>
@@ -72,7 +72,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container">
-      <p class="h2 quote" data-words>{t("home.quote")}</p>
+      <p class="h2 quote" data-words style="--stagger: 0.05s">{t("home.quote")}</p>
     </div>
   </section>
 
@@ -81,7 +81,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
       <img class="story__portrait" data-reveal src={img("mc7pCjxZFCcVIaFBvD7ynUgFk7Y.jpg", 1200)} alt="Sayako Aida" loading="lazy" />
       <div class="story__right">
         <img class="story__image" data-reveal src={img("zx24XDyhhbejqKvKO5Wubc8x30.jpg", 2000)} alt="" loading="lazy" />
-        <div class="story__text body" data-reveal>
+        <div class="story__text body">
           {t("home.story").map((para) => <p>{para}</p>)}
         </div>
       </div>

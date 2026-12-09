@@ -1,26 +1,52 @@
 /* ========== アニメーション ==========
-   Framer のサイトについていた動きを再現しています。
-   ・ページを開いたときにふわっと表示
-   ・スクロールして画面に入ったら、画像やセクションがフェードイン（data-reveal）
-   ・ズームしながら出てくるもの（data-reveal="zoom"）
-   ・見出しが単語ごとに下から出てくる（data-words）
-   ・トップの大きな画像の文字が上から降りてくる
+   Framer のサイトの設定値（時間、遅れ、イージング、ぼかし、移動量）をそのまま再現しています。
+   ・data-reveal            画面に半分入ったらフェードイン
+       --dur  かかる時間（標準 1s）   --delay  遅れ（標準 0.1s）
+   ・data-reveal="zoom"     1.05倍からフェードインしながら元の大きさへ
+   ・data-words             単語ごとに、ぼかし10px・10px下から浮かび上がる
+       --stagger  単語と単語の間隔（紹介文 0.02s、引用 0.05s）
+   ・.hero-drop             トップ画像の文字が1つずつ上から降りてくる（0.2s から 0.1s ずつずらす）
    JavaScript が動かない環境や、動きを減らす設定の人には、最初から全部表示されます。 */
 
-@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
-body { animation: page-in 0.6s cubic-bezier(0.27, 0, 0.51, 1) both; }
+:root {
+  --ease-appear: cubic-bezier(0.44, 0, 0, 1);
+  --ease-text: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-page: cubic-bezier(0.27, 0, 0.51, 1);
+}
 
-.js [data-reveal] { opacity: 0; transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+/* ページを開いたとき：0.2秒でフェードイン */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+body { animation: page-in 0.2s var(--ease-page) both; }
+
+/* 画面に入ったらフェードイン */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--dur, 1s) var(--ease-appear) var(--delay, 0.1s),
+              transform var(--dur, 1s) var(--ease-appear) var(--delay, 0.1s);
+}
 .js [data-reveal="zoom"] { transform: scale(1.05); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
-.js [data-words] .w { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: calc(var(--i) * 40ms); white-space: pre-wrap; }
-.js [data-words].is-in .w { opacity: 1; transform: none; }
+/* 単語ごとに浮かび上がる文字 */
+.js [data-words] .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(10px);
+  transition: opacity 0.8s var(--ease-text), transform 0.8s var(--ease-text), filter 0.8s var(--ease-text);
+  transition-delay: calc(var(--i) * var(--stagger, 0.02s));
+}
+.js [data-words].is-in .w { opacity: 1; transform: none; filter: none; }
 
+/* トップ画像の文字：1つずつ 0.1秒ずらして、上 50px から 0.4秒で降りてくる */
 @keyframes drop-in { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
-.hero-drop { animation: drop-in 1s cubic-bezier(.2,.7,.2,1) 0.2s both; }
+.hero-drop > * { animation: drop-in 0.4s var(--ease-appear) both; }
+.hero-drop > :nth-child(1) { animation-delay: 0.2s; }
+.hero-drop > :nth-child(2) { animation-delay: 0.3s; }
+.hero-drop > :nth-child(3) { animation-delay: 0.4s; }
+.hero-drop > :nth-child(4) { animation-delay: 0.5s; }
 
 @media (prefers-reduced-motion: reduce) {
-  body, .hero-drop { animation: none; }
-  .js [data-reveal], .js [data-words] .w { opacity: 1; transform: none; transition: none; }
+  body, .hero-drop > * { animation: none; }
+  .js [data-reveal], .js [data-words] .w { opacity: 1; transform: none; filter: none; transition: none; }
 }

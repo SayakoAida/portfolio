@@ -4,8 +4,8 @@ import { projectHref } from "../data/projects.js";
 const { project, index, lang, height = "460px" } = Astro.props;
 const num = `(${String(index + 1).padStart(2, "0")})`;
 ---
-<a class="card" data-reveal href={projectHref(project, lang)} style={`--h:${height}`}>
-  <div class="card__img"><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" /></div>
+<a class="card" href={projectHref(project, lang)} style={`--h:${height}`}>
+  <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" /></div>
   <div class="card__meta body-small">
     <span class="card__num">{num}</span>
     <span class="card__title">{tr(project.title, lang)}</span>

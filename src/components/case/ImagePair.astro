@@ -3,8 +3,8 @@
 import { img } from "../../i18n/ui.js";
 const { images } = Astro.props;
 ---
-<section class="pair" data-reveal>
-  {images.map((id) => <img src={img(id, 1600)} alt="" loading="lazy" />)}
+<section class="pair">
+  {images.map((id) => <img src={img(id, 1600)} alt="" loading="lazy" data-reveal style="--dur: 0.8s" />)}
 </section>
 <style>
   .pair { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--pad) 30px; }

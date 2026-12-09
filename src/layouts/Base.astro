@@ -48,33 +48,37 @@ const font = (f) => withBase(`/fonts/${f}`);
     {showCta && <Cta lang={lang} />}
     <Footer lang={lang} />
     <script is:inline>
-      // 見出しを単語ごとに分ける（日本語は文節ごと）
-      const seg = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
+      // 文字を単語ごとに分ける（Framer の「word」と同じく、スペースで区切る）
       document.querySelectorAll("[data-words]").forEach((el) => {
+        let i = 0;
         const walk = (node) => {
           [...node.childNodes].forEach((child) => {
             if (child.nodeType === 3) {
               const frag = document.createDocumentFragment();
-              let i = Number(el.dataset.count || 0);
-              for (const { segment } of seg.segment(child.textContent)) {
+              child.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
                 const s = document.createElement("span");
                 s.className = "w";
                 s.style.setProperty("--i", i++);
-                s.textContent = segment;
+                s.textContent = part;
                 frag.appendChild(s);
-              }
-              el.dataset.count = i;
+              });
               child.replaceWith(frag);
             } else if (child.nodeType === 1) walk(child);
           });
         };
         walk(el);
       });
-      // 画面に入ったら表示
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-      }, { threshold: 0.2 });
-      document.querySelectorAll("[data-reveal], [data-words]").forEach((el) => io.observe(el));
+      // 要素が半分見えたら表示（Framer の「50%」と同じ）。画面より大きい要素は、画面の半分が埋まった時点で表示
+      const show = (el) => {
+        const ratio = Math.min(0.5, (window.innerHeight * 0.5) / Math.max(1, el.offsetHeight));
+        const io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { el.classList.add("is-in"); io.disconnect(); }
+        }, { threshold: ratio });
+        io.observe(el);
+      };
+      document.querySelectorAll("[data-reveal], [data-words]").forEach(show);
     </script>
   </body>
 </html>

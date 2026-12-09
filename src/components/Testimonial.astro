@@ -2,7 +2,7 @@
 import { img, tr } from "../i18n/ui.js";
 const { item, lang } = Astro.props;
 ---
-<article class="testi" data-reveal="zoom" style={`background-image:url(${img(item.bg, 1200)})`}>
+<article class="testi" style={`background-image:url(${img(item.bg, 1200)})`}>
   <div class="testi__panel">
     <p class="testi__title">{tr(item.title, lang)}</p>
     <p class="testi__body">{tr(item.body, lang)}</p>

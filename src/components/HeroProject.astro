@@ -5,7 +5,7 @@ import { useTranslations, img } from "../i18n/ui.js";
 const { lang, front, back, title, date = "", href } = Astro.props;
 const t = useTranslations(lang);
 ---
-<a class="hero" href={href}>
+<a class="hero" href={href} data-reveal="zoom" style="--dur: 0.8s">
   <img class="hero__back" src={img(back, 2400)} alt="" />
   <img class="hero__front" src={img(front, 2400)} alt={title} />
   <div class="hero__labels hero-drop">
