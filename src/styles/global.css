@@ -31,7 +31,9 @@ html[lang="ja"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Framer と同じ基準の文字サイズ（rem の元）。デスクトップ18px、タブレットとスマホ17px */
+html { scroll-behavior: smooth; font-size: 18px; }
+@media (max-width: 1439.98px) { html { font-size: 17px; } }
 /* 背景色は html と body の両方に指定する。body だけだと、ナビの「除外」が何もない背景の上で効かなくなるため */
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--black); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
@@ -63,8 +65,8 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
 
 .back-to-top { display: flex; justify-content: center; padding: 0 var(--pad) var(--section); }
 
-/* ========== タブレット ========== */
-@media (max-width: 1199px) {
+/* ========== タブレット（Framer と同じく1440px未満） ========== */
+@media (max-width: 1439.98px) {
   .h2 { font-size: 40px; }
   .h3 { font-size: 32px; }
   .body { font-size: 12px; }
@@ -77,6 +79,7 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
   :root { --pad: 16px; --section: 60px; }
   .h2 { font-size: 32px; }
   .h3 { font-size: 22px; }
-  .body { font-size: 13px; }
-  .body-bold, .body-small { font-size: 11px; }
+  .body { font-size: 11px; }
+  .body-bold { font-size: 11px; }
+  .body-small { font-size: 10px; }
 }

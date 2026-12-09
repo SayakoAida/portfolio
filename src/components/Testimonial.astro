@@ -5,8 +5,8 @@ const { item, lang } = Astro.props;
 <article class="testi" style={`background-image:url(${img(item.bg, 1200)})`}>
   <div class="testi__panel">
     <p class="testi__title">{tr(item.title, lang)}</p>
-    <p class="testi__body">{tr(item.body, lang)}</p>
-    <div class="testi__footer">
+    <p class="testi__body body">{tr(item.body, lang)}</p>
+    <div class="testi__footer body">
       <div>
         <p>{item.name}</p>
         <p class="testi__role">{item.company}<span>{tr(item.role, lang)}</span></p>
@@ -19,9 +19,9 @@ const { item, lang } = Astro.props;
 <style>
   .testi { flex: 1; background: var(--bg-darker) center / cover no-repeat; padding: 60px 0; }
   .testi__panel { color: var(--brown); background: rgba(250, 246, 240, 0.92); padding: 40px 30px; display: flex; flex-direction: column; gap: 16px; height: 100%; }
-  .testi__title { font-family: var(--font-display); font-weight: 300; font-size: 26px; line-height: 29px; letter-spacing: 0; color: var(--brown); }
-  .testi__body { font-family: var(--font-body-alt); font-size: 12px; line-height: 1.5; color: var(--brown); flex: 1; }
-  .testi__footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; font-family: var(--font-body-alt); font-size: 11px; color: var(--brown); }
+  .testi__title { font-family: var(--font-display); font-weight: 300; font-size: 1.44rem; line-height: 1.1; letter-spacing: 0; color: var(--brown); }
+  .testi__body { color: var(--brown); flex: 1; }
+  .testi__footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; color: var(--brown); }
   .testi__footer > div { display: flex; flex-direction: column; gap: 8px; }
   .testi__role span { margin-left: 8px; }
   .testi__footer img { max-height: 28px; width: auto; max-width: 110px; object-fit: contain; }
