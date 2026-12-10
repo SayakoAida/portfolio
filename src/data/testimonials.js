@@ -10,7 +10,7 @@ export const testimonials = [
     title: { en: "From Strategy to Execution." },
     body: {
       en: "Sayako has been instrumental in shaping our entire brand identity, from strategy to execution. She has created stunning digital assets and a clear, cohesive direction that reflects our vision. Her creativity, attention to detail, and professionalism set a new standard for our brand.",
-      ja: "Sayakoさんは、戦略から実行まで、私たちのブランドアイデンティティ全体を形づくるうえで欠かせない存在でした。私たちのビジョンを映した美しいデジタル素材と、明確で一貫した方向性をつくってくれました。その創造力、細部へのこだわり、プロ意識は、私たちのブランドの新しい基準になっています。",
+      ja: "戦略から実行まで、私たちのブランドアイデンティティ全体を形づくるうえで欠かせない存在でした。私たちのビジョンを反映した、魅力的なデジタルコンテンツを制作するとともに、ブランド全体に一貫性のある明確な方向性を示してくれました。彼女の豊かな創造性、細部へのこだわり、そしてプロフェッショナルな姿勢は、私たちのブランドの新しい基準になっています。",
     },
   },
   {
