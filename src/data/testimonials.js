@@ -22,7 +22,7 @@ export const testimonials = [
     title: { en: "Thoughtful design, translated with care." },
     body: {
       en: "Sayako is such a pleasure to work with. She has a real gift for understanding our youth-focused audiences and translated that into thoughtful and creative designs.",
-      ja: "Sayakoさんとの仕事はいつも心地よいものでした。若い世代という私たちのオーディエンスを理解する力に優れていて、それを思慮深く創造的なデザインへと落とし込んでくれました。",
+      ja: "一緒に仕事をしていてとても心地よい方です。若い世代の感覚やニーズをよく理解し、それを的確に捉えた、アイデアあふれるデザインを形にしてくれます。",
     },
   },
   {
