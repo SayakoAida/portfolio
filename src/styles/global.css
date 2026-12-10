@@ -13,9 +13,9 @@
   --beige: rgb(223, 207, 185);
   --beige-hover: rgb(199, 170, 133);
 
-  /* すべての文字を Self Modern に（Web ライセンス購入済み） */
-  --font-display: "Self Modern", "Times New Roman", serif;
-  --font-body: "Self Modern", "Times New Roman", serif;
+  --font-display: "Romie", "Cormorant Garamond", "Times New Roman", serif;
+  /* 英語の飾り文字（Romie）以外は、すべて Manrope（Google Fonts の無料フォント） */
+  --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
   --font-body-alt: var(--font-body);
 
   --pad: 30px;
@@ -25,8 +25,8 @@
 /* 日本語ページでは、日本語の文字だけ Noto フォントで表示 */
 html[lang="ja"] {
   /* 英語の文字は英語のフォントで、日本語の文字だけ Noto で表示する（Noto は必ず最後に置く） */
-  --font-display: "Self Modern", "Times New Roman", "Noto Serif JP", serif;
-  --font-body: "Self Modern", "Times New Roman", "Noto Serif JP", serif;
+  --font-display: "Romie", "Cormorant Garamond", "Times New Roman", "Noto Serif JP", serif;
+  --font-body: "Manrope", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
   --font-body-alt: var(--font-body);
 }
 

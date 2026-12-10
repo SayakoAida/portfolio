@@ -1,2 +1,2 @@
-サイトの文字はすべて Self Modern（Regular と Italic、Web ライセンス購入済み）です。
-日本語の文字だけ Google Fonts の Noto Serif JP を使っています。
+見出しの Romie（Light と Regular）を Web 用の形式（.woff2）にして置いています。
+本文の Manrope は Google Fonts から読み込んでいるので、ここには置いていません。

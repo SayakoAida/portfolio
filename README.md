@@ -56,5 +56,5 @@ npm run dev
 ## 本番前にやること
 
 - 画像：今は Framer のサーバーから読み込んでいます。Framer を解約する前に画像を public/images/ に保存し、src/i18n/ui.js の `img()` を書き換えてください
-- フォント：サイトの文字はすべて Self Modern（public/fonts/ に同梱、Web ライセンス購入済み）。日本語の文字だけ Noto Serif JP（Google Fonts）
+- フォント：見出しと名前は Romie（public/fonts/ に同梱）。本文は Manrope（Google Fonts の無料フォント）
 - 日本語訳：すべてたたき台です。自分の言葉に直してください
