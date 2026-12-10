@@ -34,7 +34,7 @@ export const testimonials = [
     title: { en: "A Collaborative Spirit." },
     body: {
       en: "Sayako’s work at FanInk consistently impressed me. She combines a sharp design eye with technical skill and a collaborative spirit, producing visuals that were both original and strategically effective.",
-      ja: "FanInkでのSayakoさんの仕事には、いつも感心させられました。鋭いデザインの目と技術力、そしてチームで取り組む姿勢をあわせ持ち、独創的でありながら戦略的にも効果のあるビジュアルを生み出していました。",
+      ja: "Fan InkでのSayakoさんの仕事には、いつも感心させられていました。優れたデザインセンスと確かな技術力を持ち、周囲と協力しながら、独創性と戦略性を兼ね備えたビジュアルを生み出してくれました。",
     },
   },
 ];
