@@ -31,10 +31,11 @@ html[lang="ja"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* 右側のスクロールバーを見えなくする（スクロール自体はこれまでどおりできる） */
-html { scrollbar-width: none; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
-body { overflow-x: hidden; }
+/* 右側のスクロールバーを見えなくする（スクロール自体はこれまでどおりできる）。
+   Safari ではページ全体のスクロールバーを消せないので、ページ本体を .scroller の中でスクロールさせている */
+html, body { height: 100%; overflow: hidden; }
+.scroller { height: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroller::-webkit-scrollbar { display: none; width: 0; height: 0; }
 /* Framer と同じ基準の文字サイズ（rem の元）。デスクトップ18px、タブレットとスマホ17px */
 html { scroll-behavior: smooth; font-size: 18px; }
 @media (max-width: 1439.98px) { html { font-size: 17px; } }

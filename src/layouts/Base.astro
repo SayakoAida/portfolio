@@ -39,17 +39,23 @@ const font = (f) => withBase(`/fonts/${f}`);
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
     )}
   </head>
-  <body id="top">
+  <body>
     <Navbar lang={lang} path={path} />
-    <main><slot /></main>
-    {showCta && <Cta lang={lang} />}
-    <Footer lang={lang} />
+    {/* ページ本体はこの枠の中でスクロールする（Safari でもスクロールバーを出さないため） */}
+    <div class="scroller">
+      <div class="scroller__content" id="top">
+        <main><slot /></main>
+        {showCta && <Cta lang={lang} />}
+        <Footer lang={lang} />
+      </div>
+    </div>
     <script>
       // なめらかなスクロール（Framer の Smooth Scroll と同じ役割）。動きを減らす設定の人には使いません
       import Lenis from "lenis";
       import "lenis/dist/lenis.css";
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const lenis = new Lenis({ lerp: 0.1, anchors: true });
+        const wrapper = document.querySelector(".scroller");
+        const lenis = new Lenis({ wrapper, content: wrapper.firstElementChild, lerp: 0.1, anchors: true });
         const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
