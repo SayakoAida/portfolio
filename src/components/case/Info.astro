@@ -35,8 +35,9 @@ const pick = (v) => tr(v, lang);
   .info { display: grid; grid-template-columns: 1fr 1fr; padding: 30px var(--pad) 30px; }
   .info__panel { background: var(--bg-darker); padding: 60px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; }
   .info__bg { width: 80%; max-width: 670px; text-indent: 6em; }
-  .info__meta { display: flex; gap: 40px; width: 80%; max-width: 670px; }
-  .info__col { display: flex; flex-direction: column; gap: 10px; }
+  /* 項目は途中で改行しない。入りきらないときは列ごと次の行へ回す */
+  .info__meta { display: flex; flex-wrap: wrap; gap: 24px 40px; width: 100%; max-width: 670px; }
+  .info__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }
   .info__col:first-child { gap: 20px; }
   .info__small { display: flex; flex-direction: column; gap: 6px; }
   .info__img { width: 100%; height: 100%; object-fit: cover; }
