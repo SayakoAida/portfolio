@@ -29,7 +29,8 @@ const { lang, path } = Astro.props;
   .nav__mark { justify-self: start; display: flex; }
   .nav__mark img { width: 24px; height: auto; }
   .nav__name { justify-self: center; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
-  .nav__right { justify-self: end; display: flex; align-items: center; gap: 23px; }
+  /* メニューは小さめの大文字（12px）。名前の Romie を引き立てるため */
+  .nav__right { justify-self: end; display: flex; align-items: center; gap: 23px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
   .nav__links { display: flex; gap: 23px; }
   .nav__lang { display: flex; gap: 6px; opacity: 0.7; }
   .nav__lang a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
