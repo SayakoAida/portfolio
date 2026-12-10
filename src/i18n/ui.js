@@ -21,10 +21,11 @@ export const ui = {
     "home.testimonials": "Testimonials",
     "home.quote": "From Tokyo to Toronto, curiosity moved me, and it still does",
     "home.story": [
-      "I spent years at a design studio in Tokyo. Over time, I grew curious about seeing Japan from the outside. After a year of freelancing, bartending at night, and saving, I started my relocation journey.",
-      "Toronto has since shaped how I think about people, culture, and design. Living in one of the world's most diverse cities broadened my perspective and helped me understand my own values, both personally and professionally.",
-      "It also changed how I see Japan. In many ways, I understand it better from here than I ever did from within, and I've come to appreciate it more and more.",
-      "For me, meaningful design begins with empathy, observation, and a genuine desire to understand different perspectives.",
+      "While working at a design studio in Tokyo, I became interested in creative scenes overseas, particularly the intersection of fashion, music, art, and graphic design, as well as bold art direction. Wanting to broaden my perspective, I spent a year saving money before moving abroad.",
+      "After a short study program in London, I moved to Toronto. Working with people from diverse backgrounds deepened my understanding of different cultures and broadened my perspective on design.",
+      "I had always been drawn to bringing a brand's identity and story to life through visual design. In Toronto, my interests expanded to include design that solves problems, streamlines processes, and improves how organizations and services operate.",
+      "Living abroad gave me a new perspective on Japanese culture and design.",
+      "Today, I believe meaningful design begins with understanding people and their circumstances. Through empathy, observation, and openness to different perspectives, I aim to create thoughtful and meaningful design.",
     ],
 
     "common.backToTop": "Back to Top",
