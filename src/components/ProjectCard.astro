@@ -5,11 +5,11 @@ const { project, index, lang, height = "460px" } = Astro.props;
 const title = tr(project.title, lang);
 const num = `(${String(index + 1).padStart(2, "0")})`;
 ---
-<a class="card" href={projectHref(project, lang)} style={`--h:${height}`}>
+<a class="card roll-host" href={projectHref(project, lang)} style={`--h:${height}`}>
   <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" style={project.crop ? `transform: scale(${project.crop})` : undefined} /></div>
   <div class="card__meta body">
     <span class="card__num">{num}</span>
-    <span class="card__title"><span data-scramble>{title}</span></span>
+    <span class="card__title"><span class="roll"><span>{title}</span><span aria-hidden="true">{title}</span></span></span>
     <span class="card__date">{project.date}</span>
   </div>
 </a>
@@ -18,21 +18,8 @@ const num = `(${String(index + 1).padStart(2, "0")})`;
   .card { display: flex; flex-direction: column; gap: 10px; }
   .card__img { height: var(--h); overflow: hidden; background: var(--bg-darker); }
   .card__img img { width: 100%; height: 100%; object-fit: cover; }
-  /* カーソルを乗せると、タイトルがメニューと同じスクランブルで動く（画像は動かさない。動きの中身は src/scripts/scramble.js） */
-  .card__title { display: block; overflow: hidden; white-space: nowrap; }
-  [data-scramble] { display: inline-block; white-space: pre; }
+  /* カーソルを乗せると、タイトル全体が上へくるっと送られる（メニューと同じ動き。中身は motion.css の .roll。画像は動かさない） */
+  .card__title { display: block; white-space: nowrap; }
   .card__meta { display: grid; grid-template-columns: 100px 1fr auto; color: var(--black); }
   @media (max-width: 809px) { .card__img { height: 300px; } .card__meta { grid-template-columns: 48px 1fr auto; } }
 </style>
-
-<script>
-  import { scramble, prepare } from "../scripts/scramble.js";
-  document.fonts.ready.then(() => {
-    document.querySelectorAll(".card").forEach((card) => {
-      const el = card.querySelector(".card__title [data-scramble]");
-      if (!el) return;
-      prepare(el);
-      card.addEventListener("mouseenter", () => scramble(el));
-    });
-  });
-</script>

@@ -27,6 +27,14 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 .js [data-reveal="zoom"] { transform: scale(1.05); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* くるっと送られる文字（メニューと作品タイルのタイトル）
+   .roll-host にカーソルを乗せると、中の .roll の文字全体が上へ送られ、同じ文字が下から出てくる（0.55秒） */
+.roll { display: inline-block; position: relative; overflow: hidden; vertical-align: top; }
+.roll > span { display: block; transition: transform 0.55s cubic-bezier(.65,0,.25,1); }
+.roll > span + span { position: absolute; left: 0; top: 100%; }
+.roll-host:hover .roll > span, .roll-host:focus-visible .roll > span { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } .roll-host:hover .roll > span { transform: none; } }
+
 /* 単語ごとに浮かび上がる文字 */
 .js [data-words] .w {
   display: inline-block;
