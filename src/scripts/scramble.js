@@ -40,3 +40,71 @@ export function prepare(el) {
   el.style.width = "";
   el.style.width = Math.ceil(el.getBoundingClientRect().width) + "px";
 }
+
+// ─────────────────────────────────────────────
+// なめらかなスクランブル（本文の [[ ]] 部分用）
+// ・数字は 1 から 9 のどれかがランダムに出て、最後に正しい数字になる（6+ なら最後に 6）
+// ・文字は同じ単語の中の文字がランダムに出る（years なら y e a r s のどれか）
+// ・+ や記号、スペースは動かさない
+// ・入れ替わるたびに、少し上から、ぼけた状態から、ふわっと出てくる。切り替えは最初は速く、だんだんゆっくりになって落ち着く
+// ・1文字ずつ枠の幅を最終の文字に合わせて固定するので、横にがたつかない
+const DIGITS = "123456789";
+const lerp = (a, b, t) => a + (b - a) * t;
+const pick = (pool, not) => { const p = pool.filter((c) => c !== not); return p.length ? p[Math.floor(Math.random() * p.length)] : not; };
+
+export function prepareSmooth(el) {
+  const text = el.textContent.trim();
+  el.dataset.text = text;
+  el.setAttribute("aria-label", text);
+  el.style.width = "";
+  el.textContent = "";
+  const words = text.split(" ");
+  el._slots = [];
+  words.forEach((word, wi) => {
+    if (wi) el.append(" ");
+    const letters = [...word].filter((c) => /\p{L}/u.test(c));
+    [...word].forEach((c) => {
+      const s = document.createElement("span");
+      s.className = "sc";
+      s.textContent = c;
+      el.append(s);
+      const pool = /\d/.test(c) ? [...DIGITS] : /\p{L}/u.test(c) ? letters : null;
+      el._slots.push({ s, c, pool });
+    });
+  });
+  // 正しい文字で幅を測って固定
+  el._slots.forEach((o) => { o.s.style.width = o.s.getBoundingClientRect().width + "px"; });
+  // 動く前から、正しい文字が一瞬見えてしまわないよう、ランダムな状態にしておく
+  if (!reduceMotion) el._slots.forEach((o) => { if (o.pool) o.s.textContent = pick(o.pool, o.c); });
+}
+
+export function smoothScramble(el, delay = 0) {
+  if (!el._slots) return;
+  (el._timers || []).forEach(clearTimeout);
+  el._timers = [];
+  const slots = el._slots.filter((o) => o.pool);
+  if (reduceMotion) { slots.forEach((o) => { o.s.textContent = o.c; }); return; }
+  const n = slots.length;
+  const D = 1500 + n * 60;   // 全体の時間
+  slots.forEach((o, i) => {
+    const lockAt = D * (0.5 + 0.5 * (i / Math.max(1, n - 1)));   // 左から順に落ち着く
+    let t = 0;
+    const swap = (ch, dur) => {
+      o.s.textContent = ch;
+      o.s.animate(
+        [{ opacity: 0.25, filter: "blur(4px)", transform: "translateY(-0.18em)" }, { opacity: 1, filter: "blur(0)", transform: "none" }],
+        { duration: dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+    };
+    const step = () => {
+      const p = Math.min(1, t / lockAt);
+      const gap = lerp(70, 260, p * p);   // だんだんゆっくりに
+      if (t + gap >= lockAt) {
+        el._timers.push(setTimeout(() => swap(o.c, 700), lockAt - t));   // 最後は長めにふわっと落ち着く
+        return;
+      }
+      el._timers.push(setTimeout(() => { swap(pick(o.pool, o.s.textContent), gap * 1.6); t += gap; step(); }, gap));
+    };
+    el._timers.push(setTimeout(step, delay));
+  });
+}
