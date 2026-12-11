@@ -20,7 +20,7 @@ const t = useTranslations(lang);
           <p class="about__list">{t("about.clients")}</p>
         </div>
       </div>
-      <div class="about__image fade-in">
+      <div class="about__image" data-reveal>
         <img src={img("YD9eXnXx2rKn9GY9nt5jbthos.webp", 2500)} alt="" />
       </div>
     </div>
@@ -50,12 +50,12 @@ const t = useTranslations(lang);
   .about__quote { width: 50%; text-align: center; color: var(--black); }
 
   /* ページを開いたときの動き（Framer：文章は50px下から、写真はその場で、0.8秒でふわっと出る） */
-  /* ページを開いたときに、ぼかしが取れながらゆっくりふわっと入ってくる */
+  /* ページを開いたときに、文章はぼかしが取れながらゆっくりふわっと入ってくる。
+     画像は Home の作品画像と同じフェードイン（data-reveal：1秒、0.1秒遅れ） */
   .js .rise { opacity: 0; transform: translateY(18px); filter: blur(8px); animation: about-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
   .js .about__clients.rise { animation-delay: 0.5s; }
-  .js .fade-in { opacity: 0; transform: scale(1.04); filter: blur(6px); animation: about-rise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   @keyframes about-rise { to { opacity: 1; transform: none; filter: none; } }
-  @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { animation: none; opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .rise { animation: none; opacity: 1; transform: none; filter: none; } }
   @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { opacity: 1; transform: none; animation: none; } }
 
   /* タブレット：縦に並べて中央寄せ。文章の幅は70%、写真は横幅いっぱいで元の比率 */
