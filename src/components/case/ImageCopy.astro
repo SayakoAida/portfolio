@@ -9,7 +9,7 @@ const { image, blocks, lang, imageSide = "left" } = Astro.props;
   <div class={`ic__copy ${blocks.length === 1 ? "ic__copy--bottom" : ""}`}>
     {blocks.map((b) => (
       <div class="ic__block">
-        <h3 class="h6">{tr(b.heading, lang)}</h3>
+        <h3 class="h6" data-words style="--stagger: 0.05s">{tr(b.heading, lang)}</h3>
         <p class="body">{tr(b.body, lang)}</p>
       </div>
     ))}

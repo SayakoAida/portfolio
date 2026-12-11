@@ -9,16 +9,16 @@ const { lang, path } = Astro.props;
   </a>
   <div class="nav__right">
     <nav class="nav__links">
-      <a href={pageHref("/works", lang)} data-scramble>Works</a>
-      <a href={pageHref("/about", lang)} data-scramble>About</a>
-      <a href="https://www.sayakoaida.me/" target="_blank" rel="noopener" data-scramble>Personal Website</a>
+      <a href={pageHref("/works", lang)}>Works</a>
+      <a href={pageHref("/about", lang)}>About</a>
+      <a href="https://www.sayakoaida.me/" target="_blank" rel="noopener">Personal Website</a>
     </nav>
     <div class="nav__lang" aria-label="Language">
       <a href={localizePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>EN</a>
       <span>/</span>
       <a href={localizePath(path, "ja")} aria-current={lang === "ja" ? "true" : undefined}>JA</a>
     </div>
-    <a class="nav__cta" href={pageHref("/contact", lang)} data-scramble>Get in touch</a>
+    <a class="nav__cta" href={pageHref("/contact", lang)}>Get in touch</a>
   </div>
 </header>
 
@@ -44,16 +44,3 @@ const { lang, path } = Astro.props;
   }
 </style>
 
-<script>
-  // メニューのスクランブル（動きの中身は src/scripts/scramble.js）。ページを開いたときと、カーソルを乗せたときに動く
-  import { scramble, prepare } from "../scripts/scramble.js";
-  const items = [...document.querySelectorAll(".nav [data-scramble]")];
-  // フォントの読み込みが終わってから幅を測って固定し、動きを始める
-  document.fonts.ready.then(() => {
-    items.forEach((el, i) => {
-      prepare(el);
-      scramble(el, 200 + i * 90);
-      el.addEventListener("mouseenter", () => scramble(el));
-    });
-  });
-</script>

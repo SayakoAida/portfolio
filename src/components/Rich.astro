@@ -1,7 +1,0 @@
----
-// 文章の中の [[ ]] で囲んだ部分を、メニューと同じスクランブルで動かす
-// 例：「Graphic Designer with [[6+ years]] of experience.」
-const { text = "" } = Astro.props;
-const parts = String(text).split(/\[\[(.+?)\]\]/);
----
-{parts.map((p, i) => (i % 2 ? <span data-scramble>{p}</span> : p))}

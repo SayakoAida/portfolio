@@ -4,8 +4,7 @@ import Base from "../layouts/Base.astro";
 import HeroProject from "../components/HeroProject.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Testimonial from "../components/Testimonial.astro";
-import Rich from "../components/Rich.astro";
-import { useTranslations, localizePath, pageHref, img, tr, plain } from "../i18n/ui.js";
+import { useTranslations, localizePath, pageHref, img, tr } from "../i18n/ui.js";
 import { featuredProjects, uxProjects, getProject, projectHref } from "../data/projects.js";
 import { testimonials } from "../data/testimonials.js";
 
@@ -13,15 +12,13 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const hero = getProject("fashion-connect");
 const spans = [4, 3, 3, 4];
-// 「Client Works」だけメニューと同じスクランブルで動かす
-const [featuredPre, featuredPost = ""] = t("home.featured").split("Client Works");
 const count = (n) => `(${String(n).padStart(2, "0")})`;
 ---
 <Base
   lang={lang}
   path="/"
   title="Sayako Aida | Graphic Designer"
-  description={plain(t("home.intro.lead"))}
+  description={t("home.intro.lead")}
   showCta
 >
   <HeroProject
@@ -35,7 +32,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   <section class="section intro">
     <div class="container intro__inner">
       <h1 class="h2 intro__text" data-words style="--stagger: 0.02s">
-        <span><Rich text={t("home.intro.lead")} /></span>{" "}
+        <span>{t("home.intro.lead")}</span>{" "}
         <span class="intro__rest">{t("home.intro.rest")}</span>
       </h1>
     </div>
@@ -43,7 +40,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3">{featuredPre}<span data-shuffle>Client Works</span>{featuredPost} {count(featuredProjects.length)}</h2>
+      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.featured")} {count(featuredProjects.length)}</h2>
       <div class="grid-featured" data-reveal>
         {featuredProjects.map((p, i) => (
           <div style={`grid-column: span ${spans[i] ?? 4}`}>
@@ -56,7 +53,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
+      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.ux")} {count(uxProjects.length)}</h2>
       <div class="grid-ux" data-reveal>
         {uxProjects.map((p, i) => <ProjectCard project={p} index={i} lang={lang} height="489px" />)}
       </div>
@@ -65,7 +62,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack stack--testi">
-      <h2 class="h3">{t("home.testimonials")} {count(testimonials.length)}</h2>
+      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.testimonials")} {count(testimonials.length)}</h2>
       <div class="testimonials">
         {testimonials.map((item) => <Testimonial item={item} lang={lang} />)}
       </div>

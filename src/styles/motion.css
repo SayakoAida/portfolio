@@ -4,7 +4,7 @@
        --dur  かかる時間（標準 1s）   --delay  遅れ（標準 0.1s）
    ・data-reveal="zoom"     1.05倍からフェードインしながら元の大きさへ
    ・data-words             単語ごとに、ぼかし10px・10px下から浮かび上がる
-       --stagger  単語と単語の間隔（紹介文 0.02s、引用 0.05s）
+       --stagger  単語と単語の間隔（紹介文 0.02s、引用と見出し 0.05s）
    ・.hero-drop             ページを開いたときに、トップ画像の文字が1つずつ上から滑り込む（0.2s から 0.1s ずつずらす、枠の外は隠す）
    JavaScript が動かない環境や、動きを減らす設定の人には、最初から全部表示されます。 */
 
@@ -26,11 +26,6 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 }
 .js [data-reveal="zoom"] { transform: scale(1.05); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-
-/* スクランブルする文字（メニューと本文の [[ ]] 部分）。動いている間に幅が変わらないよう、最終の幅で固定する */
-[data-scramble], [data-shuffle] { display: inline-block; white-space: pre; }
-/* なめらかな版は1文字ずつの枠。幅は最終の文字に合わせて固定し、入れ替わる文字は枠の中央に置く */
-[data-scramble] .sc { display: inline-block; text-align: center; }
 
 /* 単語ごとに浮かび上がる文字 */
 .js [data-words] .w {

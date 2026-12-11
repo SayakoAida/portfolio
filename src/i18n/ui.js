@@ -90,5 +90,3 @@ export function img(id, width = 2000) {
   return `https://framerusercontent.com/images/${id}?scale-down-to=${width}`;
 }
 
-// [[ ]] の印を外した文字（ページの説明文など、動かさない場所で使う）
-export const plain = (s) => String(s).replace(/\[\[(.+?)\]\]/g, "$1");
