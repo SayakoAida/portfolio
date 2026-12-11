@@ -102,7 +102,7 @@ const font = (f) => withBase(`/fonts/${f}`);
     </script>
     <script>
       // 本文中の [[ ]] で囲んだ部分のスクランブル（なめらかな版。動きの中身は src/scripts/scramble.js）
-      // 文章が浮かび上がるのと同時に動き始め、カーソルを乗せたときにも動く
+      // 文章が浮かび上がるのと同時に（見出しなどは画面に入ったときに）動き始め、カーソルを乗せたときにも動く
       import { smoothScramble, prepareSmooth } from "../scripts/scramble.js";
       const parts = [...document.querySelectorAll("main [data-scramble], footer [data-scramble]")];
       document.fonts.ready.then(() => {
@@ -115,7 +115,13 @@ const font = (f) => withBase(`/fonts/${f}`);
             const stagger = parseFloat(getComputedStyle(box || el).getPropertyValue("--stagger")) || 0.02;
             smoothScramble(el, i * stagger * 1000 + 100);
           };
-          if (!box || box.classList.contains("is-in")) { go(); return; }
+          if (box && box.classList.contains("is-in")) { go(); return; }
+          if (!box) {
+            // 見出しなど、浮かび上がる動きのない場所では、画面に半分入ったときに動く
+            const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.5 });
+            io.observe(el);
+            return;
+          }
           const mo = new MutationObserver(() => { if (box.classList.contains("is-in")) { mo.disconnect(); go(); } });
           mo.observe(box, { attributes: true, attributeFilter: ["class"] });
         });

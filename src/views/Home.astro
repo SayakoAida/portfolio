@@ -41,7 +41,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3">{t("home.featured")} {count(featuredProjects.length)}</h2>
+      <h2 class="h3">{t("home.featured")} (<span data-scramble>{String(featuredProjects.length).padStart(2, "0")}</span>)</h2>
       <div class="grid-featured" data-reveal>
         {featuredProjects.map((p, i) => (
           <div style={`grid-column: span ${spans[i] ?? 4}`}>
