@@ -2,6 +2,7 @@
 // 全ページ共通の外枠（head、ナビ、CTA、フッター）
 import "../styles/global.css";
 import "../styles/motion.css";
+import BottomBlur from "../components/BottomBlur.astro";
 import Navbar from "../components/Navbar.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
@@ -49,6 +50,7 @@ const font = (f) => withBase(`/fonts/${f}`);
         <Footer lang={lang} />
       </div>
     </div>
+    <BottomBlur />
     <script>
       // なめらかなスクロール（Framer の Smooth Scroll と同じ役割）。動きを減らす設定の人には使いません
       import Lenis from "lenis";
