@@ -2,7 +2,7 @@
 import { img } from "../../i18n/ui.js";
 const { image, mobile, alt = "" } = Astro.props;
 ---
-<picture class="case-hero">
+<picture class="case-hero" data-no-blur>
   {mobile && <source media="(max-width: 809px)" srcset={img(mobile, 1200)} />}
   <img src={img(image, 2400)} alt={alt} />
 </picture>

@@ -2,6 +2,7 @@
 // 画面の下のふちだけ、下へ行くほど強くぼける帯（photographer.framer.wiki のような「プログレッシブブラー」）
 // ぼかしの強さが違う層を重ね、それぞれを少しずつずらした帯の形で切り抜いて、なめらかに強くなるように見せる
 // ページのいちばん下（フッター）まで来たら消えて、文字の邪魔をしない
+// 一番上の画面いっぱいの画像（data-no-blur の付いたもの）に重なっている間も出さない
 const blurs = [0.5, 1, 2, 4, 8, 16];
 const step = 100 / (blurs.length + 2);
 const mask = (i) => {
@@ -20,15 +21,20 @@ const mask = (i) => {
   /* ぼかしの強さは層ごとに上の style に直接書いている（CSS の圧縮で片方が消えるのを避けるため） */
   .bblur { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; z-index: 5; pointer-events: none; transition: opacity 0.4s; }
   .bblur > div { position: absolute; inset: 0; mask-image: var(--m); -webkit-mask-image: var(--m); }
-  .bblur.is-end { opacity: 0; }
+  .bblur.is-end, .bblur.is-off { opacity: 0; }
   @media (max-width: 809px) { .bblur { height: 80px; } }
 </style>
 
 <script>
-  // ページの最後の 200px まで来たら消す
+  // ページの最後の 200px まで来たら消す。一番上の画像にぼかしの帯が重なっている間も消す
   const el = document.querySelector(".bblur");
   const sc = document.querySelector(".scroller");
-  const check = () => el.classList.toggle("is-end", sc.scrollTop + sc.clientHeight > sc.scrollHeight - 200);
+  const heroes = [...document.querySelectorAll("[data-no-blur]")];
+  const check = () => {
+    el.classList.toggle("is-end", sc.scrollTop + sc.clientHeight > sc.scrollHeight - 200);
+    const bandTop = window.innerHeight - el.offsetHeight;
+    el.classList.toggle("is-off", heroes.some((h) => { const r = h.getBoundingClientRect(); return r.bottom > bandTop && r.top < window.innerHeight; }));
+  };
   sc.addEventListener("scroll", check, { passive: true });
   window.addEventListener("resize", check);
   check();
