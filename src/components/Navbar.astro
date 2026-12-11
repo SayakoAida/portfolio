@@ -28,8 +28,8 @@ const { lang, path } = Astro.props;
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; mix-blend-mode: exclusion; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; height: 76px; padding: 16px 30px 10px; color: #fff; font-family: var(--font-body); font-size: 1rem; font-weight: 350; line-height: 1; }
   .nav__logo { justify-self: start; display: flex; align-items: center; gap: 10px; }
   .nav__logo img { width: 24px; height: auto; }
-  /* 名前だけ見出しと同じ Romie に */
-  .nav__name { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+  /* 名前だけ見出しと同じ Romie に。大文字で表示（大文字は詰まって見えるので字間を少し広げる） */
+  .nav__name { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
   /* メニューは小さめの大文字（12px）。ロゴを引き立てるため */
   .nav__right { justify-self: end; display: flex; align-items: center; gap: 23px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
   .nav__links { display: flex; gap: 23px; }
