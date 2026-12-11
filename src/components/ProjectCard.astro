@@ -6,7 +6,7 @@ const title = tr(project.title, lang);
 const num = `(${String(index + 1).padStart(2, "0")})`;
 ---
 <a class="card" href={projectHref(project, lang)} style={`--h:${height}`}>
-  <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" /></div>
+  <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" style={project.crop ? `transform: scale(${project.crop})` : undefined} /></div>
   <div class="card__meta body">
     <span class="card__num">{num}</span>
     <span class="card__title">
