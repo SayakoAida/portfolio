@@ -85,25 +85,25 @@ export function smoothScramble(el, delay = 0) {
   const slots = el._slots.filter((o) => o.pool);
   if (reduceMotion) { slots.forEach((o) => { o.s.textContent = o.c; }); return; }
   const n = slots.length;
-  const D = 1500 + n * 60;   // 全体の時間
+  const D = 1200 + n * 50;   // 全体の時間（6+ years で約1.5秒）
   slots.forEach((o, i) => {
     const lockAt = D * (0.5 + 0.5 * (i / Math.max(1, n - 1)));   // 左から順に落ち着く
     let t = 0;
     const swap = (ch, dur) => {
       o.s.textContent = ch;
       o.s.animate(
-        [{ opacity: 0.25, filter: "blur(4px)", transform: "translateY(-0.18em)" }, { opacity: 1, filter: "blur(0)", transform: "none" }],
+        [{ opacity: 0.5, filter: "blur(2px)", transform: "translateY(-0.08em)" }, { opacity: 1, filter: "blur(0)", transform: "none" }],
         { duration: dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
       );
     };
     const step = () => {
       const p = Math.min(1, t / lockAt);
-      const gap = lerp(70, 260, p * p);   // だんだんゆっくりに
+      const gap = lerp(150, 380, p * p);   // だんだんゆっくりに（1文字あたり4から6回だけ入れ替わる）
       if (t + gap >= lockAt) {
-        el._timers.push(setTimeout(() => swap(o.c, 700), lockAt - t));   // 最後は長めにふわっと落ち着く
+        el._timers.push(setTimeout(() => swap(o.c, 650), lockAt - t));   // 最後は長めにふわっと落ち着く
         return;
       }
-      el._timers.push(setTimeout(() => { swap(pick(o.pool, o.s.textContent), gap * 1.6); t += gap; step(); }, gap));
+      el._timers.push(setTimeout(() => { swap(pick(o.pool, o.s.textContent), gap * 1.8); t += gap; step(); }, gap));
     };
     el._timers.push(setTimeout(step, delay));
   });
