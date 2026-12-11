@@ -78,6 +78,11 @@ const font = (f) => withBase(`/fonts/${f}`);
                 frag.appendChild(s);
               });
               child.replaceWith(frag);
+            } else if (child.nodeType === 1 && child.hasAttribute("data-scramble")) {
+              // スクランブルする部分は「6+ years」のように1つのかたまりとして浮かび上がらせる
+              child.classList.add("w");
+              child.style.setProperty("--i", i);
+              i += child.textContent.trim().split(/\s+/).length;
             } else if (child.nodeType === 1) walk(child);
           });
         };
@@ -92,6 +97,28 @@ const font = (f) => withBase(`/fonts/${f}`);
         io.observe(el);
       };
       document.querySelectorAll("[data-reveal], [data-words]").forEach(show);
+    </script>
+    <script>
+      // 本文中の [[ ]] で囲んだ部分のスクランブル（メニューと同じ動き）
+      // 文章が浮かび上がり、その部分が出た少しあとに1回動く。カーソルを乗せたときにも動く
+      import { scramble, prepare } from "../scripts/scramble.js";
+      const parts = [...document.querySelectorAll("main [data-scramble], footer [data-scramble]")];
+      document.fonts.ready.then(() => {
+        parts.forEach((el) => {
+          prepare(el);
+          el.addEventListener("mouseenter", () => scramble(el));
+          const box = el.closest("[data-words], [data-reveal]");
+          const go = () => {
+            const i = parseFloat(el.style.getPropertyValue("--i")) || 0;
+            const stagger = parseFloat(getComputedStyle(box || el).getPropertyValue("--stagger")) || 0.02;
+            scramble(el, i * stagger * 1000 + 350);
+          };
+          if (!box) { go(); return; }
+          if (box.classList.contains("is-in")) { go(); return; }
+          const mo = new MutationObserver(() => { if (box.classList.contains("is-in")) { mo.disconnect(); go(); } });
+          mo.observe(box, { attributes: true, attributeFilter: ["class"] });
+        });
+      });
     </script>
   </body>
 </html>

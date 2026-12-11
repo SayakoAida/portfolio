@@ -42,51 +42,16 @@ const { lang, path } = Astro.props;
     .nav { padding: 12px 16px 10px; height: 62px; }
     .nav__cta { display: none; }
   }
-  /* スクランブル中に幅が変わってほかの項目が動かないよう、最終の幅で固定する */
-  [data-scramble] { display: inline-block; white-space: pre; }
 </style>
 
 <script>
-  // メニューのスクランブル：自分の文字を並べ替えた状態（WORKS → OWSKR）からパラパラ切り替わり、
-  // ところどころ抜けた状態を経て、1文字ずつ正しい位置に落ち着く。ページを開いたときと、カーソルを乗せたときに動く
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-  function scramble(el, delay = 0) {
-    const text = el.dataset.text;
-    const chars = [...text];
-    const duration = 650 + chars.length * 25;   // 全体の時間（文字数が多いほど少し長く）
-    const tick = 55;                             // 文字が切り替わる間隔
-    // 各文字が正しい文字に落ち着くタイミング（左ほど早く、少しばらつかせる）
-    const lockAt = chars.map((_, i) => duration * (0.35 + 0.55 * (i / Math.max(1, chars.length - 1))) + Math.random() * 120);
-    clearInterval(el._timer);
-    clearTimeout(el._start);
-    el._start = setTimeout(() => {
-      const t0 = performance.now();
-      el._timer = setInterval(() => {
-        const t = performance.now() - t0;
-        // まだ落ち着いていない文字だけを並べ替えて使う（WORKS → OWSKR のように、同じ文字の並べ替えになる）
-        const pool = shuffle(chars.filter((c, i) => c !== " " && t < lockAt[i]));
-        let k = 0;
-        el.textContent = chars.map((c, i) => {
-          if (c === " ") return " ";
-          if (t >= lockAt[i]) return c;
-          if (t > duration * 0.3 && Math.random() < 0.35) return " ";  // 文字が抜けた状態（D S GN のように）
-          return pool[k++ % pool.length];
-        }).join("");
-        if (t >= duration + 150) { el.textContent = text; clearInterval(el._timer); }
-      }, tick);
-    }, delay);
-  }
-
-  const items = [...document.querySelectorAll("[data-scramble]")];
-  items.forEach((el) => { el.dataset.text = el.textContent.trim(); el.setAttribute("aria-label", el.dataset.text); });
+  // メニューのスクランブル（動きの中身は src/scripts/scramble.js）。ページを開いたときと、カーソルを乗せたときに動く
+  import { scramble, prepare } from "../scripts/scramble.js";
+  const items = [...document.querySelectorAll(".nav [data-scramble]")];
   // フォントの読み込みが終わってから幅を測って固定し、動きを始める
   document.fonts.ready.then(() => {
     items.forEach((el, i) => {
-      el.style.width = "";
-      el.style.width = Math.ceil(el.getBoundingClientRect().width) + "px";
-      if (reduce) return;
+      prepare(el);
       scramble(el, 200 + i * 90);
       el.addEventListener("mouseenter", () => scramble(el));
     });

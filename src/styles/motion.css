@@ -27,6 +27,9 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 .js [data-reveal="zoom"] { transform: scale(1.05); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* スクランブルする文字（メニューと本文の [[ ]] 部分）。動いている間に幅が変わらないよう、最終の幅で固定する */
+[data-scramble] { display: inline-block; white-space: pre; }
+
 /* 単語ごとに浮かび上がる文字 */
 .js [data-words] .w {
   display: inline-block;

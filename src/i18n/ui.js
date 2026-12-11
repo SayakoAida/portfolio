@@ -13,7 +13,7 @@ export const ui = {
     "hero.label": "Featured Project",
     "hero.view": "View Project",
 
-    "home.intro.lead": "Graphic Designer with 6+ years of experience.",
+    "home.intro.lead": "Graphic Designer with [[6+ years]] of experience.",
     "home.intro.rest":
       "I care about building cohesive brand experiences where identity and behaviour align to create meaningful connections.",
     "home.featured": "Featured Client Works",
@@ -89,3 +89,6 @@ export function pageHref(path, lang) {
 export function img(id, width = 2000) {
   return `https://framerusercontent.com/images/${id}?scale-down-to=${width}`;
 }
+
+// [[ ]] の印を外した文字（ページの説明文など、動かさない場所で使う）
+export const plain = (s) => String(s).replace(/\[\[(.+?)\]\]/g, "$1");
