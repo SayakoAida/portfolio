@@ -35,7 +35,10 @@ const t = useTranslations(lang);
   .about { padding: 180px var(--pad) var(--section); overflow: hidden; }
   .about__inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; gap: 60px; }
   .about__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 60px; align-self: stretch; }
-  .about__text { color: var(--black); display: flex; flex-direction: column; gap: 1.3em; }
+  /* 本文は小さめ（12px）で行間を詰める */
+  .about__text, .about__clients { font-size: 12px; line-height: 1.2; }
+  :global(html[lang="ja"]) .about__text { line-height: 1.6; }
+  .about__text { color: var(--black); display: flex; flex-direction: column; gap: 1.2em; }
   .about__text p:first-child { text-indent: 6em; }
   .about__clients { color: var(--black); display: flex; gap: 20px; }
   .about__label { width: 120px; flex: none; }
