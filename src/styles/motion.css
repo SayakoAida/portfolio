@@ -29,10 +29,11 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 
 /* くるっと送られる文字（メニューと作品タイルのタイトル）
    .roll-host にカーソルを乗せると、中の .roll の文字全体が上へ送られ、同じ文字が下から出てくる（0.55秒） */
-.roll { display: inline-block; position: relative; overflow: hidden; vertical-align: top; }
+/* --p：文字の上下に取る余白。g や y の下の部分、大文字の上の部分が、となりのコピーと重なって見えないようにする */
+.roll { --p: 0.25em; display: inline-block; position: relative; overflow: hidden; vertical-align: top; padding-block: var(--p); margin-block: calc(var(--p) * -1); }
 .roll > span { display: block; transition: transform 0.55s cubic-bezier(.65,0,.25,1); }
-.roll > span + span { position: absolute; left: 0; top: 100%; }
-.roll-host:hover .roll > span, .roll-host:focus-visible .roll > span { transform: translateY(-100%); }
+.roll > span + span { position: absolute; left: 0; top: calc(100% + var(--p)); }
+.roll-host:hover .roll > span, .roll-host:focus-visible .roll > span { transform: translateY(calc(-100% - var(--p) * 2)); }
 @media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } .roll-host:hover .roll > span { transform: none; } }
 
 /* 単語ごとに浮かび上がる文字 */
