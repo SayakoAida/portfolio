@@ -45,7 +45,7 @@ export const ui = {
     "works.all": "ALL",
 
     "about.body": [
-      "Hi, I'm Sayako Aida, a graphic designer with a curiosity for how things are made, whether it's a brand or a story. Over the past six years, I've worked across studios and in-house teams in Tokyo and Canada, as well as a few years of freelance experience, helping brands uncover what makes them unique and bringing that to life through design.",
+      "I'm a graphic designer with a curiosity for how things are made, whether it's a brand or a story. Over the past six years, I've worked across studios and in-house teams in Tokyo and Canada, as well as a few years of freelance experience, helping brands uncover what makes them unique and bringing that to life through design.",
       "My work spans brand identity, campaign, art direction, and includes title design for the film The Worst Person in the World (2021). I am currently studying Information Management with a focus on UX design, research, and business.",
       "Outside of work, I enjoy drawing with coloured pencils, exploring the city and watching movies and stop motion animation.",
     ],
@@ -72,7 +72,7 @@ export const ui = {
   // ここに書いていないもの（見出し、ナビ、ボタンなど）は自動で英語版と同じになります。
   ja: {
     "about.body": [
-      "グラフィックデザイナーの Sayako Aida です。ブランドでも物語でも、ものがどうやって形になるのかに興味を持ってきました。これまで6年間、東京とカナダのデザインスタジオやインハウスチームで働き、フリーランスとしても活動してきました。ブランドならではの個性を見つけ出し、デザインを通じて形にすることを大切にしています。",
+      "ブランドでも物語でも、ものがどうやって形になるのかに興味を持ってきました。これまで6年間、東京とカナダのデザインスタジオやインハウスチームで働き、フリーランスとしても活動してきました。ブランドならではの個性を見つけ出し、デザインを通じて形にすることを大切にしています。",
       "ブランドアイデンティティ、キャンペーン、アートディレクションを中心に手がけ、映画『The Worst Person in the World』（2021年）のタイトルデザインも担当しました。現在はUXデザイン、リサーチ、ビジネスを中心に学んでいます。",
       "仕事のほかには、色鉛筆で絵を描いたり、街を歩いたり、映画やストップモーションアニメを観たりするのが好きです。",
     ],
