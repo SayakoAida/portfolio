@@ -6,13 +6,13 @@ const title = tr(project.title, lang);
 const num = `(${String(index + 1).padStart(2, "0")})`;
 ---
 <a class="card" href={projectHref(project, lang)} style={`--h:${height}`}>
-  <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" style={project.crop ? `transform: scale(${project.crop})` : undefined} /></div>
+  <div class="card__img" data-reveal><img src={img(project.hero, 1600)} alt={tr(project.title, lang)} loading="lazy" style={project.crop ? `transform: scale(${project.crop})` : undefined} /><span class="card__cream" aria-hidden="true"></span><span class="card__grain" aria-hidden="true"></span></div>
   <div class="card__meta body">
     <span class="card__num">{num}</span>
     <span class="card__title">
       <span class="card__sr">{title}</span>
       {[...title].map((c, i) => (
-        <span class="card__ch" aria-hidden="true" style={`--d:${(i * 0.015).toFixed(3)}s`}><span>{c}</span><span>{c}</span></span>
+        <span class="card__ch" aria-hidden="true" style={`--d:${(i * 0.03).toFixed(2)}s`}>{c}</span>
       ))}
     </span>
     <span class="card__date">{project.date}</span>
@@ -23,16 +23,42 @@ const num = `(${String(index + 1).padStart(2, "0")})`;
   .card { display: flex; flex-direction: column; gap: 10px; }
   .card__img { height: var(--h); overflow: hidden; background: var(--bg-darker); }
   .card__img img { width: 100%; height: 100%; object-fit: cover; }
-  /* カーソルを乗せると、タイトルが1文字ずつ時間差で上へくるっと送られ、同じ文字が下から出てくる（画像は動かさない）
-     1文字ごとに 0.015秒ずつずらし、1文字は 0.4秒で動く */
+  /* カーソルを乗せたときの動き（1回だけ、約1.5秒で元に戻る）
+     画像：クリーム色（背景と同じ色）とフィルムの粒子がふわっと重なり、少し明るくなってから、ゆっくり元に戻る
+     タイトル：いったん消えて、左から1文字ずつ（0.03秒ずつずらす）ぼけた状態からふわっと現れる */
+  .card__img { position: relative; }
+  .card__cream, .card__grain { position: absolute; pointer-events: none; opacity: 0; }
+  .card__cream { inset: 0; background: var(--bg-darker); }
+  .card__grain { inset: -50%; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .card:hover .card__img img { animation: card-glow 1.5s; }
+  .card:hover .card__cream { animation: card-cream 1.5s; }
+  .card:hover .card__grain { animation: card-grain 1.5s, card-jitter 0.12s steps(2) infinite; }
+  @keyframes card-glow {
+    0% { filter: brightness(1) saturate(1); animation-timing-function: cubic-bezier(.15,.8,.2,1); }
+    12% { filter: brightness(1.12) saturate(.9); animation-timing-function: cubic-bezier(.45,0,.15,1); }
+    100% { filter: brightness(1) saturate(1); }
+  }
+  @keyframes card-cream {
+    0% { opacity: 0; animation-timing-function: cubic-bezier(.15,.8,.2,1); }
+    12% { opacity: .6; animation-timing-function: cubic-bezier(.45,0,.15,1); }
+    100% { opacity: 0; }
+  }
+  @keyframes card-grain {
+    0% { opacity: 0; animation-timing-function: cubic-bezier(.15,.8,.2,1); }
+    12% { opacity: .5; animation-timing-function: cubic-bezier(.45,0,.15,1); }
+    100% { opacity: 0; }
+  }
+  @keyframes card-jitter { 0% { transform: translate(0, 0); } 50% { transform: translate(-7%, 4%); } 100% { transform: translate(5%, -6%); } }
+
   .card__title { display: block; position: relative; overflow: hidden; white-space: nowrap; }
   /* 読み上げ用のタイトル（画面には見せない） */
   .card__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .card__ch { display: inline-block; position: relative; white-space: pre; vertical-align: top; }
-  .card__ch > span { display: block; transition: transform 0.4s cubic-bezier(.65,0,.25,1); transition-delay: var(--d); }
-  .card__ch > span + span { position: absolute; left: 0; top: 100%; }
-  .card:hover .card__ch > span, .card:focus-visible .card__ch > span { transform: translateY(-100%); }
-  @media (prefers-reduced-motion: reduce) { .card__ch > span { transition: none; } .card:hover .card__ch > span { transform: none; } }
+  .card__ch { display: inline-block; white-space: pre; }
+  .card:hover .card__ch, .card:focus-visible .card__ch { animation: card-letter 0.6s cubic-bezier(.2,.7,.2,1) var(--d) both; }
+  @keyframes card-letter { from { opacity: 0; filter: blur(6px); transform: translateX(6px); } to { opacity: 1; filter: none; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .card__img img, .card:hover .card__cream, .card:hover .card__grain, .card:hover .card__ch, .card:focus-visible .card__ch { animation: none; }
+  }
   .card__meta { display: grid; grid-template-columns: 100px 1fr auto; color: var(--black); }
   @media (max-width: 809px) { .card__img { height: 300px; } .card__meta { grid-template-columns: 48px 1fr auto; } }
 </style>
