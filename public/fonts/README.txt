@@ -1,2 +1,2 @@
-見出しの Romie（Light と Regular）を Web 用の形式（.woff2）にして置いています。
-本文の Manrope は Google Fonts から読み込んでいるので、ここには置いていません。
+見出しと名前の Romie（Light、Regular）と、本文の PP Neue Montreal（Light、Regular、Italic、Semibold）を Web 用の形式（.woff2）で置いています。
+どちらもライセンス購入済みです。日本語の文字だけ Google Fonts の Noto を使っています。

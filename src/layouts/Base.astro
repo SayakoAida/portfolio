@@ -27,17 +27,21 @@ const font = (f) => withBase(`/fonts/${f}`);
     <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en"))} />
     <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja"))} />
     <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en"))} />
-    {/* フォント：見出しの Romie は public/fonts/ のファイルを使用。本文の Manrope は Google Fonts から読み込み */}
+    {/* フォント：見出しの Romie と本文の PP Neue Montreal は public/fonts/ のファイル（どちらもライセンス購入済み）。日本語の文字だけ Google Fonts の Noto */}
     <style set:html={`
+      @font-face { font-family: "PP Neue Montreal"; src: url("${font("PPNeueMontreal-Light.woff2")}") format("woff2"); font-weight: 100 340; font-style: normal; font-display: swap; }
+      @font-face { font-family: "PP Neue Montreal"; src: url("${font("PPNeueMontreal-Regular.woff2")}") format("woff2"); font-weight: 341 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "PP Neue Montreal"; src: url("${font("PPNeueMontreal-Semibold.woff2")}") format("woff2"); font-weight: 501 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "PP Neue Montreal"; src: url("${font("PPNeueMontreal-Italic.woff2")}") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
       @font-face { font-family: "Romie"; src: url("${font("Romie-Regular.woff2")}") format("woff2"); font-weight: 400; font-display: swap; }
       @font-face { font-family: "Romie"; src: url("${font("Romie-Light.woff2")}") format("woff2"); font-weight: 300; font-display: swap; }
     `} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {lang === "ja" ? (
-      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+JP:wght@300;400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
     ) : (
-      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+      <></>
     )}
   </head>
   <body>
