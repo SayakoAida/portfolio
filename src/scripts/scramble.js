@@ -44,12 +44,10 @@ export function prepare(el) {
 // ─────────────────────────────────────────────
 // なめらかなスクランブル（本文の [[ ]] 部分用）
 // ・数字は 1 から 9 のどれかがランダムに出て、最後に正しい数字になる（6+ なら最後に 6）
-// ・文字は同じ単語の中の文字がランダムに出る（years なら y e a r s のどれか）
-// ・+ や記号、スペースは動かさない
-// ・入れ替わるたびに、少し上から、ぼけた状態から、ふわっと出てくる。切り替えは最初は速く、だんだんゆっくりになって落ち着く
+// ・文字、+ や記号、スペースは動かさない
+// ・入れ替わるたびに、少し上から、ぼけた状態から、ふわっと出てくる。0.07秒ごとに切り替わり、最後はふわっと落ち着く
 // ・1文字ずつ枠の幅を最終の文字に合わせて固定するので、横にがたつかない
 const DIGITS = "123456789";
-const lerp = (a, b, t) => a + (b - a) * t;
 const pick = (pool, not) => { const p = pool.filter((c) => c !== not); return p.length ? p[Math.floor(Math.random() * p.length)] : not; };
 
 export function prepareSmooth(el) {
@@ -62,13 +60,12 @@ export function prepareSmooth(el) {
   el._slots = [];
   words.forEach((word, wi) => {
     if (wi) el.append(" ");
-    const letters = [...word].filter((c) => /\p{L}/u.test(c));
     [...word].forEach((c) => {
       const s = document.createElement("span");
       s.className = "sc";
       s.textContent = c;
       el.append(s);
-      const pool = /\d/.test(c) ? [...DIGITS] : /\p{L}/u.test(c) ? letters : null;
+      const pool = /\d/.test(c) ? [...DIGITS] : null;   // 動かすのは数字だけ（文字や記号はそのまま）
       el._slots.push({ s, c, pool });
     });
   });
@@ -85,7 +82,7 @@ export function smoothScramble(el, delay = 0) {
   const slots = el._slots.filter((o) => o.pool);
   if (reduceMotion) { slots.forEach((o) => { o.s.textContent = o.c; }); return; }
   const n = slots.length;
-  const D = 1200 + n * 50;   // 全体の時間（6+ years で約1.5秒）
+  const D = 1600;   // 全体の時間（数字1つなら約0.8秒で止まる）
   slots.forEach((o, i) => {
     const lockAt = D * (0.5 + 0.5 * (i / Math.max(1, n - 1)));   // 左から順に落ち着く
     let t = 0;
@@ -97,8 +94,7 @@ export function smoothScramble(el, delay = 0) {
       );
     };
     const step = () => {
-      const p = Math.min(1, t / lockAt);
-      const gap = lerp(150, 380, p * p);   // だんだんゆっくりに（1文字あたり4から6回だけ入れ替わる）
+      const gap = 70;   // 0.07秒ごとに入れ替わる
       if (t + gap >= lockAt) {
         el._timers.push(setTimeout(() => swap(o.c, 650), lockAt - t));   // 最後は長めにふわっと落ち着く
         return;
