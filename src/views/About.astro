@@ -50,9 +50,12 @@ const t = useTranslations(lang);
   .about__quote { width: 50%; text-align: center; color: var(--black); }
 
   /* ページを開いたときの動き（Framer：文章は50px下から、写真はその場で、0.8秒でふわっと出る） */
-  .js .rise { opacity: 0; transform: translateY(50px); animation: about-rise 0.8s var(--ease-appear) 0.1s forwards; }
-  .js .fade-in { opacity: 0; animation: about-rise 0.8s var(--ease-appear) forwards; }
-  @keyframes about-rise { to { opacity: 1; transform: none; } }
+  /* ページを開いたときに、ぼかしが取れながらゆっくりふわっと入ってくる */
+  .js .rise { opacity: 0; transform: translateY(18px); filter: blur(8px); animation: about-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+  .js .about__clients.rise { animation-delay: 0.5s; }
+  .js .fade-in { opacity: 0; transform: scale(1.04); filter: blur(6px); animation: about-rise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes about-rise { to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { animation: none; opacity: 1; transform: none; filter: none; } }
   @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { opacity: 1; transform: none; animation: none; } }
 
   /* タブレット：縦に並べて中央寄せ。文章の幅は70%、写真は横幅いっぱいで元の比率 */
