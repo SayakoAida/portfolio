@@ -40,7 +40,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.featured")} {count(featuredProjects.length)}</h2>
+      <h2 class="h3">{t("home.featured")} {count(featuredProjects.length)}</h2>
       <div class="grid-featured" data-reveal>
         {featuredProjects.map((p, i) => (
           <div style={`grid-column: span ${spans[i] ?? 4}`}>
@@ -53,7 +53,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.ux")} {count(uxProjects.length)}</h2>
+      <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
       <div class="grid-ux" data-reveal>
         {uxProjects.map((p, i) => <ProjectCard project={p} index={i} lang={lang} height="489px" />)}
       </div>
@@ -62,7 +62,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack stack--testi">
-      <h2 class="h3" data-words style="--stagger: 0.05s">{t("home.testimonials")} {count(testimonials.length)}</h2>
+      <h2 class="h3">{t("home.testimonials")} {count(testimonials.length)}</h2>
       <div class="testimonials">
         {testimonials.map((item) => <Testimonial item={item} lang={lang} />)}
       </div>
