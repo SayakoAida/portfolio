@@ -103,7 +103,7 @@ const font = (f) => withBase(`/fonts/${f}`);
     <script>
       // 本文中の [[ ]] で囲んだ部分のスクランブル（なめらかな版。動きの中身は src/scripts/scramble.js）
       // 文章が浮かび上がるのと同時に（見出しなどは画面に入ったときに）動き始め、カーソルを乗せたときにも動く
-      import { smoothScramble, prepareSmooth } from "../scripts/scramble.js";
+      import { smoothScramble, prepareSmooth, scramble, prepare } from "../scripts/scramble.js";
       const parts = [...document.querySelectorAll("main [data-scramble], footer [data-scramble]")];
       document.fonts.ready.then(() => {
         parts.forEach((el) => {
@@ -124,6 +124,13 @@ const font = (f) => withBase(`/fonts/${f}`);
           }
           const mo = new MutationObserver(() => { if (box.classList.contains("is-in")) { mo.disconnect(); go(); } });
           mo.observe(box, { attributes: true, attributeFilter: ["class"] });
+        });
+        // data-shuffle を付けた言葉は、メニューと同じスクランブル。画面に半分入ったときと、カーソルを乗せたときに動く
+        document.querySelectorAll("main [data-shuffle]").forEach((el) => {
+          prepare(el);
+          el.addEventListener("mouseenter", () => scramble(el));
+          const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); scramble(el, 150); } }, { threshold: 0.5 });
+          io.observe(el);
         });
       });
     </script>

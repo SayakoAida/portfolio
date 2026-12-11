@@ -28,7 +28,7 @@ body { animation: page-in 0.2s var(--ease-page) both; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* スクランブルする文字（メニューと本文の [[ ]] 部分）。動いている間に幅が変わらないよう、最終の幅で固定する */
-[data-scramble] { display: inline-block; white-space: pre; }
+[data-scramble], [data-shuffle] { display: inline-block; white-space: pre; }
 /* なめらかな版は1文字ずつの枠。幅は最終の文字に合わせて固定し、入れ替わる文字は枠の中央に置く */
 [data-scramble] .sc { display: inline-block; text-align: center; }
 

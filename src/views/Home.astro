@@ -13,6 +13,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const hero = getProject("fashion-connect");
 const spans = [4, 3, 3, 4];
+// 「Client Works」だけメニューと同じスクランブルで動かす
+const [featuredPre, featuredPost = ""] = t("home.featured").split("Client Works");
 const count = (n) => `(${String(n).padStart(2, "0")})`;
 ---
 <Base
@@ -41,7 +43,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
 
   <section class="section">
     <div class="container stack">
-      <h2 class="h3">{t("home.featured")} (<span data-scramble>{String(featuredProjects.length).padStart(2, "0")}</span>)</h2>
+      <h2 class="h3">{featuredPre}<span data-shuffle>Client Works</span>{featuredPost} {count(featuredProjects.length)}</h2>
       <div class="grid-featured" data-reveal>
         {featuredProjects.map((p, i) => (
           <div style={`grid-column: span ${spans[i] ?? 4}`}>
