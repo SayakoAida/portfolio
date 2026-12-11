@@ -1,11 +1,11 @@
 ---
 import { useTranslations, localizePath, pageHref, img } from "../i18n/ui.js";
-const { lang } = Astro.props;
+const { lang, title } = Astro.props;   // title：ページごとに見出しを変えたいときに渡す（About は Framer と同じく別の文）
 const t = useTranslations(lang);
 ---
 <section class="cta" style={`background-image:url(${img("gJirR17F0VTVbJNfGYc1bKEW5Y.jpg", 2600)})`}>
   <div class="cta__inner">
-    <p class="h3 cta__title" data-words style="--stagger: 0.05s">{t("cta.title")}</p>
+    <p class="h3 cta__title" data-words style="--stagger: 0.05s">{title ?? t("cta.title")}</p>
     <a class="btn btn--beige" href={pageHref("/contact", lang)}>{t("cta.button")}</a>
   </div>
 </section>

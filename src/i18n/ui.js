@@ -40,11 +40,43 @@ export const ui = {
 
     "case.contribution": "Contribution",
     "case.team": "Team",
+
+    "works.index": "Index:",
+    "works.all": "ALL",
+
+    "about.body": [
+      "Hi, I'm Sayako Aida, a graphic designer with a curiosity for how things are made, whether it's a brand or a story. Over the past six years, I've worked across studios and in-house teams in Tokyo and Canada, as well as a few years of freelance experience, helping brands uncover what makes them unique and bringing that to life through design.",
+      "My work spans brand identity, campaign, art direction, and includes title design for the film The Worst Person in the World (2021). I am currently studying Information Management with a focus on UX design, research, and business.",
+      "Outside of work, I enjoy drawing with coloured pencils, exploring the city and watching movies and stop motion animation.",
+    ],
+    "about.clientsLabel": "[Selected Clients]",
+    "about.clients": "Nobis, Fan Ink, Auth0, Hackergal, TMEIC, Daiwa House, Oslo Pictures, RMK, Peach Aviation, Laforet Harajuku",
+    "about.quote": "From identity to campaign, and everything in between",
+    "about.cta": "Let's talk about what in your mind.",
+
+    "contact.title": "Contact",
+    "contact.lead": "For inquiries, collaborations, or project discussions, please fill out the form.  I will respond as soon as possible to explore the next steps.",
+    "contact.name": "Name",
+    "contact.company": "Company Name",
+    "contact.email": "Email",
+    "contact.message": "Message",
+    "contact.placeholder": "......",
+    "contact.messagePlaceholder": "What's in your mind",
+    "contact.submit": "Submit",
+    "contact.sending": "Sending",
+    "contact.thanks": "Thank you",
+    "contact.error": "Something went wrong",
   },
 
   // 日本語版は英語版の複製です。日本語にするのは本文の文章だけで、
   // ここに書いていないもの（見出し、ナビ、ボタンなど）は自動で英語版と同じになります。
   ja: {
+    "about.body": [
+      "グラフィックデザイナーの Sayako Aida です。ブランドでも物語でも、ものがどうやって形になるのかに興味を持ってきました。これまで6年間、東京とカナダのデザインスタジオやインハウスのチームで働き、数年間のフリーランスの経験も重ねてきました。ブランドのその人らしさを見つけ出し、デザインで形にするお手伝いをしています。",
+      "ブランドアイデンティティ、キャンペーン、アートディレクションを中心に手がけ、映画『The Worst Person in the World』（2021年）のタイトルデザインも担当しました。現在は情報マネジメントを専攻し、UXデザイン、リサーチ、ビジネスを中心に学んでいます。",
+      "仕事のほかには、色鉛筆で絵を描いたり、街を歩いたり、映画やストップモーションアニメを観たりするのが好きです。",
+    ],
+    "contact.lead": "お仕事のご依頼、コラボレーション、プロジェクトのご相談は、こちらのフォームからご連絡ください。内容を確認して、できるだけ早くお返事いたします。",
     "home.story": [
       "東京のデザインスタジオで数年間働くなかで、海外のクリエイティブシーンに関心を持つようになりました。特に当初は、ファッションや音楽、アートとグラフィックデザインが交差する表現や、大胆なアートディレクションに惹かれていました。そうした表現に触れ、自分の視野を広げたいと思い、1年間資金を貯めて海外へ出ることを決めました。",
       "短期留学でロンドンを訪れた後、トロントへ移住しました。多様なバックグラウンドを持つ人たちと出会い、一緒に働く中で、人や文化への理解が深まり、デザインへの関心も広がっていきました。",
@@ -79,7 +111,7 @@ export function localizePath(path, lang) {
 
 // このサイトにすでにあるページ。ここにないページ（Works、About、Contact など）は、
 // 移行が終わるまで今の Framer サイトにリンクします。ページを作ったらここに足してください。
-const builtPages = ["/", "/works/fashion-connect"];
+const builtPages = ["/", "/works", "/about", "/contact", "/works/fashion-connect"];
 export function pageHref(path, lang) {
   return builtPages.includes(path) ? localizePath(path, lang) : `https://sayakoaida.com${path}`;
 }

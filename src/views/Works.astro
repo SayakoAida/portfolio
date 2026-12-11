@@ -1,0 +1,93 @@
+---
+// Works ページ（作品一覧）。英語版と日本語版の両方がこのファイルを使います。
+// 作品の中身と順番は src/data/projects.js で管理しています。
+// Framer の設定値：上に分類の切り替え（Index: ALL ...）、その下に 3列のカード（幅200px、画像の高さ300px、すき間40px）
+import Base from "../layouts/Base.astro";
+import { useTranslations, img, tr } from "../i18n/ui.js";
+import { worksIndex, categories, projectHref } from "../data/projects.js";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="/works" title="Works | Sayako Aida" description="Selected works by Sayako Aida, graphic designer.">
+  <section class="works">
+    <div class="works__inner">
+      <nav class="index" aria-label="Filter works">
+        <span class="index__label">{t("works.index")}</span>
+        <button class="index__tab is-active" type="button" data-cat="">{t("works.all")}</button>
+        {categories.map((c) => <button class="index__tab" type="button" data-cat={c.slug}>{c.title}</button>)}
+      </nav>
+
+      <div class="works__grid">
+        {worksIndex.map((p) => (
+          <a class="work roll-host" href={projectHref(p, lang)} data-cats={p.cats.join(" ")}>
+            <div class="work__inner" data-reveal style="--dur: 1s">
+              <div class="work__img"><img src={img(p.thumb ?? p.hero, 800)} alt={tr(p.title, lang)} loading="lazy" /></div>
+              <div class="work__text">
+                <p class="work__title h5"><span class="roll"><span>{tr(p.title, lang)}</span><span aria-hidden="true">{tr(p.title, lang)}</span></span></p>
+                <p class="work__desc body">{tr(p.desc, lang)}</p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="back-to-top"><a class="link-small" href="#top">{t("common.backToTop")}</a></div>
+</Base>
+
+<style>
+  /* 上の余白はナビの高さぶんを含めて Framer の見た目に合わせています */
+  .works { padding: 180px var(--pad) var(--section); }
+  .works__inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 80px; }
+
+  /* 分類の切り替え：見出し3（Romie Light 40px）。選んでいない分類は灰色（Black 50）、選んでいるものは黒 */
+  .index { width: 600px; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px; }
+  .index__label, .index__tab { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
+  .index__label { color: var(--black); }
+  .index__tab { appearance: none; background: none; border: 0; margin: 0; padding: 0 8px; border-radius: 8px; color: var(--black-50); cursor: pointer; }
+  .index__tab.is-active { color: var(--black); }
+
+  .works__grid { display: grid; grid-template-columns: repeat(3, 200px); gap: 40px; }
+  .work { display: block; width: 200px; height: 440px; }
+  .work[hidden] { display: none; }
+  .work__inner { display: flex; flex-direction: column; }
+  .work__img { width: 200px; height: 300px; overflow: hidden; background: var(--bg-darker); }
+  .work__img img { width: 100%; height: 100%; object-fit: cover; }
+  .work__text { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
+  .work__title { color: var(--black); }
+  .work__desc { color: var(--black); opacity: 0.6; }
+
+  /* タブレット：2列、縦のすき間10px。見出しは32px */
+  @media (max-width: 1439.98px) {
+    .index__label, .index__tab { font-size: 32px; }
+    .works__grid { grid-template-columns: repeat(2, 200px); gap: 10px 40px; }
+    .work { height: auto; }
+  }
+  /* スマホ：分類は縦に並べ、作品は1列（左寄せ、すき間60px）。見出しは22px */
+  @media (max-width: 809px) {
+    .works { padding: 120px 10px var(--section); }
+    .index { flex-direction: column; }
+    .index__label, .index__tab { font-size: 22px; }
+    .works__grid { grid-template-columns: 200px; gap: 60px; justify-self: start; width: 100%; }
+    .back-to-top { padding-left: 10px; padding-right: 10px; }
+  }
+</style>
+
+<script>
+  // 分類の切り替え。選んだ分類の作品だけを表示する。URL に ?category=... を付けておくと、その分類で開く
+  const tabs = [...document.querySelectorAll(".index__tab")];
+  const works = [...document.querySelectorAll(".work")];
+  const select = (cat) => {
+    tabs.forEach((b) => b.classList.toggle("is-active", b.dataset.cat === cat));
+    tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+    works.forEach((w) => { w.hidden = Boolean(cat) && !w.dataset.cats.split(" ").includes(cat); });
+    const url = new URL(location.href);
+    if (cat) url.searchParams.set("category", cat); else url.searchParams.delete("category");
+    history.replaceState(null, "", url);
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => select(b.dataset.cat)));
+  const start = new URL(location.href).searchParams.get("category");
+  if (start && tabs.some((b) => b.dataset.cat === start)) select(start);
+</script>

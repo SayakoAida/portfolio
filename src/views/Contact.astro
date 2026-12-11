@@ -1,0 +1,100 @@
+---
+// Contact ページ。英語版と日本語版の両方がこのファイルを使います。
+// Framer の設定値：上に写真（画面の高さの70%）、その下の左に見出しと説明、右にフォーム
+//
+// フォームの送り先：GitHub Pages には Framer のようなフォームの受け取り機能がないため、
+// FORM_ENDPOINT に受け取りサービス（Formspree、FormSubmit など）のURLを入れると、そこへ送信します。
+// 空のあいだは、送信ボタンを押すと見る人のメールアプリが、入力した内容の入った状態で開きます。
+import Base from "../layouts/Base.astro";
+import { useTranslations, img } from "../i18n/ui.js";
+
+const FORM_ENDPOINT = "";
+const TO = "sayako.aida@gmail.com";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="/contact" title="Contact | Sayako Aida" description={t("contact.lead")}>
+  <section class="contact-hero fade-in" data-no-blur style={`background-image:url(${img("8h0LIB2kIhzsqWDyTb1mMTJQ.webp", 2400)})`} aria-hidden="true"></section>
+
+  <section class="contact">
+    <div class="contact__inner">
+      <div class="contact__details rise">
+        <h1 class="contact__title">{t("contact.title")}</h1>
+        <p class="contact__lead body">{t("contact.lead")}</p>
+      </div>
+
+      <form class="form" data-endpoint={FORM_ENDPOINT} data-to={TO} data-sending={t("contact.sending")} data-thanks={t("contact.thanks")} data-error={t("contact.error")} data-submit={t("contact.submit")}>
+        <label class="field rise" style="--d: 0s"><span class="body">{t("contact.name")}</span><input name="Name" type="text" required placeholder={t("contact.placeholder")} autocomplete="name" /></label>
+        <label class="field rise" style="--d: 0.1s"><span class="body">{t("contact.company")}</span><input name="Company Name" type="text" required placeholder={t("contact.placeholder")} autocomplete="organization" /></label>
+        <label class="field rise" style="--d: 0.2s"><span class="body">{t("contact.email")}</span><input name="Email" type="email" required placeholder={t("contact.placeholder")} autocomplete="email" /></label>
+        <label class="field rise" style="--d: 0.3s"><span class="body">{t("contact.message")}</span><textarea name="Message" placeholder={t("contact.messagePlaceholder")}></textarea></label>
+        <button class="form__submit rise" style="--d: 0.4s" type="submit">{t("contact.submit")}</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-hero { height: 70vh; background: var(--bg-darker) center top / cover no-repeat; }
+  .contact { padding: var(--section) var(--pad) 120px; }
+  .contact__inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-start; gap: 20px; }
+  .contact__details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  /* 見出し1：Romie 65px、行の高さ100%、字間マイナス0.04em */
+  .contact__title { font-family: var(--font-display); font-weight: 400; font-size: 65px; line-height: 1; letter-spacing: -0.04em; color: var(--black); }
+  .contact__lead { width: 80%; color: var(--black); }
+
+  .form { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 30px; }
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .field span { color: var(--black-80); }
+  /* 入力欄：下線だけ（1px、Black 50）、上下12pxの余白 */
+  .field input, .field textarea { font: inherit; font-family: var(--font-body); font-size: 1.08rem; font-weight: 300; line-height: 1.2; color: var(--black); background: transparent; border: 0; border-bottom: 1px solid var(--black-50); border-radius: 0; padding: 12px 0; outline: none; width: 100%; }
+  .field textarea { min-height: 100px; resize: vertical; font-size: 16px; font-weight: 350; letter-spacing: -0.02em; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--black-50); opacity: 1; }
+  .field input:focus, .field textarea:focus { border-bottom-color: var(--black); }
+  /* 送信ボタン：黒、角丸4px、上下左右10px */
+  .form__submit { appearance: none; border: 0; border-radius: 4px; padding: 10px; background: var(--black); color: var(--white); font: inherit; font-size: 0.91rem; line-height: 1; cursor: pointer; transition: background 0.2s; }
+  .form__submit:hover { background: var(--black-80); }
+  .form__submit[disabled] { cursor: default; }
+  .form.is-error .form__submit { background: rgba(255, 34, 68, 0.15); color: rgb(255, 34, 68); }
+
+  /* ページを開いたときの動き（Framer：50px下から0.8秒で。フォームの欄は0.1秒ずつずらす） */
+  .js .rise { opacity: 0; transform: translateY(50px); animation: contact-rise 0.8s var(--ease-appear) var(--d, 0s) forwards; }
+  .js .fade-in { opacity: 0; animation: contact-rise 0.8s var(--ease-appear) forwards; }
+  @keyframes contact-rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { opacity: 1; transform: none; animation: none; } }
+
+  /* スマホ：縦に並べ、見出しとフォームの間は90px。左右の余白は10px */
+  @media (max-width: 809px) {
+    .contact { padding: var(--section) 10px 120px; }
+    .contact__inner { flex-direction: column; align-items: stretch; gap: 90px; }
+  }
+</style>
+
+<script>
+  // 送信。受け取りサービスのURLがあればそこへ送り、なければメールアプリを開く
+  const form = document.querySelector(".form");
+  const btn = form.querySelector(".form__submit");
+  const label = (k) => { btn.textContent = form.dataset[k]; };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const endpoint = form.dataset.endpoint;
+    form.classList.remove("is-error");
+    if (!endpoint) {
+      const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
+      const subject = `Website inquiry from ${data.get("Name")}`;
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    btn.disabled = true; label("sending");
+    try {
+      const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset(); label("thanks");
+    } catch {
+      form.classList.add("is-error"); label("error"); btn.disabled = false;
+    }
+  });
+</script>

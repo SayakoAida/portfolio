@@ -8,7 +8,7 @@ import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
 import { localizePath, withBase } from "../i18n/ui.js";
 
-const { lang = "en", path = "/", title, description = "", showCta = false } = Astro.props;
+const { lang = "en", path = "/", title, description = "", showCta = false, ctaTitle } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
 // 仮アドレス（github.io/portfolio）で公開しているあいだは、検索結果に出さない。
 // astro.config.mjs の base を "/" に変えると、自動で外れます。
@@ -46,7 +46,7 @@ const font = (f) => withBase(`/fonts/${f}`);
     <div class="scroller">
       <div class="scroller__content" id="top">
         <main><slot /></main>
-        {showCta && <Cta lang={lang} />}
+        {showCta && <Cta lang={lang} title={ctaTitle} />}
         <Footer lang={lang} />
       </div>
     </div>

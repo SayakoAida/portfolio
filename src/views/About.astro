@@ -1,0 +1,76 @@
+---
+// About ページ。英語版と日本語版の両方がこのファイルを使います。
+// 文章は src/i18n/ui.js の about.〜 にあります（日本語にするのは本文だけ）。
+// Framer の設定値：左に自己紹介と主なクライアント、右に写真（幅65%、高さ650px）。その下に一文の見出しと CTA
+import Base from "../layouts/Base.astro";
+import { useTranslations, img } from "../i18n/ui.js";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="/about" title="About | Sayako Aida" description={t("about.body")[0]} showCta ctaTitle={t("about.cta")}>
+  <section class="about">
+    <div class="about__inner">
+      <div class="about__copy">
+        <div class="about__text body rise">
+          {t("about.body").map((para) => <p>{para}</p>)}
+        </div>
+        <div class="about__clients body rise">
+          <p class="about__label">{t("about.clientsLabel")}</p>
+          <p class="about__list">{t("about.clients")}</p>
+        </div>
+      </div>
+      <div class="about__image fade-in">
+        <img src={img("YD9eXnXx2rKn9GY9nt5jbthos.webp", 2500)} alt="" />
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <p class="h2 about__quote" data-words style="--stagger: 0.05s">{t("about.quote")}</p>
+  </section>
+</Base>
+
+<style>
+  .about { padding: 180px var(--pad) var(--section); overflow: hidden; }
+  .about__inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; gap: 60px; }
+  .about__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 60px; align-self: stretch; }
+  .about__text { color: var(--black); display: flex; flex-direction: column; gap: 1.3em; }
+  .about__text p:first-child { text-indent: 6em; }
+  .about__clients { color: var(--black); display: flex; gap: 20px; }
+  .about__label { width: 120px; flex: none; }
+  .about__list { flex: 1; }
+  .about__image { width: 65%; height: 650px; flex: none; overflow: hidden; }
+  .about__image img { width: 100%; height: 100%; object-fit: cover; }
+
+  .quote-section { padding: var(--section) var(--pad) 120px; display: flex; justify-content: center; }
+  .about__quote { width: 50%; text-align: center; color: var(--black); }
+
+  /* ページを開いたときの動き（Framer：文章は50px下から、写真はその場で、0.8秒でふわっと出る） */
+  .js .rise { opacity: 0; transform: translateY(50px); animation: about-rise 0.8s var(--ease-appear) 0.1s forwards; }
+  .js .fade-in { opacity: 0; animation: about-rise 0.8s var(--ease-appear) forwards; }
+  @keyframes about-rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .rise, .js .fade-in { opacity: 1; transform: none; animation: none; } }
+
+  /* タブレット：縦に並べて中央寄せ。文章の幅は70%、写真は横幅いっぱいで元の比率 */
+  @media (max-width: 1439.98px) {
+    .about__inner { flex-direction: column; align-items: center; }
+    .about__copy { align-self: auto; width: 100%; align-items: center; gap: 40px; }
+    .about__text, .about__clients { width: 70%; }
+    .about__label { width: auto; flex: 1; }
+    .about__list { flex: none; width: 70%; }
+    .about__image { width: 100%; height: auto; }
+    .about__image img { height: auto; }
+    .quote-section { padding-top: 0; }
+    .about__quote { width: 85%; }
+  }
+  /* スマホ：左右の余白は10px、文章は横幅いっぱい */
+  @media (max-width: 809px) {
+    .about { padding: 180px 10px var(--section); }
+    .about__text, .about__clients { width: 100%; }
+    .about__label { width: 120px; flex: none; }
+    .about__list { flex: 1; width: auto; }
+    .quote-section { padding: 0 10px 120px; }
+    .about__quote { width: 95%; }
+  }
+</style>
