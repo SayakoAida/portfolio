@@ -187,14 +187,15 @@ export default {
       num: "04",
       shots: [
         { ...shot("footer-before.webp", { x: 320, y: 180, w: 1280, h: 178 }, { x: 240, y: 130, w: 1440, h: 338 }), kind: "before", label: "BEFORE  /  ORIGINAL", pins: [pin("7", 345, 217), pin("8b", 1533, 244), pin("8a", 1271, 245), pin("9", 1271, 279)] },
-        { ...shot("footer-after.webp", { x: 320, y: 448, w: 1280, h: 224 }, { x: 240, y: 398, w: 1440, h: 384 }), kind: "after", label: "AFTER  /  FINAL", pins: [pin("7", 318, 626), pin("8a", 318, 507), pin("8b", 584, 504), pin("9", 318, 579)] },
+        { ...shot("footer-after.webp", { x: 320, y: 448, w: 1280, h: 224 }, { x: 240, y: 398, w: 1440, h: 384 }), kind: "after", pins: [pin("7", 318, 626), pin("8a", 318, 507), pin("8b", 584, 504), pin("9", 318, 579)] },
+        { ...shot("footer-locale.webp", { x: 320, y: 712, w: 1280, h: 800 }, { x: 240, y: 662, w: 1440, h: 960 }), kind: "after", gap: "small", label: "AFTER  /  FINAL, FOOTER AND COUNTRY PANEL", pins: [] },
       ],
       lead: {
         en: "The footer moves below the fold for a simpler look, and words now explain each field and checkbox.",
         ja: "フッターをスクロールして見える位置に置くことでよりシンプルな見た目に。入力やチェックの意味を言葉で伝えるようにしました。",
       },
       items: [
-        { n: "7", before: issue[7], after: { en: "Language, country and currency are combined into one link, underlined to show it can be pressed.", ja: "言語、国、通貨を1つのリンクにまとめ、下線で押せることを示しました。" } },
+        { n: "7", before: issue[7], after: { en: "Language, country and currency are combined into one link, underlined to show it can be pressed. It opens a panel from the left to choose country and language, and the currency follows the country.", ja: "言語、国、通貨を1つのリンクにまとめ、下線で押せることを示しました。押すと国と言語を選ぶパネルが左から開き、通貨は国に合わせて切り替わります。" } },
         { n: "8a", before: issue["8a"], after: { en: "An “Email address” label sits above the field.", ja: "入力欄の上に「Email address」のラベルを置きました。" } },
         { n: "8b", before: issue["8b"], after: { en: "A black button that says “Subscribe” in words.", ja: "文字で「Subscribe」と書いた黒いボタンにしました。" } },
         { n: "9", before: issue[9], after: { en: "Marked “(Required)”, with a larger checkbox.", ja: "「(Required)」と明記し、チェックボックスを大きくしました。" } },
