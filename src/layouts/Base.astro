@@ -14,6 +14,8 @@ const abs = (p) => new URL(p, Astro.site).href;
 // astro.config.mjs の base を "/" に変えると、自動で外れます。
 const noindex = import.meta.env.BASE_URL.replace(/\/$/, "") !== "";
 const font = (f) => withBase(`/fonts/${f}`);
+// 作品を見せるページ（/works/ の下の各ページ）では、画面下のぼかしの帯を出さない
+const showBottomBlur = !path.startsWith("/works/");
 ---
 <!doctype html>
 <html lang={lang}>
@@ -56,7 +58,7 @@ const font = (f) => withBase(`/fonts/${f}`);
         <Footer lang={lang} />
       </div>
     </div>
-    <BottomBlur />
+    {showBottomBlur && <BottomBlur />}
     <script>
       // なめらかなスクロール（Framer の Smooth Scroll と同じ役割）。動きを減らす設定の人には使いません
       import Lenis from "lenis";
