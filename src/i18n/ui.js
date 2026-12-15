@@ -88,8 +88,17 @@ export const ui = {
 };
 
 // { en: "...", ja: "..." } の形の値から、その言語の文を取り出す。ja がなければ英語を使う
+// 日本語の文中にある英語（The Row、Women’s Outerwear など）が途中で改行されないよう、
+// 英字どうしの間の半角スペースを改行しないスペースに置き換えます
+const keepLatin = (v) =>
+  typeof v === "string" ? v.replace(/(?<=[A-Za-z0-9’'&$.,()]) (?=[A-Za-z0-9&$(])/g, "\u00a0")
+  : Array.isArray(v) ? v.map(keepLatin) : v;
+
 export function tr(value, lang) {
-  if (value && typeof value === "object" && !Array.isArray(value)) return value[lang] ?? value.en;
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const v = value[lang] ?? value.en;
+    return lang === "ja" ? keepLatin(v) : v;
+  }
   return value;
 }
 
