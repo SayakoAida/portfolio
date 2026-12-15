@@ -36,10 +36,11 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     {/* ===== トップ画像 ===== */}
     <section class="tr-hero">
       <img class="tr-hero__img" src={src(data.heroImage)} alt="The Row boutique with the redesigned page on a laptop" width="1920" height="1080" />
-      <div class="tr-hero__text hero-drop">
-        <p class="tr-label tr-hero__top">{data.hero.top}</p>
-        <p class="tr-label tr-hero__left">{data.hero.left.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
-        <p class="tr-label tr-hero__right">{data.hero.right.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      {/* Home のトップ画像と同じく、はみ出た部分を隠す枠の中で、文字が上から滑り込んでくる */}
+      <div class="tr-hero__text">
+        <div class="tr-hero__clip tr-hero__top"><p class="tr-label tr-hero__drop" style="--d: 0.2s">{data.hero.top}</p></div>
+        <div class="tr-hero__clip tr-hero__left"><p class="tr-label tr-hero__drop" style="--d: 0.3s">{data.hero.left.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
+        <div class="tr-hero__clip tr-hero__right"><p class="tr-label tr-hero__drop" style="--d: 0.4s">{data.hero.right.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
       </div>
     </section>
 
@@ -332,8 +333,11 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
   .tr-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #d9d4cc; }
   .tr-hero__img { width: 100%; height: 100%; object-fit: cover; }
   .tr-hero__text { position: absolute; inset: 0; pointer-events: none; }
-  .tr-hero__top { position: absolute; left: 0; right: 0; top: 24.2%; text-align: center; color: var(--ink); }
-  .tr-hero__left, .tr-hero__right { position: absolute; bottom: max(40px, 5.9vh); color: #fff; }
+  .tr-hero__clip { position: absolute; overflow: hidden; }
+  .tr-hero__drop { animation: drop-in 0.4s var(--ease-appear) var(--d) both; }
+  @media (prefers-reduced-motion: reduce) { .tr-hero__drop { animation: none; } }
+  .tr-hero__top { left: 0; right: 0; top: 24.2%; text-align: center; color: var(--ink); }
+  .tr-hero__left, .tr-hero__right { bottom: max(40px, 5.9vh); color: #fff; }
   .tr-hero__left { left: clamp(16px, 4.17vw, 80px); }
   .tr-hero__right { right: clamp(16px, 4.17vw, 80px); text-align: right; }
 
