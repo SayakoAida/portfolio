@@ -315,7 +315,8 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     font-family: var(--tr-sans);
     color: var(--ink);
   }
-  .tr p, .tr h2 { margin: 0; }
+  /* 余白をゼロにする下地。:where で強さをゼロにして、各クラスの margin（キャプションや Target の前の1行分の空きなど）が効くようにする */
+  :global(:where(.tr p, .tr h2)) { margin: 0; }
   /* 影まで含めた画像が画面の端からはみ出しても、横にスクロールしないようにする */
   .tr > section { overflow-x: clip; }
   .tr ul, .tr ol { list-style: none; margin: 0; padding: 0; }
