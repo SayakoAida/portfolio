@@ -46,19 +46,19 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
 
     {/* ===== 概要（Overview、Problem、Solution） ===== */}
     <section class="tr-intro">
-      <div class="tr-intro__brand">
+      <div class="tr-intro__brand" data-reveal>
         <img class="tr-intro__logo" src={src(data.intro.logo)} alt="THE ROW" width="360" height="41" />
         <p class="tr-intro__wordmark">{data.intro.wordmark.map((l, i) => <>{i > 0 && <br />}<span class={i ? "is-sub" : ""}>{l}</span></>)}</p>
       </div>
       <div class="tr-intro__blocks">
         {data.intro.blocks.map((b, i) => (
           <div class={`tr-intro__block is-${i}`}>
-            <div class="tr-intro__head">
+            <div class="tr-intro__head" data-reveal>
               <span>{b.label}</span>
               <span class="tr-num">{b.num}</span>
             </div>
-            <p class="tr-body">{pick(b.body)}</p>
-            {b.meta && <p class="tr-body tr-intro__meta">{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
+            <p class="tr-body" data-words>{pick(b.body)}</p>
+            {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
           </div>
         ))}
       </div>
@@ -83,7 +83,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
         </div>
         <div class="tr-issues">
           {data.audit.groups.map((g) => (
-            <div class="tr-issues__group">
+            <div class="tr-issues__group" data-reveal>
               <div class="tr-issues__principle">
                 <p class="tr-issues__title">{pick(g.title)}</p>
                 <p class="tr-issues__sub">{g.sub}</p>
@@ -124,11 +124,11 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
         <div class="tr-shot" data-reveal style="--dur: 0.8s">
           <img src={src(data.beforeAfter.before.src)} alt="The original page" style={shotImg(data.beforeAfter.before)} width={data.beforeAfter.before.render.w} height={data.beforeAfter.before.render.h} loading="lazy" />
         </div>
-        <p class="tr-label tr-ba__label">{data.beforeAfter.beforeLabel}</p>
+        <p class="tr-label tr-ba__label" data-reveal>{data.beforeAfter.beforeLabel}</p>
         <div class="tr-shot tr-ba__after" data-reveal style="--dur: 0.8s">
           <img src={src(data.beforeAfter.after.src)} alt="The redesigned page" style={shotImg(data.beforeAfter.after)} width={data.beforeAfter.after.render.w} height={data.beforeAfter.after.render.h} loading="lazy" />
         </div>
-        <p class="tr-label tr-ba__label">{data.beforeAfter.afterLabel}</p>
+        <p class="tr-label tr-ba__label" data-reveal>{data.beforeAfter.afterLabel}</p>
       </div>
     </section>
 
@@ -151,7 +151,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
                 <img src={src(s.src)} alt={`${area.title}, ${s.kind}`} style={shotImg(s)} width={s.render.w} height={s.render.h} loading="lazy" />
                 {s.pins.map((p, k) => <span class="tr-pin" style={pinStyle(p, s.box) + `;--k:${k}`}>{p.n}</span>)}
               </div>
-              {s.label && <p class="tr-label tr-area__label">{s.label}</p>}
+              {s.label && <p class="tr-label tr-area__label" data-reveal>{s.label}</p>}
             </>
           ))}
           {area.cards && (
@@ -162,21 +162,21 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
                     <img src={src(s.src)} alt={`${area.title}, ${s.kind}`} style={shotImg(s)} width={s.render.w} height={s.render.h} loading="lazy" />
                     {s.pins.map((p, k) => <span class="tr-pin" style={pinStyle(p, s.box) + `;--k:${k}`}>{p.n}</span>)}
                   </div>
-                  <p class="tr-label tr-area__label">{s.label}</p>
+                  <p class="tr-label tr-area__label" data-reveal>{s.label}</p>
                 </div>
               ))}
             </div>
           )}
 
           <div class="tr-block">
-            <div class="tr-block__head">
+            <div class="tr-block__head" data-reveal>
               <span>{area.title}</span>
               <span class="tr-num">{area.num}</span>
             </div>
-            <p class="tr-body">{pick(area.lead)}</p>
+            <p class="tr-body" data-words>{pick(area.lead)}</p>
             <ul class="tr-block__list">
               {area.items.map((it) => (
-                <li class="tr-item">
+                <li class="tr-item" data-reveal>
                   <span class="tr-item__n">{it.n}</span>
                   <div class="tr-item__pair">
                     <p><span class="tr-item__tag is-before">BEFORE</span><span class="tr-item__text">{pick(it.before)}</span></p>
@@ -185,7 +185,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
                 </li>
               ))}
             </ul>
-            {area.note && <p class="tr-block__note">{pick(area.note)}</p>}
+            {area.note && <p class="tr-block__note" data-reveal>{pick(area.note)}</p>}
           </div>
         </div>
       </section>
@@ -209,14 +209,14 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
           ))}
         </div>
         <div class="tr-block">
-          <div class="tr-block__head">
+          <div class="tr-block__head" data-reveal>
             <span>{data.rules.title}</span>
             <span class="tr-num">{data.rules.num}</span>
           </div>
-          <p class="tr-body">{pick(data.rules.lead)}</p>
+          <p class="tr-body" data-words>{pick(data.rules.lead)}</p>
           <ol class="tr-rules__list">
             {data.rules.list.map((r, k) => (
-              <li class="tr-item">
+              <li class="tr-item" data-reveal>
                 <span class="tr-item__n">{k + 1}</span>
                 <span class="tr-item__text">{pick(r)}</span>
               </li>
@@ -230,13 +230,13 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     <section class="tr-motion">
       <div class="tr-stage">
         <div class="tr-split">
-          <p class="tr-split__title">{data.motionDesktop.title}</p>
-          <p class="tr-body">{pick(data.motionDesktop.text)}</p>
+          <p class="tr-split__title" data-reveal>{data.motionDesktop.title}</p>
+          <p class="tr-body" data-words>{pick(data.motionDesktop.text)}</p>
         </div>
         <div class="tr-gif" data-reveal style="--dur: 0.8s">
           <img src={src(data.motionDesktop.gif)} alt="Recording of the menu and the filter drawer on desktop" width="1280" height="800" loading="lazy" />
         </div>
-        <p class="tr-label tr-motion__caption">{data.motionDesktop.caption}</p>
+        <p class="tr-label tr-motion__caption" data-reveal>{data.motionDesktop.caption}</p>
       </div>
     </section>
 
@@ -244,8 +244,8 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     <section class="tr-motion is-phone">
       <div class="tr-stage">
         <div class="tr-split">
-          <p class="tr-split__title">{data.motionPhone.title}</p>
-          <p class="tr-body">{pick(data.motionPhone.text)}</p>
+          <p class="tr-split__title" data-reveal>{data.motionPhone.title}</p>
+          <p class="tr-body" data-words>{pick(data.motionPhone.text)}</p>
         </div>
         <div class="tr-phones">
           {data.motionPhone.phones.map((ph, k) => (
@@ -275,15 +275,15 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     <section class="tr-widths">
       <div class="tr-stage">
         <div class="tr-split">
-          <p class="tr-split__title">{data.widths.title}<span class="tr-num">{data.widths.num}</span></p>
-          <p class="tr-body">{pick(data.widths.text)}</p>
+          <p class="tr-split__title" data-reveal>{data.widths.title}<span class="tr-num">{data.widths.num}</span></p>
+          <p class="tr-body" data-words>{pick(data.widths.text)}</p>
         </div>
         <div class="tr-widths__devices">
           <figure class="tr-widths__desktop">
             <div class="tr-shot" data-reveal style="--dur: 0.8s">
               <img src={src(data.widths.desktop.src)} alt="The page at desktop width" style={shotImg(data.widths.desktop)} width={data.widths.desktop.render.w} height={data.widths.desktop.render.h} loading="lazy" />
             </div>
-            <figcaption class="tr-label tr-widths__caption">{data.widths.desktop.caption}</figcaption>
+            <figcaption class="tr-label tr-widths__caption" data-reveal>{data.widths.desktop.caption}</figcaption>
           </figure>
           <div class="tr-widths__row">
             {[data.widths.tablet, data.widths.phone].map((d, k) => (
@@ -291,7 +291,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
                 <div class="tr-shot" data-reveal style={`--dur: 0.8s; --delay:${0.1 + k * 0.15}s`}>
                   <img src={src(d.src)} alt={k ? "The menu panel on a phone" : "The menu panel on a tablet"} style={shotImg(d)} width={d.render.w} height={d.render.h} loading="lazy" />
                 </div>
-                <figcaption class="tr-label tr-widths__caption is-low">{d.caption}</figcaption>
+                <figcaption class="tr-label tr-widths__caption is-low" data-reveal>{d.caption}</figcaption>
               </figure>
             ))}
           </div>
