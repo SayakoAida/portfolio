@@ -442,9 +442,10 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
   .tr-gif img { width: 100%; height: auto; }
   .tr-motion__caption { margin-top: 24px; color: #323232; }
   .tr-phones { margin-top: 80px; display: flex; justify-content: center; gap: 8.94%; }
-  .tr-phones__item { width: 29.1%; }
+  /* 枠の丸みと余白は、電話1台分の幅を基準にする（cqw は親要素の幅で決まるため、ここで基準を作る） */
+  .tr-phones__item { width: 29.1%; container-type: inline-size; }
   .tr-phones .tr-motion__caption { margin-top: 40px; color: #111; }
-  .tr-phone { container-type: inline-size; aspect-ratio: 372.6 / 781.2; background: #1b1b1d; border-radius: 14.98cqw; padding: 2.95cqw; box-shadow: 0 36px 72px rgba(0, 0, 0, 0.1); }
+  .tr-phone { box-sizing: border-box; width: 100%; aspect-ratio: 372.6 / 781.2; background: #1b1b1d; border-radius: 14.98cqw; padding: 2.95cqw; box-shadow: 0 36px 72px rgba(0, 0, 0, 0.1); }
   .tr-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 12.08cqw; }
 
   /* ---------- 画面幅ごと ---------- */
