@@ -90,6 +90,8 @@ export default {
   audit: {
     image: shot("audit.webp", { x: 240, y: 140, w: 1440, h: 1013 }, { x: 144, y: 80, w: 1632, h: 1205 }),
     alt: "The original The Row outerwear page, with numbered marks on each issue",
+    // 番号の印は画像に焼き込まず、ほかの画面と同じく順番に現れるようにしています
+    pins: [pin("1", 803, 155), pin("2", 501, 226), pin("3", 1498, 226), pin("4", 1546, 226), pin("5", 544, 275), pin("6", 584, 760), pin("7", 272, 972), pin("8a", 1312, 1008), pin("8b", 1605, 1002), pin("9", 1312, 1042)],
     groups: [
       { title: { en: "The current state is hidden", ja: "現状の確認ができない" }, sub: "Visibility of system status", items: [["1", "Header"], ["2", "Header"], ["3", "Filters"], ["4", "Filters"]] },
       { title: { en: "Hard to use efficiently", ja: "より効果的に使用したい" }, sub: "Flexibility and efficiency of use", items: [["5", "Product cards"]] },

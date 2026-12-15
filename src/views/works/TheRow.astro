@@ -77,8 +77,9 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
     {/* ===== 監査した画面と9件の改善点 ===== */}
     <section class="tr-audit">
       <div class="tr-audit__stage">
-        <div class="tr-shot" data-reveal style="--dur: 0.8s">
+        <div class="tr-shot tr-pins is-before" data-reveal style={`--dur: 0.8s; --pw:${data.audit.image.box.w}`}>
           <img src={src(data.audit.image.src)} alt={data.audit.alt} style={shotImg(data.audit.image)} width={data.audit.image.render.w} height={data.audit.image.render.h} loading="lazy" />
+          {data.audit.pins.map((p, k) => <span class="tr-pin" style={pinStyle(p, data.audit.image.box) + `;--k:${k}`}>{p.n}</span>)}
         </div>
         <div class="tr-issues">
           {data.audit.groups.map((g) => (
