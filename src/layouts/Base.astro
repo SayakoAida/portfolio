@@ -43,6 +43,8 @@ const font = (f) => withBase(`/fonts/${f}`);
     ) : (
       <></>
     )}
+    {/* ページごとに追加したいもの（フォントなど） */}
+    <slot name="head" />
   </head>
   <body>
     <Navbar lang={lang} path={path} />
