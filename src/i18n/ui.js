@@ -111,7 +111,7 @@ export function localizePath(path, lang) {
 
 // このサイトにすでにあるページ。ここにないページ（Works、About、Contact など）は、
 // 移行が終わるまで今の Framer サイトにリンクします。ページを作ったらここに足してください。
-const builtPages = ["/", "/works", "/about", "/contact", "/works/fashion-connect"];
+const builtPages = ["/", "/works", "/about", "/contact", "/works/fashion-connect", "/works/the-row"];
 export function pageHref(path, lang) {
   return builtPages.includes(path) ? localizePath(path, lang) : `https://sayakoaida.com${path}`;
 }
@@ -119,6 +119,8 @@ export function pageHref(path, lang) {
 // Framer に置いてある画像を読み込むためのURL
 // 本番前に画像を public/images に保存したら、ここを書き換えるだけで全ページが切り替わります。
 export function img(id, width = 2000) {
+  // 「/」で始まるものは、このサイトの public/ に置いた画像
+  if (id.startsWith("/")) return withBase(id);
   return `https://framerusercontent.com/images/${id}?scale-down-to=${width}`;
 }
 
