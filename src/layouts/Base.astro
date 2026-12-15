@@ -72,20 +72,39 @@ const showBottomBlur = !path.startsWith("/works/");
     </script>
     <script is:inline>
       // 文字を単語ごとに分ける（Framer の「word」と同じく、スペースで区切る）
+      // 日本語のかたまりは言葉の切れ目でさらに分け、行が言葉の途中や英語の名前の途中で切れないようにする（動き出す順番は変えない）
+      const CJK = /[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/;
+      const NO_BEFORE = /^[、。，．・：；？！）」』】〕〉》”’ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々)\],.:;!?%]/;
+      const NO_AFTER = /[「『（【〔〈《“‘(\[]$/;
+      const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+      const chunks = (part) => {
+        if (!seg || !CJK.test(part)) return [part];
+        const out = [];
+        for (const { segment } of seg.segment(part)) {
+          const prev = out[out.length - 1];
+          const join = prev !== undefined && (
+            (!CJK.test(prev.slice(-1)) && !CJK.test(segment[0])) || NO_BEFORE.test(segment) || NO_AFTER.test(prev));
+          if (join) out[out.length - 1] += segment; else out.push(segment);
+        }
+        return out;
+      };
       document.querySelectorAll("[data-words]").forEach((el) => {
         let i = 0;
         const walk = (node) => {
           [...node.childNodes].forEach((child) => {
             if (child.nodeType === 3) {
               const frag = document.createDocumentFragment();
-              child.textContent.split(/(\s+)/).forEach((part) => {
+              child.textContent.split(/([ \t\n\r]+)/).forEach((part) => {
                 if (!part) return;
-                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-                const s = document.createElement("span");
-                s.className = "w";
-                s.style.setProperty("--i", i++);
-                s.textContent = part;
-                frag.appendChild(s);
+                if (/^[ \t\n\r]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                const n = i++;
+                chunks(part).forEach((c) => {
+                  const s = document.createElement("span");
+                  s.className = "w";
+                  s.style.setProperty("--i", n);
+                  s.textContent = c;
+                  frag.appendChild(s);
+                });
               });
               child.replaceWith(frag);
             } else if (child.nodeType === 1) walk(child);
