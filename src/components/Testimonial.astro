@@ -40,6 +40,8 @@ const { item, lang } = Astro.props;
 
   /* タブレット（810から1439px） */
   @media (max-width: 1439.98px) {
+    /* 縦に並ぶときは中身の高さに合わせる（flex: 1 1 0 のままだとカードがつぶれていた） */
+    .testi { flex: 0 0 auto; }
     .testi__glass { min-height: 0; }
     .testi__panel { padding: 40px 60px; }
   }
