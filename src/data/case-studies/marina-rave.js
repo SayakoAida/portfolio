@@ -55,7 +55,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "Combining the two campaigns into a single shoot day maximized a limited budget without compromising the output. The simplified concept kept its core energy while supporting the faster, higher volume shooting the Facewear catalogue required, delivering both an impactful lifestyle campaign and a complete sales catalogue within the original timeline.",
-            ja: "2つのキャンペーンを1日の撮影にまとめたことで、仕上がりの質を落とさずに限られた予算を最大限に生かせました。しぼり込んだコンセプトは核となる勢いを保ちながら、Facewear のカタログに必要な、速くて量の多い撮影にも対応できました。その結果、当初のスケジュールの中で、印象に残るライフスタイルのキャンペーンと、そろった販売用カタログの両方を届けることができました。",
+            ja: "2つのキャンペーンを1日の撮影にまとめることで、限られた予算を有効に活用しながら、仕上がりの質も維持しました。コンセプトをシンプルにしつつ、レイヴらしいエネルギーは残すことで、撮影点数の多いFacewearのカタログ撮影にも対応。予定していたスケジュール内で、印象に残るライフスタイルキャンペーンと、販売に必要なカタログ写真の両方を完成させました。",
           },
         },
       ],
