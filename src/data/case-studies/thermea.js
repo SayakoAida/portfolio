@@ -171,13 +171,13 @@ export default {
     num: "03",
     lead: {
       en: "The global overview page I built closes four gaps in one place:",
-      ja: "作った Global Overview ページは、4つの足りなかったところをひとつの場所で埋めます。",
+      ja: "新しく作成したGlobal Overviewページでは、これまで不足していた4つの情報をひとつのページにまとめました。",
     },
     items: [
-      { title: { en: "Brand origin up front" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」は、20年前に Chelsea で最初の火がともされた物語から始まります。About ページに埋もれていた内容が、ページを開いた瞬間に伝わるようになりました。" } },
-      { title: { en: "All three locations from the start" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitby を写真とひとことの特徴つきで横に並べました。矢印を開く必要はなく、違いがすぐに分かります。" } },
-      { title: { en: "Pricing in one place" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Access の料金を並べて表示しました。Winnipeg $97、Chelsea $99、Whitby $127。これまで施設ごとのサイトを見に行く必要があったものが、ひとつの画面で比べられます。" } },
-      { title: { en: "Differences as a comparison table" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna Collection と Bath Collection を、施設ごとにあるかないかのシンプルな印で並べました。どのサウナがどこにあるのかがひと目で分かります。施設ごとのサイトをひとつずつ見て比べていたものが、ひとつの表にまとまりました。" } },
+      { title: { en: "Brand origin up front", ja: "ブランドの成り立ちを最初に伝える" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」というコンセプトのもと、20年前にChelseaで最初の施設が誕生したところから、ブランドのストーリーを紹介しています。これまでAboutページに掲載されていた情報を、ページを開いてすぐに目に入る位置に配置しました。" } },
+      { title: { en: "All three locations from the start", ja: "3つのロケーションを一覧で紹介" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitbyを写真とそれぞれの特徴を添えて横並びにしました。メニューを開かなくても、3つのロケーションの存在と違いがひと目で分かります。" } },
+      { title: { en: "Pricing in one place", ja: "料金をひと目で比較" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Accessの料金を一覧にしました。Winnipegは$97、Chelseaは$99、Whitbyは$127。これまで各ロケーションのサイトを個別に確認する必要があった料金を、ひとつの画面で比較できます。" } },
+      { title: { en: "Differences as a comparison table", ja: "施設ごとの設備を比較" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna CollectionとBath Collectionについて、各ロケーションにある設備を表にまとめました。どのロケーションでどの設備を利用できるのかが、ひと目で分かります。これまで個別のサイトを行き来して確認していた情報を、ひとつの表で比較できるようにしました。" } },
     ],
   },
 
@@ -187,11 +187,11 @@ export default {
     title: "Booking Page.",
     lead: {
       en: "The booking flow stacked up anxiety and friction.\nThe three steps were vaguely divided, the calendar showed only one month, availability was unclear,\nand locker gender selection could only be handled by phone.",
-      ja: "予約の流れには、不安とつまずきが積み重なっていました。\n3つのステップの区切りがあいまいで、カレンダーは1か月分しか表示されず、空き状況も分かりにくく、\nロッカーの性別の選択は電話でしかできませんでした。",
+      ja: "予約の流れには、いくつもの分かりにくい点がありました。\n3つのステップの区切りがあいまいで、カレンダーには1か月分しか表示されず、空き状況も把握しにくい状態でした。また、ロッカーに関して不安がある人は電話で問い合わせる必要がありました。",
     },
     why: {
       en: "A first time visitor could not move through it with confidence.",
-      ja: "初めての人が安心して進める流れではありませんでした。",
+      ja: "初めて利用する人にとって、安心して予約を進められる流れとはいえませんでした。",
     },
   },
 
