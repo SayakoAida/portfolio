@@ -4,28 +4,28 @@
 
 export const services = [
   {
-    line: [["Brand", false], ["Identity", true]],
-    detail: { en: "Positioning, identity systems, brand guidelines", ja: "ブランドの位置づけ、アイデンティティ、ガイドライン" },
+    line: [["Branding", false]],
+    detail: { en: "Everything for your brand: logos, guidelines and merchandise", ja: "ブランドのすべてを：ロゴ、ガイドライン、グッズ" },
   },
   {
-    line: [["Art", true], ["Direction", false]],
-    detail: { en: "Concepts, shot lists, on set direction", ja: "コンセプトづくり、ショットリスト、撮影現場のディレクション" },
+    line: [["Campaigns", true]],
+    detail: { en: "One idea, every format: concepts, key visuals and art direction", ja: "ひとつのアイデアを、あらゆる形に：コンセプト、キービジュアル、アートディレクション" },
+  },
+  {
+    line: [["Print", false]],
+    detail: { en: "Made to be held: posters, catalogues and labels", ja: "手に取ってもらうために：ポスター、カタログ、ラベル" },
+  },
+  {
+    line: [["Web &", false], ["Apps", true]],
+    detail: { en: "Easy to use, easy to love: websites, apps and prototypes", ja: "使いやすく、愛されるものに：ウェブサイト、アプリ、プロトタイプ" },
+  },
+  {
+    line: [["Marketing", true], ["Design", false]],
+    detail: { en: "Ready to share: social posts, ads and presentations", ja: "すぐにシェアできる形に：SNS の投稿、広告、プレゼン資料" },
   },
   {
     line: [["Photo", false], ["Retouching", true]],
-    detail: { en: "Campaign comps, final retouching, image treatment", ja: "キャンペーンのカンプ、仕上げのレタッチ、画像の加工" },
-  },
-  {
-    line: [["Print & Digital", true], ["Design", false]],
-    detail: { en: "Posters, catalogues, lookbooks, labels, social, digital ads", ja: "ポスター、カタログ、ルックブック、ラベル、SNS、デジタル広告" },
-  },
-  {
-    line: [["Typography &", false], ["Title Cards", true]],
-    detail: { en: "Original typefaces and title cards for film", ja: "映画のためのオリジナル書体とタイトルカード" },
-  },
-  {
-    line: [["UX & UI", true], ["Design", false]],
-    detail: { en: "Heuristic reviews, site maps, prototypes, design systems", ja: "ヒューリスティック評価、サイト構成、プロトタイプ、デザインシステム" },
+    detail: { en: "Photos at their best: colour, cleanup and compositing", ja: "写真をいちばんよい状態に：色の調整、不要なものの除去、合成" },
   },
 ];
 

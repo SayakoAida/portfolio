@@ -18,7 +18,7 @@ export default {
     ja: "マーケティングチームから、Fan Ink の新しいアクセサリーライン「Facewear」を紹介し広めるための B2B セールスカタログの依頼がありました。小売店に向けて商品を発表し売り込むためのツールです。新鮮で印象に残るビジュアルにしながら、Fan Ink らしさとのつながりを保つことが目標でした。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Logo Creation", "Marketing Collateral"] },
-  team: { en: ["CD: William Waterman", "Manager: Mattew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
+  team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
 
   sections: [
     { type: "wide", media: { video: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4" } },

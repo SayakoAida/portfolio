@@ -55,7 +55,7 @@ export default {
         {
           heading: { en: "Results & Metrics" },
           body: {
-            en: "Contibuted in supporting Hackergal with a consistent visual language across reporting, social, and educational touchpoints.",
+            en: "Contributed in supporting Hackergal with a consistent visual language across reporting, social, and educational touchpoints.",
             ja: "レポート、SNS、教材のどの接点でも一貫したビジュアルの言葉で、Hackergal の活動を支えました。",
           },
         },
