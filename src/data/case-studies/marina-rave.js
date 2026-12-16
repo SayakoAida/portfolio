@@ -29,6 +29,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "Inspired by 90s rave culture, \"Marina Rave\" paired studio lighting with a snapshot style, imagining a photographer capturing candid and posed moments inside a club, supported by props like smiley balloons, rave posters, and lollipops, plus effects like laser pointers or fisheye lenses.\n\nTo fit the Facewear catalogue into the same shoot day, I simplified the concept while keeping its core identity: one background colour, no laser pointer, and the two situations merged into one simpler style. Facewear was scheduled first to account for its higher shot volume.",
             ja: "90年代のレイブカルチャーに着想を得た「Marina Rave」は、スタジオのライティングとスナップ写真のような撮り方を組み合わせたものです。クラブの中でフォトグラファーが自然な瞬間とポーズを取った瞬間を切り取る様子をイメージし、スマイルの風船、レイブのポスター、ロリポップなどの小道具に、レーザーポインターや魚眼レンズの効果を加えました。\n\nFacewear のカタログを同じ撮影日に収めるため、コンセプトの核は残したまま内容をしぼりました。背景色は1色にし、レーザーポインターはなくし、2つのシチュエーションを1つのシンプルなスタイルにまとめました。カット数の多い Facewear を先に撮る段取りにしました。",

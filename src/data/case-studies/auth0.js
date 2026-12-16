@@ -15,7 +15,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "Auth0 is a leading identity platform that simplifies authentication and authorization for development teams. I designed custom digital assets for the Auth0 Design Blog, following the brand guidelines, to help clarify technical concepts and increase engagement. The goal was to create light, approachable imagery that introduced each speaker's message through a playful lens, making the brand feel more relatable to a wider audience.",
-    ja: "Auth0 は、開発チームの認証と認可をシンプルにする、代表的なアイデンティティプラットフォームです。ブランドガイドラインに沿って Auth0 デザインブログのためのオリジナルのデジタル素材をデザインし、技術的な内容をわかりやすくして、読まれるきっかけをつくりました。目標は、軽やかで親しみやすい絵で各スピーカーのメッセージを遊び心のある形で紹介し、より多くの人にブランドを身近に感じてもらうことでした。",
+    ja: "Auth0は、開発チーム向けに認証・認可の仕組みをシンプルにする、主要なアイデンティティプラットフォームです。ブランドガイドラインに沿って、Auth0のデザインブログ用にオリジナルのビジュアル素材を制作しました。技術的な内容を視覚的にわかりやすく伝え、記事に興味を持ってもらうことが目的です。軽やかで親しみやすいイラストを通じて、各スピーカーのメッセージを遊び心のある形で紹介し、より多くの人にブランドを身近に感じてもらえる表現を目指しました。",
   },
   contribution: { en: ["Custom Illustrations", "Digital Content for Medium"] },
   team: { en: ["Client: Auth0 team", "Illustration: Sayako Aida"] },
@@ -29,16 +29,17 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The direction was built on a geometric foundation, using everyday motifs as metaphors for technical ideas. Gradients and soft layering added a sense of lightness, keeping the illustrations approachable rather than purely technical.",
-            ja: "幾何学的な形を土台にし、身近なモチーフを技術的な考え方のたとえとして使う方向性にしました。グラデーションとやわらかな重なりで軽さを加え、技術一辺倒ではない、親しみやすいイラストにしました。",
+            ja: "幾何学的な形をベースに、身近なモチーフを技術的な概念に置き換えて表現しました。グラデーションや柔らかな色の重なりで軽やかさを加え、技術的な内容にも親しみを感じられるイラストに仕上げました。",
           },
         },
         {
           heading: { en: "Design & Rationale" },
           body: {
             en: "Using drafts summarizing each blog's main ideas, I created line drawings to visualize the content, then finalized the direction before adding colour to complete the illustrations.",
-            ja: "各ブログの要点をまとめた下書きをもとに、内容を形にする線画を描き、方向性を決めてから色を加えてイラストを仕上げました。",
+            ja: "各ブログの要点をまとめた下書きをもとに、内容を視覚的に表現する線画を描き、方向性を固めてから色を加えて仕上げました。",
           },
         },
       ],
@@ -55,7 +56,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "Contributed to supporting the Auth0 Design Blog with a consistent, approachable visual identity, turning technical speaker content into imagery that felt light and human rather than purely corporate.",
-            ja: "一貫した親しみやすいビジュアルで Auth0 デザインブログを支え、スピーカーの技術的な内容を、堅い企業らしさではなく軽やかで人間味のある絵にしました。",
+            ja: "一貫性のある親しみやすいビジュアルを通じてAuth0のデザインブログを支えました。スピーカーの技術的なメッセージを、堅い企業イメージにとらわれず、軽やかで人間味のあるイラストで表現しました。",
           },
         },
       ],

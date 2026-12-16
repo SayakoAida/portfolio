@@ -22,7 +22,7 @@ const paras = (v) => (v ? String(tr(v, lang)).split(/\n\s*\n/) : []);
     {columns.map((c) => (
       <div class="panel__col">
         {c.groups.map((g) => (
-          <div class="panel__group">
+          <div class={`panel__group ${g.ink ? "panel__group--ink" : ""}`}>
             {g.eyebrow && <h3 class="h6" data-words style="--stagger: 0.05s">{tr(g.eyebrow, lang)}</h3>}
             {g.heading && <p class="panel__heading">{tr(g.heading, lang)}</p>}
             {paras(g.body).map((p) => <p class="body">{p}</p>)}
@@ -53,6 +53,8 @@ const paras = (v) => (v ? String(tr(v, lang)).split(/\n\s*\n/) : []);
   /* Framer の「Body Bold 2」と同じ */
   .panel__heading { font-size: 14px; font-weight: 600; line-height: 1.8; letter-spacing: 0.03em; color: var(--black-60); }
   .panel__group .body { white-space: pre-line; }
+  /* Framer で黒の本文は ink: true で黒にする（ほかは灰色） */
+  .panel__group--ink > .body { color: var(--black); }
   .panel__items { display: flex; flex-direction: column; gap: 1em; }
   .panel__item-title { font-weight: 600; color: var(--black); }
   .panel__btn { margin-top: auto; }
