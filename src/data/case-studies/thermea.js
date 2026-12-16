@@ -230,7 +230,7 @@ export default {
     num: "06",
     text: {
       en: "Every page of the redesign, from the Global Overview page to the three booking steps, in one view. The interactive mockup lets you click through the whole flow.",
-      ja: "Global Overview ページから予約の3つのステップまで、作り直したすべての画面をひとつにまとめました。動くモックアップで、流れ全体をクリックしながら見られます。",
+      ja: "Global Overviewページから予約完了まで、今回 redesign したすべての画面をひとつのプロトタイプにまとめました。クリックしながら、サイト全体の構成と予約までの流れを確認できます。",
     },
     image: { src: "s35kVwTGSoWuBKO9tNP4GvQpH4.webp", caption: "FINAL DESIGN  /  ALL SCREENS" },
     link: { label: "View interactive mockup", url: "https://www.figma.com/proto/O0kw6cyl4mGXOnfbHwjSxc/Thermea-Spa-Village?page-id=0%3A1&node-id=104-867&p=f&viewport=-581%2C21%2C0.5&t=SqEVYg0IDOKquCFs-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=104%3A867" },
