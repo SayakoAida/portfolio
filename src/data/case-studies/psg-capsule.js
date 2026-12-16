@@ -57,8 +57,8 @@ export default {
         {
           heading: { en: "Results & Metrics" },
           body: {
-            en: "The final images provided the marketing teams a consistent set of visuals to use across the campaign.",
-            ja: "完成した写真は、マーケティングチームがキャンペーン全体で使える、統一感のあるビジュアル一式になりました。",
+            en: "The final visuals were used across social media, press materials, and the website, creating a consistent look and feel throughout the campaign.",
+            ja: "完成したビジュアルは、SNS投稿やプレス向け資料、ウェブサイトなどに展開され、キャンペーン全体で一貫したイメージを伝えるために活用されました。",
           },
         },
       ],
