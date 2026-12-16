@@ -61,7 +61,7 @@ export default {
           heading: { en: "Results & Metrics - Overall" },
           body: {
             en: "The finished typeface and title cards were received well by the director, Joachim Trier, and his longtime collaborator, Eskil Vogt, who felt they were perfect and set a light, joyful mood fitting the film's genre.",
-            ja: "完成した書体とタイトルカードは、ヨアキム・トリアー監督と、長年の共同脚本家エスキル・フォクトに好評でした。2人からは、作品のジャンルにふさわしい軽やかで楽しい雰囲気を作っていて、完璧だという言葉をもらいました。",
+            ja: "完成した書体とタイトルカードは、ヨアキム・トリアー監督と長年の共同脚本家であるエスキル・フォクトからも高く評価されました。作品のジャンルにふさわしい、軽やかで楽しい雰囲気に仕上がっており、「完璧だ」との言葉をいただきました。",
           },
         },
       ],
