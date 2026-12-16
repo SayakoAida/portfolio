@@ -26,11 +26,11 @@ export default {
         num: "01",
         body: {
           en: "Thermea Spa Village is a Canadian thermal spa with locations in Chelsea, Winnipeg, and Whitby. Tracing the friction in the booking flow led to the root cause: the brand had no clear entry point. So I built a Global Overview page as that entry, then rebuilt the booking flow it leads into.",
-          ja: "Thermea Spa Village は、Chelsea、Winnipeg、Whitby に施設を持つカナダの温浴スパです。予約の流れのつまずきをたどっていくと、ブランドにはっきりとした入り口がないという根本の原因にたどり着きました。そこで入り口となる Global Overview ページを作り、その先につながる予約の流れを作り直しました。",
+          ja: "Thermea Spa Villageは、カナダのChelsea、Winnipeg、Whitbyに施設を展開するスパブランドです。\n\n特別な日のためにスパを探していた際、ウェブサイトの情報がわかりにくく、施設やサービスを比較するのに苦労しました。予約までの流れをさかのぼって調べたところ、予約画面だけでなく、その前段階にある情報の見せ方にも課題があることがわかりました。\n\nそこで、ブランド全体を紹介するGlobal Overviewページを新たに設け、施設選びから予約まで、初めて訪れる人にもわかりやすい構成へと見直しました。",
         },
         meta: {
           en: ["Method: Heuristic evaluation (Nielsen), WCAG 2.1", "Scope: Heuristic evaluation, site mapping, prototyping", "Team: Solo designer, with AI (Claude & Gemini)", "Timeline: 7 weeks, self initiated"],
-          ja: ["Method：Heuristic evaluation (Nielsen), WCAG 2.1", "Scope：Heuristic evaluation, site mapping, prototyping", "Team：Solo designer, with AI (Claude & Gemini)", "Timeline：7 weeks, self initiated"],
+          ja: ["Method: ヒューリスティック評価（Nielsen）、WCAG 2.1", "Scope: ヒューリスティック評価、サイトマップ作成、プロトタイピング", "Team: 個人プロジェクト（AIツール：Claude、Geminiを活用）", "Timeline: 7週間、自主プロジェクト"],
         },
       },
       {
@@ -38,7 +38,7 @@ export default {
         num: "02",
         body: {
           en: "I found the site while looking for a spa for a special occasion, and it was hard to navigate. Following the friction back from the booking screen, the real problem sat earlier than the booking itself: understanding and comparing the offerings, ticket pricing, or their locations was not easy.",
-          ja: "特別な日のためのスパを探していてこのサイトを見つけましたが、どこに何があるのか分かりにくいと感じました。予約画面からつまずきをさかのぼっていくと、本当の問題は予約そのものより前にありました。サービスの内容、チケットの料金、施設の場所を理解して比べることが簡単ではなかったのです。",
+          ja: "特別な日に利用するスパを探してThermea Spa Villageのサイトを訪れましたが、施設ごとの違いやサービス内容を把握しにくく、どこから情報を見ればよいのか迷いました。\n\n予約画面からサイト全体を見直していくと、問題は予約の操作性だけではないことがわかりました。サービスの内容や料金、施設の場所といった、予約を決める前に知りたい情報が整理されておらず、施設同士を比較することも簡単ではありませんでした。",
         },
       },
       {
@@ -46,7 +46,7 @@ export default {
         num: "03",
         body: {
           en: "Clarify the brand's entry point and streamline the path to booking. That meant cutting redundancy, improving hierarchy, and giving first-time visitors enough context to decide with confidence.",
-          ja: "ブランドの入り口をはっきりさせ、予約までの道のりをすっきりさせること。そのために、重複をなくし、情報の優先順位を整え、初めて訪れた人が安心して決められるだけの情報を届けることを目指しました。",
+          ja: "まず、ブランド全体を紹介するページを設け、各施設の情報へスムーズにアクセスできる構成にしました。さらに、重複する情報を整理し、内容ごとに優先順位をつけ直すことで、サービスや料金、施設の違いを把握しやすくしました。\n\n初めて訪れる人が必要な情報を見つけ、自分に合った施設やプランを納得して選び、予約へ進めるサイトを目指しました。",
         },
       },
     ],
@@ -58,7 +58,7 @@ export default {
     title: "Confused as a customer.",
     lead: {
       en: "I reviewed the site as a first-time visitor (Navigation, Home, Gift, and Booking pages),\nmeasured against Nielsen's 10 Usability Heuristics and WCAG 2.1,\nto find root causes rather than rely on my own reaction.",
-      ja: "初めて訪れる人の目線で、ナビゲーション、ホーム、ギフト、予約の各ページを見直しました。\n自分の感じ方に頼るのではなく根本の原因を見つけるため、\nニールセンの10のユーザビリティ原則と WCAG 2.1 を基準にしました。",
+      ja: "初めて訪れる人の目線で、ナビゲーション、ホーム、ギフト、予約の各ページを見直しました。\n個人的な感覚だけで判断せず、使いにくさの原因を客観的に捉えるため、ニールセンの10のユーザビリティ原則とWCAG 2.1を評価の基準にしました。",
     },
     why: {
       en: "As a solo project, I used AI to estimate build complexity and flag technical limits, so the E1 to E5 scores reflect a realistic team process. On a real team, these would be confirmed with stakeholders.",
@@ -83,7 +83,7 @@ export default {
     num: "01",
     body: {
       en: "Before proposing changes, I mapped the existing site structure to see where the confusion came from. The same content repeats across the tree: Explore Spa Village, Thermal Experience, and Village Rituals each appear in several places (marked in purple). That redundancy is the structural source of the maze the user feels.",
-      ja: "改善案を出す前に、今のサイトの構造を図にして、分かりにくさがどこから来ているのかを確かめました。同じ内容がツリーのあちこちにくり返し出てきます。Explore Spa Village、Thermal Experience、Village Rituals は、それぞれ何か所にも出てきます（紫の印の部分）。この重複こそが、ユーザーが迷路のように感じる構造上の原因です。",
+      ja: "改善案を考える前に、まず現状のサイト構造を図に起こし、情報がわかりにくくなっている原因を調べました。\n\nその結果、同じ内容がサイト内の複数の場所に繰り返し配置されていることがわかりました。たとえば、Explore Spa Village、Thermal Experience、Village Rituals へのリンクが、それぞれ異なる階層に何度も登場しています（紫色の部分）。\n\nこうした情報の重複によって、ページ同士の関係や目的がわかりにくくなり、ユーザーがサイト内で迷いやすい構造になっていました。",
     },
   },
 
