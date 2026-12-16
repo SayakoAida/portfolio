@@ -15,7 +15,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "Fan Ink designs products that let sports fans display their team colours, targeting 19 to 30-year-olds. A previous campaign showed lifestyle-focused shots with props like books and clothing drove higher engagement. Based on this, the Spring/Summer 2023 campaign took a lifestyle direction, aligning products more closely with fans' everyday lives.",
-    ja: "Fan Ink は、スポーツファンが応援するチームの色を身につけられる商品を、19歳から30歳に向けて作っています。以前のキャンペーンで、本や服などの小道具を使ったライフスタイル寄りの写真の反応がよかったことがわかりました。そこで2023年春夏のキャンペーンではライフスタイルの方向に寄せ、商品をファンの毎日の暮らしにより近づけました。",
+    ja: "Fan Inkは、サッカーファンが応援するチームのカラーを日常に取り入れて楽しめるアイテムを展開するブランドです。19〜30歳を主なターゲットとしています。\n\n過去のキャンペーンでは、本や洋服などの小物を取り入れた、日常のワンシーンを切り取ったような写真が高い反響を得ていました。この結果を踏まえ、Spring/Summer 2023のキャンペーンでは、商品だけでなく、それを身につける人のライフスタイルも伝わるビジュアルを目指しました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Photo Retouching", "Marketing Collateral"] },
   team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: Zhongqi Liu", "Model: Ethan P"] },
@@ -32,7 +32,7 @@ export default {
           muted: true, // Framer では灰色の本文
           body: {
             en: "The concept, \"Fan's Sanctuary,\" follows an imaginary football enthusiast blending 90s nostalgia with contemporary streetwear, set in a loft-style studio designed to feel lived in. We sourced vintage \"Slam\" magazines, a football, and a 1990s PSG jersey to ground the world in a specific era, so the products felt like part of an everyday world.",
-            ja: "コンセプトは「Fan's Sanctuary」です。90年代へのなつかしさと今のストリートウェアを組み合わせる、架空のサッカー好きの人物を描きました。舞台は、人が暮らしている感じのあるロフト風のスタジオです。ヴィンテージの雑誌、サッカーボール、1990年代の PSG のユニフォームを集めて特定の時代の空気をつくり、商品が日常の一部に見えるようにしました。",
+            ja: "「Fan’s Sanctuary」をコンセプトに、90年代のノスタルジーと現代のストリートファッションを融合させた、パリのサッカーファンの暮らしをイメージしました。撮影には、実際に人が暮らしているような雰囲気のロフトスタジオを使用。90年代の『Slam』誌やサッカーボール、当時のPSGのユニフォームなどを取り入れ、時代感のある空間を目指しました。商品が日常の風景に自然に溶け込むようなビジュアルを目標にしています。",
           },
         },
         {
