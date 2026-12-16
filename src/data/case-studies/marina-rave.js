@@ -38,7 +38,7 @@ export default {
         {
           heading: { en: "Design & Rationale" },
           body: {
-            en: "I built a dual purpose studio setup that shifted quickly between the rave inspired lifestyle shots and the structured Facewear product photography. With two projects in one day, I built a detailed schedule and shot list in advance, and kept the team aligned using bullet pointed direction and reference images. I also handled the final photo retouching after the photographer's foundational edits.",
+            en: "I built a dual-purpose studio setup that shifted quickly between the rave-inspired lifestyle shots and the structured Facewear product photography. With two projects in one day, I built a detailed schedule and shot list in advance and kept the team aligned using bullet-pointed direction and reference images. I also handled the final photo retouching after the photographer's foundational edits.",
             ja: "レイブをイメージしたライフスタイルのカットと、きっちり見せる Facewear の商品撮影をすばやく切り替えられる、両方に使えるスタジオのセットを組みました。1日で2つの撮影を行うため、細かなスケジュールとショットリストを事前に作り、箇条書きの指示と参考画像でチームの認識をそろえました。フォトグラファーによる基本の調整のあと、最終のレタッチも担当しました。",
           },
         },
