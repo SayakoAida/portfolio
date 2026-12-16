@@ -125,6 +125,7 @@ const builtPages = [
   "/", "/works", "/about", "/contact",
   "/works/fashion-connect", "/works/the-row",
   "/works/fanink-marina-rave", "/works/nobis", "/works/onigiri-co", "/works/vvm", "/works/thermea-spa", "/works/rituale-concept",
+  "/works/hackergal", "/works/vogue-fno-2016", "/works/vogue-fno-2015", "/works/fanink-future-nostalgia", "/works/fanink-facewear", "/works/fanink-psg-capsule", "/works/auth0-illustration",
 ];
 export function pageHref(path, lang) {
   return builtPages.includes(path) ? localizePath(path, lang) : `https://sayakoaida.com${path}`;

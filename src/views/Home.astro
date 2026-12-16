@@ -13,6 +13,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const hero = getProject("fashion-connect");
 const spans = [4, 3, 3, 4];
+// Concept UX Works も Featured と同じ並び。3つ目は横幅いっぱいの1枚にする
+const uxSpans = [4, 3, 7];
 const count = (n) => `(${String(n).padStart(2, "0")})`;
 ---
 <Base
@@ -55,8 +57,12 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   <section class="section">
     <div class="container stack">
       <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
-      <div class="grid-ux" data-reveal>
-        {uxProjects.map((p, i) => <ProjectCard project={p} index={i} lang={lang} height="489px" />)}
+      <div class="grid-featured" data-reveal>
+        {uxProjects.map((p, i) => (
+          <div style={`grid-column: span ${uxSpans[i] ?? 4}`}>
+            <ProjectCard project={p} index={i} lang={lang} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -113,7 +119,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .intro__rest { color: var(--black-50); }
   .stack { display: flex; flex-direction: column; gap: 50px; }
   .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
-  .grid-ux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .services__item { display: flex; flex-direction: column; gap: 14px; padding: 40px 30px; background: var(--bg-darker); }
   .testimonials { display: flex; gap: 20px; }
@@ -138,7 +143,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .intro { min-height: 0; }
     .intro__inner { min-height: 0; gap: 40px; }
     .intro__text, .quote { width: 100%; }
-    .grid-featured, .grid-ux, .services { grid-template-columns: 1fr; }
+    .grid-featured, .services { grid-template-columns: 1fr; }
     .grid-featured > div { grid-column: auto !important; }
     .stack--testi { gap: 20px; }
     .story { grid-template-columns: 1fr; row-gap: 30px; }
