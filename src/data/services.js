@@ -20,11 +20,11 @@ export const services = [
     detail: { en: "Easy to use:\nwebsites, apps and prototypes", ja: "使いやすく：\nウェブサイト、アプリ、プロトタイプ" },
   },
   {
-    line: [["Marketing Design", false]],
+    line: [["Marketing", false]],
     detail: { en: "Ready to share:\nsocial posts, ads and presentations", ja: "すぐにシェアできる形に：\nSNS の投稿、広告、プレゼン資料" },
   },
   {
-    line: [["Photo Retouching", false]],
+    line: [["Retouching", false]],
     detail: { en: "Photos at their best:\ncolour, cleanup and compositing", ja: "写真をいちばんよい状態に：\n色の調整、不要なものの除去、合成" },
   },
 ];
