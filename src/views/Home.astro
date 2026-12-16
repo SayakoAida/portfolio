@@ -72,16 +72,22 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
       <h2 class="h3">{t("home.services")} {count(services.length)}</h2>
       <div class="services" data-reveal>
         <div class="services__col services__col--left">
-          {services.slice(0, 3).map((line) => (
-            <p class="services__line">{line.map(([text, italic], j) => (<>{j > 0 && " "}{italic ? <em>{text}</em> : text}</>))}</p>
+          {services.slice(0, 3).map((item) => (
+            <div class="services__item">
+              <p class="services__line">{item.line.map(([text, italic], j) => (<>{j > 0 && " "}{italic ? <em>{text}</em> : text}</>))}</p>
+              <p class="services__detail">{tr(item.detail, lang)}</p>
+            </div>
           ))}
         </div>
         <figure class="services__photo">
           <img src={img(servicesImage, 600)} alt="" width="600" height="800" loading="lazy" />
         </figure>
         <div class="services__col services__col--right">
-          {services.slice(3).map((line) => (
-            <p class="services__line">{line.map(([text, italic], j) => (<>{j > 0 && " "}{italic ? <em>{text}</em> : text}</>))}</p>
+          {services.slice(3).map((item) => (
+            <div class="services__item">
+              <p class="services__line">{item.line.map(([text, italic], j) => (<>{j > 0 && " "}{italic ? <em>{text}</em> : text}</>))}</p>
+              <p class="services__detail">{tr(item.detail, lang)}</p>
+            </div>
           ))}
         </div>
         <p class="services__caption">{servicesCaption}</p>
@@ -129,11 +135,12 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
   /* What I Can Do：真ん中に小さな写真（額縁のような枠つき）、左右に3行ずつ。左は右寄せ、右は左寄せで写真に寄せる */
   .services { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 60px; padding: 40px 0; }
-  .services__col { display: flex; flex-direction: column; gap: 6px; }
+  .services__col { display: flex; flex-direction: column; gap: 22px; }
   .services__col--left { text-align: right; }
   .services__col--right { text-align: left; }
   .services__line { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; color: var(--black); }
   .services__line em { font-style: italic; }
+  .services__detail { margin-top: 6px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--black-60); }
   .services__photo { margin: 0; width: 220px; padding: 14px; background: rgb(217, 199, 172); border-radius: 6px; }
   .services__photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
   .services__caption { grid-column: 1 / -1; justify-self: center; margin-top: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black-80); }
@@ -162,7 +169,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .services { grid-template-columns: 1fr; row-gap: 24px; text-align: center; }
     .services__photo { order: -1; justify-self: center; width: 160px; }
     .services__col--left, .services__col--right { text-align: center; }
-    .services__col--right { margin-top: -18px; }
+    .services { row-gap: 22px; }
+    .services__col--right { margin-top: 0; }
     .services__caption { margin-top: 8px; }
   }
   @media (max-width: 809px) {
