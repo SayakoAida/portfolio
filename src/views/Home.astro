@@ -80,7 +80,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
           ))}
         </div>
         <figure class="services__photo">
-          <img src={img(servicesImage, 600)} alt="" width="600" height="800" loading="lazy" />
+          <img src={img(servicesImage, 800)} alt="" width="800" height="1000" loading="lazy" />
         </figure>
         <div class="services__col services__col--right">
           {services.slice(3).map((item) => (
@@ -142,7 +142,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .services__line em { font-style: italic; }
   .services__detail { margin-top: 6px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--black-60); }
   .services__photo { margin: 0; width: 220px; padding: 14px; background: rgb(217, 199, 172); border-radius: 6px; }
-  .services__photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+  .services__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
   .services__caption { grid-column: 1 / -1; justify-self: center; margin-top: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black-80); }
   .testimonials { display: flex; gap: 20px; }
   /* Framer：タブレットとスマホではカードを縦に並べ、カードの間はすき間なし */
