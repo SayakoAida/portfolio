@@ -8,20 +8,24 @@ const nxt = getProject(next);
 ---
 <section class="other">
   <p class="body">{t("common.otherProject")}</p>
-  <div class="other__thumbs">
-    <a href={projectHref(prev, lang)}><img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" /></a>
-    <a href={projectHref(nxt, lang)}><img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" /></a>
-  </div>
-  <div class="other__names h5">
-    <a href={projectHref(prev, lang)}>‹ {tr(prev.title, lang)}</a>
-    <a href={projectHref(nxt, lang)}>{tr(nxt.title, lang)} ›</a>
+  <div class="other__items">
+    <a class="other__item" href={projectHref(prev, lang)}>
+      <img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" />
+      <span class="other__name h5">{"‹\u00a0" + tr(prev.title, lang)}</span>
+    </a>
+    <a class="other__item other__item--next" href={projectHref(nxt, lang)}>
+      <img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" />
+      <span class="other__name h5">{tr(nxt.title, lang) + "\u00a0›"}</span>
+    </a>
   </div>
 </section>
 <style>
   .other { display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 100px var(--pad) 90px; }
-  .other__thumbs { display: flex; gap: 30px; }
-  .other__thumbs img { height: 300px; width: 214px; object-fit: cover; transition: opacity 0.2s; }
-  .other__thumbs a:hover img { opacity: 0.8; }
-  .other__names { display: flex; justify-content: space-between; width: 458px; max-width: 100%; }
-  @media (max-width: 809px) { .other__thumbs img { height: 220px; width: 150px; } .other__names { width: 330px; } }
+  .other__items { display: flex; gap: 30px; align-items: flex-start; }
+  .other__item { display: flex; flex-direction: column; gap: 30px; width: 214px; }
+  .other__item img { display: block; height: 300px; width: 100%; object-fit: cover; transition: opacity 0.2s; }
+  .other__item:hover img { opacity: 0.8; }
+  .other__name { display: block; }
+  .other__item--next .other__name { text-align: right; }
+  @media (max-width: 809px) { .other__item { width: 150px; } .other__item img { height: 220px; } }
 </style>

@@ -14,7 +14,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "\"The Worst Person in the World\" (Verdens Verste Menneske) is a vibrant, Oscar-nominated film by Joachim Trier that follows a young woman's search for identity in Oslo, blending the lightness of a romantic comedy with the stylistic spirit of the French New Wave. The brief was to design a typeface that captured the spirit of the French New Wave while feeling both modern and handcrafted.",
-    ja: "『The Worst Person in the World』（Verdens Verste Menneske、邦題『わたしは最悪。』）は、ヨアキム・トリアー監督によるアカデミー賞ノミネートの鮮やかな作品です。オスロで自分らしさを探す若い女性を描き、ロマンティックコメディの軽やかさと、フランスのヌーヴェルヴァーグの空気をあわせ持っています。依頼は、ヌーヴェルヴァーグの精神をとらえながら、モダンで手作りの味わいも感じられる書体をデザインすることでした。",
+    ja: "『The Worst Person in the World』（Verdens Verste Menneske、邦題『わたしは最悪。』）は、ヨアキム・トリアー監督によるアカデミー賞ノミネート作品です。オスロを舞台に、自分らしい生き方を模索する若い女性の姿を描き、ロマンティックコメディの軽やかさと、フレンチ・ニューウェーブを思わせる自由な雰囲気を併せ持っています。\n\n今回の依頼は、フレンチ・ニューウェーブの精神を取り入れながら、現代的でありつつも、手作業ならではの温かみや不完全さを感じさせる書体をデザインすることでした。",
   },
   contribution: { en: ["Original Typography", "Title Card Creation"] },
   team: { en: ["Director: Joachim Trier", "Manager: Brian Yuan Zhang", "Design: Sayako Aida"] },
