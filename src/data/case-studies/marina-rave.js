@@ -18,7 +18,7 @@ export default {
     ja: "大胆で表現力のあるコンセプトを軸にした、2023年春夏コレクションのキャンペーン撮影です。制作の途中で「Facewear」ラインの商品撮影が加わり、同じ期間内にカタログ用の全カットを撮る必要が出てきました。予算に限りがあり、スケジュールも延ばせなかったため、計画を組み直して2つの撮影を1日で終えられるようにしました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Photo Retouching", "Marketing Collateral"] },
-  team: { en: ["CD: William Waterman", "Manager: Mattew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
+  team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
 
   sections: [
     { type: "pair", images: ["FVpu3RbNTcIRFAaf0KZw0rAaZKA.webp", "v16IwpawIacTePzb6iTZkKPsw.webp"] },

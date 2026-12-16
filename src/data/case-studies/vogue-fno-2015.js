@@ -10,7 +10,7 @@ export default {
   infoImage: "FxiXyBxR8fcfDl7rSEHTcwy4.webp",
 
   title: "Vogue FNO 2015",
-  type: { en: ["Event Poster Design", "Marketing collateral"] },
+  type: { en: ["Event Poster Design", "Marketing Collateral"] },
   year: "2015",
   location: { en: "Tokyo, JP" },
   background: {

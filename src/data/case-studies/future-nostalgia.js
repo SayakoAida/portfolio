@@ -18,7 +18,7 @@ export default {
     ja: "マーケティングチームから、取引先に向けた営業ツールとして、2024年春夏コレクションの B2B セールスカタログの依頼がありました。商品を主役にしたまま、商品のわかりやすさと雑誌のような雰囲気のバランスをとり、新鮮なビジュアルで商品ラインを見せることが目的でした。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Photography Management", "Marketing Collateral"] },
-  team: { en: ["CD: William Waterman", "Manager: Mattew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Marketing & Product Team"] },
+  team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Marketing & Product Team"] },
 
   sections: [
     { type: "wide", media: "OQ1eAhuBUKPsJRtH4hgd6cOek.webp" },

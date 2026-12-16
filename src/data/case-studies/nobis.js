@@ -17,7 +17,7 @@ export default {
     ja: "Nobis は、技術的な革新とモダンなデザインを組み合わせたカナダのアウターブランドです。冬の機能性ウェアから都会的なファッションへと位置づけを移し、高機能な技術を、流行に敏感な若い世代にも身近に感じてもらうことが目標でした。クリエイティブデザイナーとして、ブランドデック、ラインシート、ルックブック、プレス向けの発送物、デジタル広告、テキスタイルの柄など、幅広い制作に携わりました。",
   },
   contribution: { en: ["Brand Deck", "Sales Tool", "Press Mailer", "Mini Brand Guideline", "Digital Ad", "Patterns Design", "Line Sheet", "Lookbook", "GIF"] },
-  team: { en: ["Manager: Mattew Pun", "Design: Sayako Aida", "Marketing & Product Team"] },
+  team: { en: ["Manager: Matthew Pun", "Design: Sayako Aida", "Marketing & Product Team"] },
 
   sections: [
     { type: "wide", media: "ZLuYHg43JRcFffHT1YAvZqujiZs.webp" },
@@ -29,7 +29,7 @@ export default {
         {
           heading: { en: "Research & Direction" },
           body: {
-            en: "The challenge was connecting Nobis' technical engineering with modern lifestyle expectations. The solution transformed technical information into simple, intuitive visuals that focused on brand connection rather than specifications. For the B2B brand deck, the goal was to show each collection's personalities yet cohisive though out the deck.",
+            en: "The challenge was connecting Nobis' technical engineering with modern lifestyle expectations. The solution transformed technical information into simple, intuitive visuals that focused on brand connection rather than specifications. For the B2B brand deck, the goal was to show each collection's personalities yet cohesive throughout the deck.",
             ja: "課題は、Nobis の技術的なものづくりと、今のライフスタイルに求められるものをつなぐことでした。そこで、技術的な情報をシンプルで直感的なビジュアルに置き換え、スペックよりもブランドとのつながりに焦点を当てました。取引先向けのブランドデックでは、コレクションごとの個性を見せながら、デック全体に統一感を持たせることを目指しました。",
           },
         },

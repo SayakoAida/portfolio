@@ -18,7 +18,7 @@ export default {
     ja: "Fan Ink は、スポーツファンが応援するチームの色を身につけられる商品を、19歳から30歳に向けて作っています。以前のキャンペーンで、本や服などの小道具を使ったライフスタイル寄りの写真の反応がよかったことがわかりました。そこで2023年春夏のキャンペーンではライフスタイルの方向に寄せ、商品をファンの毎日の暮らしにより近づけました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Photo Retouching", "Marketing Collateral"] },
-  team: { en: ["CD: William Waterman", "Manager: Mattew Pun", "AD & Design: Sayako Aida", "Photographer: Zhongqi Liu", "Model: Ethan P"] },
+  team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: Zhongqi Liu", "Model: Ethan P"] },
 
   sections: [
     { type: "wide", media: "UbrIGRb1PPATt3jZMs3omSFtU.webp" },
