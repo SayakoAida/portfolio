@@ -93,11 +93,11 @@ export default {
     title: "Opportunity matrix.",
     lead: {
       en: "I grouped the findings into themes and plotted each by user impact and effort to build.\nThe closer to the top left, the higher the impact for the lower the effort,\nso that quadrant is where I started.",
-      ja: "見つかった問題をテーマごとにまとめ、ユーザーへの影響の大きさと作る手間で配置しました。\n左上に近いほど、少ない手間で大きな効果が出るので、そこから取りかかりました。",
+      ja: "見つかった問題をテーマごとに整理し、ユーザーへの影響度と改善に必要な工数をもとにマトリクスにまとめました。\n左上に位置する項目ほど、少ない工数で大きな改善効果が期待できるため、優先して取り組むことにしました。",
     },
     why: {
       en: "The matrix shows how I decided what to tackle first.",
-      ja: "このマトリクスが、何から手をつけるかを決めた過程です。",
+      ja: "このマトリクスを使って、改善すべき課題の優先順位を決めました。",
     },
   },
 
@@ -111,7 +111,7 @@ export default {
         items: [
           ["1", { en: "Fix contrast that fails WCAG", ja: "WCAG を満たしていないコントラストを直す" }],
           ["2", { en: "Clarify vague labels and terminology", ja: "あいまいなラベルや用語を分かりやすくする" }],
-          ["3", { en: "Show the current location at every step", ja: "どのステップでも今の施設を表示する" }],
+          ["3", { en: "Show the current location at every step", ja: "どのステップでも今のロケーションを表示する" }],
           ["4", { en: "Spell out what the ticket and price include", ja: "チケットと料金に何が含まれるかをはっきり書く" }],
           ["5", { en: "A consistent icons", ja: "アイコンをそろえる" }],
         ],
@@ -139,7 +139,7 @@ export default {
       num: "02",
       body: {
         en: "One problem showed up everywhere: location. You cannot compare the three sites on the home page, the booking flow shows it in an odd spot, and the confirmation screen drops it.\n\nPricing was just as unclear: you could not tell what a ticket included, or whether a massage needed one at all. And the brand story lived only on the About page.\n\nAll of it traced back to one missing entry point. That is what I set out to fix.",
-        ja: "どこにでも出てくる問題がひとつありました。施設の場所です。ホームでは3つの施設を比べられず、予約の流れでは分かりにくい位置に表示され、確認画面では消えてしまいます。\n\n料金も同じくらい分かりにくく、チケットに何が含まれるのか、マッサージにチケットが必要なのかも分かりませんでした。ブランドの物語も About ページにしかありませんでした。\n\nこれらはすべて、入り口がないというひとつの原因につながっていました。そこを解決することにしました。",
+        ja: "どのページにも共通して見られた問題が、ロケーション情報のわかりにくさでした。ホームページでは3つのロケーションを比較できず、予約の流れでは情報が見つけにくい場所に表示され、確認画面では表示されなくなっていました。\n\n料金についても同様に、チケットに何が含まれるのか、マッサージを利用する際に別途チケットが必要なのかが分かりにくい状態でした。また、ブランドのストーリーもAboutページにしか掲載されていませんでした。\n\nこうした問題をたどると、共通する原因は、ブランド全体を案内する入口がないことだと分かりました。そこで、まずはその入口をつくることにしました。",
       },
     },
   },
@@ -152,11 +152,11 @@ export default {
     title: "Global Overview Page.",
     lead: {
       en: "The current site has no entry point for the brand.\nUsers cannot really tell there are three locations until they open a small arrow beside the logo\nor until go down to end of the page.",
-      ja: "今のサイトには、ブランドの入り口がありません。\nロゴの横の小さな矢印を開くか、ページの一番下まで行かないと、\n施設が3つあることがほとんど分かりません。",
+      ja: "今のサイトには、ブランド全体を案内する入口がありません。\nロゴ横の小さな矢印を開くか、ページの一番下までスクロールしない限り、3つのロケーションがあることにほとんど気づけません。",
     },
     why: {
       en: "As a result, they land on one specific location without understanding the brand, the differences between locations, or the pricing.",
-      ja: "その結果、ブランドのことも、施設ごとの違いも、料金も分からないまま、ひとつの施設のページにたどり着いてしまいます。",
+      ja: "そのため、ブランドの概要やロケーションごとの違い、料金などを把握できないまま、個別のロケーションページにたどり着いてしまいます。",
     },
   },
 
