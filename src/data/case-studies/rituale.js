@@ -147,7 +147,7 @@ export default {
       columns: [
         { groups: [{
           eyebrow: { en: "Product Concept" },
-          heading: { en: "Building blocks between tokens and screens" },
+          heading: { en: "Progress you tend, not a streak you break" },
           body: {
             en: "Rituale rests on three pillars: Stillness, Intention, and Continuity.\nTogether, they support a forgiving model that celebrates sustainable growth.\n\nTo carry intent over outcome into the product, I designed a tracking feature where any effort nurtures a growing digital garden. Progress is something you tend, not a streak you can break.",
             ja: "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（続けること）の3つの柱の上に成り立っています。\nこの3つが一緒になって、無理なく続く成長を大切にする、やさしい仕組みを支えています。\n\n結果より意図を大切にする考えをプロダクトに落とし込むため、どんな努力もデジタルの庭を育てる記録機能をデザインしました。進み具合は途切れてしまう連続記録ではなく、手をかけて育てていくものです。",
