@@ -120,7 +120,11 @@ export function localizePath(path, lang) {
 
 // このサイトにすでにあるページ。ここにないページ（Works、About、Contact など）は、
 // 移行が終わるまで今の Framer サイトにリンクします。ページを作ったらここに足してください。
-const builtPages = ["/", "/works", "/about", "/contact", "/works/fashion-connect", "/works/the-row"];
+const builtPages = [
+  "/", "/works", "/about", "/contact",
+  "/works/fashion-connect", "/works/the-row",
+  "/works/fanink-marina-rave", "/works/nobis", "/works/onigiri-co", "/works/vvm", "/works/thermea-spa", "/works/rituale-concept",
+];
 export function pageHref(path, lang) {
   return builtPages.includes(path) ? localizePath(path, lang) : `https://sayakoaida.com${path}`;
 }

@@ -1,0 +1,23 @@
+---
+// 画像1枚、または動画1本を出す。
+// media が文字列なら画像、{ video: "...", poster: "..." } なら動画（音なしで自動再生、くり返し）
+// zoom を付けると、クリックで大きく表示できる画像になります（ZoomDialog と組み合わせて使う）
+import { img, withBase } from "../../i18n/ui.js";
+const { media, width = 1600, zoom = false } = Astro.props;
+const isVideo = media && typeof media === "object" && media.video;
+const local = (u) => (u.startsWith("/") ? withBase(u) : u);
+---
+{isVideo ? (
+  <video class="media" src={local(media.video)} poster={media.poster && img(media.poster, width)} autoplay muted loop playsinline preload="metadata" data-reveal style="--dur: 0.8s"></video>
+) : zoom ? (
+  <button type="button" class="media media--zoom" data-zoom={img(media, 2400)} aria-label="Enlarge image">
+    <img src={img(media, width)} alt="" loading="lazy" data-reveal style="--dur: 0.8s" />
+  </button>
+) : (
+  <img class="media" src={img(media, width)} alt="" loading="lazy" data-reveal style="--dur: 0.8s" />
+)}
+<style>
+  .media { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .media--zoom { padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .media--zoom img { width: 100%; height: 100%; object-fit: cover; }
+</style>

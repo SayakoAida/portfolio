@@ -1,0 +1,9 @@
+---
+// 画像（または動画）を1つ、横幅いっぱいに出すセクション
+import Media from "./Media.astro";
+const { media } = Astro.props;
+---
+<section class="wide"><Media media={media} width={2400} /></section>
+<style>
+  .wide { padding: 0 var(--pad) 30px; }
+</style>

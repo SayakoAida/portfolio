@@ -1,0 +1,64 @@
+---
+// UX ケーススタディのセクション：上に画像、下に文章を2列で並べます
+// 文章の中の改行（\n）はそのまま改行に、空行（\n\n）は段落の区切りになります
+// rows：上から順に並べる画像。["a.webp", ["b.webp", "c.webp"]] のように配列にした行は、
+//       2枚を横に並べ、クリックで拡大できる画像になります
+// columns：文章の列（1つか2つ）。列ごとに groups（文章のまとまり）と button（{ label, url }）を書けます
+//          まとまりには eyebrow（小見出し）、heading（灰色の太字）、body、items（太字の見出しと本文の組）を書けます
+import Media from "./Media.astro";
+import { tr } from "../../i18n/ui.js";
+const { rows = [], columns = [], lang } = Astro.props;
+const paras = (v) => (v ? String(tr(v, lang)).split(/\n\s*\n/) : []);
+---
+<section class="panel">
+  {rows.length > 0 && (
+    <div class="panel__media">
+      {rows.map((r) => Array.isArray(r)
+        ? <div class="panel__row">{r.map((m) => <Media media={m} zoom />)}</div>
+        : <Media media={r} width={2400} />)}
+    </div>
+  )}
+  <div class="panel__copy">
+    {columns.map((c) => (
+      <div class="panel__col">
+        {c.groups.map((g) => (
+          <div class="panel__group">
+            {g.eyebrow && <h3 class="h6" data-words style="--stagger: 0.05s">{tr(g.eyebrow, lang)}</h3>}
+            {g.heading && <p class="panel__heading">{tr(g.heading, lang)}</p>}
+            {paras(g.body).map((p) => <p class="body">{p}</p>)}
+            {g.items && (
+              <div class="panel__items">
+                {g.items.map((it) => (
+                  <div class="panel__item">
+                    <p class="body panel__item-title">{tr(it.title, lang)}</p>
+                    {paras(it.body).map((p) => <p class="body">{p}</p>)}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+        {c.button && <a class="btn panel__btn" href={c.button.url} target="_blank" rel="noopener">{tr(c.button.label, lang)}</a>}
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .panel { padding: 0 var(--pad) 30px; }
+  .panel__media { display: flex; flex-direction: column; gap: 10px; }
+  .panel__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .panel__copy { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-darker); padding: 60px 30px; }
+  .panel__col { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; padding-right: 30px; }
+  .panel__group { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+  /* Framer の「Body Bold 2」と同じ */
+  .panel__heading { font-size: 14px; font-weight: 600; line-height: 1.8; letter-spacing: 0.03em; color: var(--black-60); }
+  .panel__group .body { white-space: pre-line; }
+  .panel__items { display: flex; flex-direction: column; gap: 1em; }
+  .panel__item-title { font-weight: 600; color: var(--black); }
+  .panel__btn { margin-top: auto; }
+  @media (max-width: 809px) {
+    .panel__copy { grid-template-columns: 1fr; gap: 40px; }
+    .panel__col { padding-right: 0; }
+    .panel__row { grid-template-columns: 1fr; }
+  }
+</style>

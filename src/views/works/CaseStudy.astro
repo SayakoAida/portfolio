@@ -1,0 +1,40 @@
+---
+// データだけで組み立てるケーススタディページ。英語版と日本語版の両方がこのファイルを使います。
+// 文章と画像は src/data/case-studies/<作品>.js に書き、sections に上から順に並べます。
+//   { type: "label", text }                       中央の帯のラベル
+//   { type: "pair", images: [a, b] }               画像を2枚並べる
+//   { type: "wide", media }                        画像を1枚、横幅いっぱいに
+//   { type: "imageCopy", image, side, blocks }     片側に画像、反対側に文章（side は "left" か "right"）
+//   { type: "panel", rows, columns }               上に画像、下に文章を2列（UX ケーススタディ用）
+// 画像の代わりに { video: "動画のURL", poster: "画像" } と書くと動画になります。
+import Base from "../../layouts/Base.astro";
+import CaseHero from "../../components/case/CaseHero.astro";
+import Info from "../../components/case/Info.astro";
+import Label from "../../components/case/Label.astro";
+import ImagePair from "../../components/case/ImagePair.astro";
+import ImageCopy from "../../components/case/ImageCopy.astro";
+import Wide from "../../components/case/Wide.astro";
+import Panel from "../../components/case/Panel.astro";
+import ZoomDialog from "../../components/case/ZoomDialog.astro";
+import OtherProjects from "../../components/case/OtherProjects.astro";
+import { useTranslations, tr } from "../../i18n/ui.js";
+
+const { data, lang } = Astro.props;
+const t = useTranslations(lang);
+const description = String(tr(data.background, lang)).split(/\n\s*\n/)[0];
+---
+<Base lang={lang} path={data.path} title={`${data.title} | Sayako Aida`} description={description}>
+  <CaseHero image={data.hero} mobile={data.heroMobile} alt={data.title} />
+  <Info data={data} lang={lang} />
+  {data.sections.map((s) =>
+    s.type === "label" ? <Label text={tr(s.text, lang)} />
+    : s.type === "pair" ? <ImagePair images={s.images} />
+    : s.type === "wide" ? <Wide media={s.media} />
+    : s.type === "imageCopy" ? <ImageCopy image={s.image} blocks={s.blocks} lang={lang} imageSide={s.side} />
+    : s.type === "panel" ? <Panel rows={s.rows} columns={s.columns} lang={lang} />
+    : null
+  )}
+  <OtherProjects previous={data.previous} next={data.next} lang={lang} />
+  <div class="back-to-top"><a class="link-small" href="#top">{t("common.backToTop")}</a></div>
+  <ZoomDialog />
+</Base>
