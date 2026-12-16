@@ -1,186 +1,265 @@
-// Thermea Spa Village ケーススタディの文章と画像（Framer のページと同じ内容）
-// 日本語版で日本語にするのは本文の文章（background、body、items の body）だけです。
-// 小見出しや見出しは en だけ書けば、日本語版にも英語のまま表示されます。日本語訳はたたき台です。
+// Thermea Spa Village ケーススタディの文章と画像。The Row と同じ構成で見せます（src/views/works/Thermea.astro）。
+// 日本語版で日本語にするのは本文の文章だけです。ラベル、見出し、キャプションは The Row と同じく英語のままです。
+// 文章の中の「\n」は、パソコンの画面で改行する位置です（スマホでは自然に折り返します）。
+// 空行（\n\n）は段落の区切りです。画像は Framer に置いたものをそのまま使っています。
 
 export default {
   slug: "thermea",
   path: "/works/thermea-spa",
+  title: "Thermea Spa Village",
   hero: "Ir6Ka0n4zXbnV8TcA3gKylI6ggg.webp",
   heroMobile: "3NywHeWDkbhrF9wHhz6CEGHVIA.webp",
-  infoImage: "vJaAgiA4i5zNNdOiBkYcD2yUcjQ.webp",
 
-  title: "Thermea Spa Village",
-  type: { en: ["Self-Initiated Project", "Heuristic Evaluation"] },
-  year: "2025 - 2026 (7 Weeks)",
-  location: { en: "Toronto, CA" },
-  background: {
-    en: "Thermea Spa Village is a Canadian thermal spa with locations in Chelsea, Winnipeg, and Whitby. Tracing the friction in the booking flow led to the root cause: the brand had no clear entry point. So I built a Global Overview page as that entry, then rebuilt the booking flow it leads into.",
-    ja: "Thermea Spa Village は、Chelsea、Winnipeg、Whitby に施設を持つカナダの温浴スパです。予約の流れのつまずきをたどっていくと、ブランドにはっきりとした入り口がないという根本の原因にたどり着きました。そこで入り口となる Global Overview ページを作り、その先につながる予約の流れを作り直しました。",
+  // トップ画像の上に重ねる文字
+  heroText: {
+    left: ["ONE CLEAR ENTRY", "FOR THREE SPA VILLAGES"],
+    right: ["UX CASE STUDY", "GLOBAL OVERVIEW AND BOOKING"],
   },
-  contribution: { en: ["Heuristic Evaluation", "Site Mapping", "Prototyping"] },
-  team: { en: ["Solo Designer", "Collaborator: AI (Claude & Gemini)"] },
 
-  sections: [
-    {
-      type: "panel",
-      rows: ["kcdyvKxzoxQJGiWuYeJ5KSOrNU.webp"],
-      columns: [
-        { groups: [{
-          eyebrow: { en: "The Problem" },
-          heading: { en: "Confused as a customer" },
-          body: {
-            en: "Thermea Spa Village is a Canadian thermal spa with locations in Chelsea, Winnipeg, and Whitby. I found the site while looking for a spa for a special occasion, and it was hard to navigate.\n\nI used that experience as the starting point for a heuristic evaluation. Following the friction back from the booking screen, the real problem sat earlier than the booking itself: understanding and comparing the offerings, ticket pricing, or their locations was not easy.",
-            ja: "Thermea Spa Village は、Chelsea、Winnipeg、Whitby に施設を持つカナダの温浴スパです。特別な日のためのスパを探していてこのサイトを見つけましたが、どこに何があるのか分かりにくいと感じました。\n\nその体験を出発点に、ヒューリスティック評価を行いました。予約画面からつまずきをさかのぼっていくと、本当の問題は予約そのものより前にありました。サービスの内容、チケットの料金、施設の場所を理解して比べることが簡単ではなかったのです。",
-          },
-        }] },
-        { groups: [{
-          eyebrow: { en: "Goal" },
-          heading: { en: "Introduce a brand overview page and streamline booking journey" },
-          body: {
-            en: "Clarify the brand's entry point and streamline the path to booking. That meant cutting redundancy, improving hierarchy, and giving first-time visitors enough context to decide with confidence.",
-            ja: "ブランドの入り口をはっきりさせ、予約までの道のりをすっきりさせること。そのために、重複をなくし、情報の優先順位を整え、初めて訪れた人が安心して決められるだけの情報を届けることを目指しました。",
-          },
-        }] },
-      ],
+  // 概要（Overview、Problem、Solution）
+  intro: {
+    name: "THERMEA",
+    wordmark: ["Global overview and booking", "UX case study"],
+    blocks: [
+      {
+        label: "Overview",
+        num: "01",
+        body: {
+          en: "Thermea Spa Village is a Canadian thermal spa with locations in Chelsea, Winnipeg, and Whitby. Tracing the friction in the booking flow led to the root cause: the brand had no clear entry point. So I built a Global Overview page as that entry, then rebuilt the booking flow it leads into.",
+          ja: "Thermea Spa Village は、Chelsea、Winnipeg、Whitby に施設を持つカナダの温浴スパです。予約の流れのつまずきをたどっていくと、ブランドにはっきりとした入り口がないという根本の原因にたどり着きました。そこで入り口となる Global Overview ページを作り、その先につながる予約の流れを作り直しました。",
+        },
+        meta: {
+          en: ["Method: Heuristic evaluation (Nielsen), WCAG 2.1", "Scope: Heuristic evaluation, site mapping, prototyping", "Team: Solo designer, with AI (Claude & Gemini)", "Timeline: 7 weeks, self initiated"],
+          ja: ["Method：Heuristic evaluation (Nielsen), WCAG 2.1", "Scope：Heuristic evaluation, site mapping, prototyping", "Team：Solo designer, with AI (Claude & Gemini)", "Timeline：7 weeks, self initiated"],
+        },
+      },
+      {
+        label: "Problem",
+        num: "02",
+        body: {
+          en: "I found the site while looking for a spa for a special occasion, and it was hard to navigate. Following the friction back from the booking screen, the real problem sat earlier than the booking itself: understanding and comparing the offerings, ticket pricing, or their locations was not easy.",
+          ja: "特別な日のためのスパを探していてこのサイトを見つけましたが、どこに何があるのか分かりにくいと感じました。予約画面からつまずきをさかのぼっていくと、本当の問題は予約そのものより前にありました。サービスの内容、チケットの料金、施設の場所を理解して比べることが簡単ではなかったのです。",
+        },
+      },
+      {
+        label: "Solution",
+        num: "03",
+        body: {
+          en: "Clarify the brand's entry point and streamline the path to booking. That meant cutting redundancy, improving hierarchy, and giving first-time visitors enough context to decide with confidence.",
+          ja: "ブランドの入り口をはっきりさせ、予約までの道のりをすっきりさせること。そのために、重複をなくし、情報の優先順位を整え、初めて訪れた人が安心して決められるだけの情報を届けることを目指しました。",
+        },
+      },
+    ],
+  },
+
+  // 01 評価の紹介
+  evaluation: {
+    eyebrow: "01  /  Evaluation",
+    title: "Confused as a customer.",
+    lead: {
+      en: "I reviewed the site as a first-time visitor (Navigation, Home, Gift, and Booking pages),\nmeasured against Nielsen's 10 Usability Heuristics and WCAG 2.1,\nto find root causes rather than rely on my own reaction.",
+      ja: "初めて訪れる人の目線で、ナビゲーション、ホーム、ギフト、予約の各ページを見直しました。\n自分の感じ方に頼るのではなく根本の原因を見つけるため、\nニールセンの10のユーザビリティ原則と WCAG 2.1 を基準にしました。",
     },
-    {
-      type: "panel",
-      rows: ["VHgcHQuKj31vqfwxheVodpe3Pe0.webp", ["t0iNWU3xhdfOVcGt3qUyJwto.webp", "UNMp7gEQUutEcIxRFLAYixvlgY.webp"]],
-      columns: [
-        { groups: [{
-          eyebrow: { en: "Evaluation" },
-          heading: { en: "The approach" },
-          body: {
-            en: "I reviewed the site as a first-time visitor - Navigation, Home, Gift, and Booking pages - measured against Nielsen's 10 Usability Heuristics and WCAG 2.1, to find root causes rather than rely on my own reaction.\n\n(Selected closed-up screenshots: Navigation & Booking)\n\nAs a solo project, I used AI to estimate build complexity and flag technical limits, so the E1 to E5 scores reflect a realistic team process. On a real team, these would be confirmed with stakeholders.",
-            ja: "初めて訪れる人の目線で、ナビゲーション、ホーム、ギフト、予約の各ページを見直しました。自分の感じ方に頼るのではなく根本の原因を見つけるため、ニールセンの10のユーザビリティ原則と WCAG 2.1 を基準にしました。\n\n（ナビゲーションと予約の画面を一部拡大して掲載）\n\n1人で進めたプロジェクトなので、作る手間の見積もりや技術的な制約の確認には AI を使い、E1 から E5 の評価が実際のチームでの進め方に近くなるようにしました。実際のチームであれば、これらは関係者と確認して決めるものです。",
-          },
-        }] },
-        { groups: [], button: { label: { en: "View Full Evaluation" }, url: "https://www.dropbox.com/scl/fi/0psc7yuzklcuctyq0qj5l/Thermea-Spa-Village.pdf?rlkey=952t1jy0wsvxpwn1mrrehn75v&st=zefj9ob0&dl=0" } },
-      ],
+    why: {
+      en: "As a solo project, I used AI to estimate build complexity and flag technical limits, so the E1 to E5 scores reflect a realistic team process. On a real team, these would be confirmed with stakeholders.",
+      ja: "1人で進めたプロジェクトなので、作る手間の見積もりや技術的な制約の確認には AI を使い、E1 から E5 の評価が実際のチームでの進め方に近くなるようにしました。実際のチームであれば、これらは関係者と確認して決めるものです。",
     },
-    {
-      type: "panel",
-      rows: ["TbycZh6iHCI27WlleatYtDHdjPE.webp"],
-      columns: [
-        { groups: [{
-          eyebrow: { en: "Evaluation" },
-          heading: { en: "Mapping the current state" },
-          body: {
-            en: "Before proposing changes, I mapped the existing site structure to see where the confusion came from. The same content repeats across the tree: Explore Spa Village, Thermal Experience, and Village Rituals each appear in several places (marked in purple). That redundancy is the structural source of the maze the user feels",
-            ja: "改善案を出す前に、今のサイトの構造を図にして、分かりにくさがどこから来ているのかを確かめました。同じ内容がツリーのあちこちにくり返し出てきます。Explore Spa Village、Thermal Experience、Village Rituals は、それぞれ何か所にも出てきます（紫の印の部分）。この重複こそが、ユーザーが迷路のように感じる構造上の原因です。",
-          },
-        }] },
-      ],
+  },
+
+  // 評価した画面（全体と拡大）
+  audit: {
+    board: { src: "VHgcHQuKj31vqfwxheVodpe3Pe0.webp", caption: "ALL FINDINGS  /  NAVIGATION, HOME, GIFT AND BOOKING" },
+    closeups: [
+      { src: "t0iNWU3xhdfOVcGt3qUyJwto.webp", caption: "CLOSE UP  /  NAVIGATION" },
+      { src: "UNMp7gEQUutEcIxRFLAYixvlgY.webp", caption: "CLOSE UP  /  BOOKING" },
+    ],
+    link: { label: "View full evaluation", url: "https://www.dropbox.com/scl/fi/0psc7yuzklcuctyq0qj5l/Thermea-Spa-Village.pdf?rlkey=952t1jy0wsvxpwn1mrrehn75v&st=zefj9ob0&dl=0" },
+  },
+
+  // 今のサイトの構造
+  siteMap: {
+    image: { src: "TbycZh6iHCI27WlleatYtDHdjPE.webp", caption: "BEFORE  /  CURRENT SITE MAP, REPEATED CONTENT MARKED IN PURPLE" },
+    title: "Mapping the current state",
+    num: "01",
+    body: {
+      en: "Before proposing changes, I mapped the existing site structure to see where the confusion came from. The same content repeats across the tree: Explore Spa Village, Thermal Experience, and Village Rituals each appear in several places (marked in purple). That redundancy is the structural source of the maze the user feels.",
+      ja: "改善案を出す前に、今のサイトの構造を図にして、分かりにくさがどこから来ているのかを確かめました。同じ内容がツリーのあちこちにくり返し出てきます。Explore Spa Village、Thermal Experience、Village Rituals は、それぞれ何か所にも出てきます（紫の印の部分）。この重複こそが、ユーザーが迷路のように感じる構造上の原因です。",
     },
-    {
-      type: "panel",
-      rows: ["vqXzMlVWRMPUKt8iGtQvNSx060.webp"],
-      columns: [
-        { groups: [{
-          eyebrow: { en: "Priority" },
-          heading: { en: "Opportunity matrix" },
-          body: {
-            en: "I grouped the findings into themes and plotted each by user impact and effort to build. The closer to the top left, the higher the impact for the lower the effort, so that quadrant is where I started. The matrix shows how I decided what to tackle first.",
-            ja: "見つかった問題をテーマごとにまとめ、ユーザーへの影響の大きさと作る手間で配置しました。左上に近いほど、少ない手間で大きな効果が出るので、そこから取りかかりました。このマトリクスが、何から手をつけるかを決めた過程です。",
-          },
-          items: [
-            { title: { en: "Do first" }, body: { en: "1 - Fix contrast that fails WCAG\n2 - Clarify vague labels and terminology\n3 - Show the current location at every step\n4 - Spell out what the ticket and price include\n5 - A consistent icons", ja: "1 - WCAG を満たしていないコントラストを直す\n2 - あいまいなラベルや用語を分かりやすくする\n3 - どのステップでも今の施設を表示する\n4 - チケットと料金に何が含まれるかをはっきり書く\n5 - アイコンをそろえる" } },
-            { title: { en: "Major projects" }, body: { en: "6 - Global Overview page\n7 - Rebuilt booking form\n8 - Inclusive locker and gender options", ja: "6 - Global Overview ページ\n7 - 予約フォームの作り直し\n8 - 誰でも使えるロッカーと性別の選択肢" } },
-            { title: { en: "Quick wins / Lower priority" }, body: { en: "9 - Missing nav categories (Dining etc)\n10 - Media quality", ja: "9 - ナビにない項目（Dining など）\n10 - 写真や動画の質" } },
-          ],
-        }] },
-        { groups: [{
-          eyebrow: { en: "Priority" },
-          heading: { en: "What the matrix made clear" },
-          body: {
-            en: "One problem showed up everywhere: location. You cannot compare the three sites on the home page, the booking flow shows it in an odd spot, and the confirmation screen drops it.\n\nPricing was just as unclear: you could not tell what a ticket included, or whether a massage needed one at all. And the brand story lived only on the About page.\n\nAll of it traced back to one missing entry point. That is what I set out to fix.",
-            ja: "どこにでも出てくる問題がひとつありました。施設の場所です。ホームでは3つの施設を比べられず、予約の流れでは分かりにくい位置に表示され、確認画面では消えてしまいます。\n\n料金も同じくらい分かりにくく、チケットに何が含まれるのか、マッサージにチケットが必要なのかも分かりませんでした。ブランドの物語も About ページにしかありませんでした。\n\nこれらはすべて、入り口がないというひとつの原因につながっていました。そこを解決することにしました。",
-          },
-        }] },
-      ],
+  },
+
+  // 02 優先順位の紹介
+  priority: {
+    eyebrow: "02  /  Priority",
+    title: "Opportunity matrix.",
+    lead: {
+      en: "I grouped the findings into themes and plotted each by user impact and effort to build.\nThe closer to the top left, the higher the impact for the lower the effort,\nso that quadrant is where I started.",
+      ja: "見つかった問題をテーマごとにまとめ、ユーザーへの影響の大きさと作る手間で配置しました。\n左上に近いほど、少ない手間で大きな効果が出るので、そこから取りかかりました。",
     },
-    {
-      type: "panel",
-      rows: ["dbmAHeQq4b75JwU9RtUQJTp2Y.webp", ["Was6y9KpXfhVAE48ipwZJfok9L8.webp", "1ZIObDM8iwQdizi48305l4Ss.webp"]],
-      columns: [
-        { groups: [{
-          eyebrow: { en: "Solution 1: Restructuring the entry" },
-          heading: { en: "Global Overview Page" },
-          body: {
-            en: "The current site has no entry point for the brand. Users cannot really tell there are three locations until they open a small arrow beside the logo or until go down to end of the page. As a result, they land on one specific location without understanding the brand, the differences between locations, or the pricing.",
-            ja: "今のサイトには、ブランドの入り口がありません。ロゴの横の小さな矢印を開くか、ページの一番下まで行かないと、施設が3つあることがほとんど分かりません。その結果、ブランドのことも、施設ごとの違いも、料金も分からないまま、ひとつの施設のページにたどり着いてしまいます。",
-          },
-        }] },
-        { groups: [{
-          eyebrow: { en: "Goal" },
-          heading: { en: "The global overview page I built closes four gaps in one place:" },
-          items: [
-            { title: { en: "Brand origin up front" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」は、20年前に Chelsea で最初の火がともされた物語から始まります。About ページに埋もれていた内容が、ページを開いた瞬間に伝わるようになりました。" } },
-            { title: { en: "All three locations from the start" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitby を写真とひとことの特徴つきで横に並べました。矢印を開く必要はなく、違いがすぐに分かります。" } },
-            { title: { en: "Pricing in one place" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Access の料金を並べて表示しました。Winnipeg $97、Chelsea $99、Whitby $127。これまで施設ごとのサイトを見に行く必要があったものが、ひとつの画面で比べられます。" } },
-            { title: { en: "Differences as a comparison table" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna Collection と Bath Collection を、施設ごとにあるかないかのシンプルな印で並べました。どのサウナがどこにあるのかがひと目で分かります。施設ごとのサイトをひとつずつ見て比べていたものが、ひとつの表にまとまりました。" } },
-          ],
-        }] },
-      ],
+    why: {
+      en: "The matrix shows how I decided what to tackle first.",
+      ja: "このマトリクスが、何から手をつけるかを決めた過程です。",
     },
-    {
-      type: "panel",
-      rows: ["11BI5yqBwyAJD4XALUQhduOzZOs.webp", ["MxhtJtEIDPufQtXjyPvmF5tIio4.webp", "o8IIZfKAlVfB3YUmAc78xlK4Ec.webp"]],
-      columns: [
-        { groups: [
-          {
-            eyebrow: { en: "Solution 2: Rebuilding the booking flow" },
-            heading: { en: "Booking Page" },
-            body: {
-              en: "The booking flow stacked up anxiety and friction. The three steps were vaguely divided, the calendar showed only one month, availability was unclear, and locker gender selection could only be handled by phone. A first time visitor could not move through it with confidence.",
-              ja: "予約の流れには、不安とつまずきが積み重なっていました。3つのステップの区切りがあいまいで、カレンダーは1か月分しか表示されず、空き状況も分かりにくく、ロッカーの性別の選択は電話でしかできませんでした。初めての人が安心して進める流れではありませんでした。",
-            },
-          },
-          {
-            heading: { en: "Lead change: show availability before the user commits" },
-            items: [
-              { title: { en: "Before" }, body: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分だけの表示でした。予約できるのは3か月先までですが、その制限はどこにも書かれていませんでした。ユーザーは先の予定を立てられず、先の日付が選べない理由も分かりませんでした。" } },
-              { title: { en: "After" }, body: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分を横に並べ、日付ごとの空き状況を色で示しました。到着時間は Morning、Afternoon、Evening から選び、それぞれの枠に「2 left」「1 left」のように残りの数を表示します。ユーザーがいちばん知りたい、その時間が空いているかどうかが、決める前に分かるようになりました。ニールセンの「システムの状態を見えるようにする」原則に、そのまま応える変更です。" } },
-            ],
-          },
-        ] },
-        { groups: [{
-          eyebrow: { en: "Goal" },
-          heading: { en: "Other improvements" },
-          items: [
-            { title: { en: "Gender neutral option" }, body: { en: "Locker selection now offers Female, Male, and Gender-Neutral, replacing the phone only process, to support non-binary and gender diverse users.\nWhether each site can physically offer a gender neutral space is an operational question, so this is a proposal to validate with the locations and internal teams, not a change I can confirm alone.", ja: "ロッカーの選択に Female、Male、Gender-Neutral を用意し、電話でしかできなかった手続きに代えました。ノンバイナリーの人や、さまざまな性のあり方の人も使えるようにするためです。\n各施設が実際にジェンダーニュートラルな場所を用意できるかは運営の問題なので、これは私ひとりで決められる変更ではなく、施設や社内のチームと確かめるための提案です。" } },
-            { title: { en: "Explicit tax" }, body: { en: "The total now breaks out the tax as its own line. A checkout that had no tax label, and felt opaque, is now transparent.", ja: "合計の中で、税金を別の行に分けて表示するようにしました。税金の表示がなく分かりにくかった支払い画面が、はっきり分かるものになりました。" } },
-            { title: { en: "Steps as tabs, clear location indication" }, body: { en: "1. Your Details, 2. Personalize, 3. Payment stay visible throughout, so users always know where they are and what remains. A back control was added. Location is always visible in the top navi bar.", ja: "1. Your Details、2. Personalize、3. Payment を常に表示し、今どこにいて、あと何が残っているかがいつでも分かるようにしました。戻るボタンも加えました。施設の名前は上のナビゲーションバーにいつも表示されます。" } },
-            { title: { en: "Clear error states" }, body: { en: "Missing fields are flagged with a red outline and a message, so nothing gets overlooked.", ja: "入力が抜けている項目は赤い枠とメッセージで知らせ、見落としがないようにしました。" } },
-          ],
-        }] },
-      ],
+  },
+
+  // マトリクスと10件のテーマ
+  matrix: {
+    image: { src: "vqXzMlVWRMPUKt8iGtQvNSx060.webp", caption: "USER IMPACT  /  EFFORT TO BUILD" },
+    groups: [
+      {
+        title: { en: "Do first" },
+        sub: "High impact, low effort",
+        items: [
+          ["1", { en: "Fix contrast that fails WCAG", ja: "WCAG を満たしていないコントラストを直す" }],
+          ["2", { en: "Clarify vague labels and terminology", ja: "あいまいなラベルや用語を分かりやすくする" }],
+          ["3", { en: "Show the current location at every step", ja: "どのステップでも今の施設を表示する" }],
+          ["4", { en: "Spell out what the ticket and price include", ja: "チケットと料金に何が含まれるかをはっきり書く" }],
+          ["5", { en: "A consistent icons", ja: "アイコンをそろえる" }],
+        ],
+      },
+      {
+        title: { en: "Major projects" },
+        sub: "High impact, high effort",
+        items: [
+          ["6", { en: "Global Overview page", ja: "Global Overview ページ" }],
+          ["7", { en: "Rebuilt booking form", ja: "予約フォームの作り直し" }],
+          ["8", { en: "Inclusive locker and gender options", ja: "誰でも使えるロッカーと性別の選択肢" }],
+        ],
+      },
+      {
+        title: { en: "Quick wins / Lower priority" },
+        sub: "Lower impact",
+        items: [
+          ["9", { en: "Missing nav categories (Dining etc)", ja: "ナビにない項目（Dining など）" }],
+          ["10", { en: "Media quality", ja: "写真や動画の質" }],
+        ],
+      },
+    ],
+    clear: {
+      title: "What the matrix made clear",
+      num: "02",
+      body: {
+        en: "One problem showed up everywhere: location. You cannot compare the three sites on the home page, the booking flow shows it in an odd spot, and the confirmation screen drops it.\n\nPricing was just as unclear: you could not tell what a ticket included, or whether a massage needed one at all. And the brand story lived only on the About page.\n\nAll of it traced back to one missing entry point. That is what I set out to fix.",
+        ja: "どこにでも出てくる問題がひとつありました。施設の場所です。ホームでは3つの施設を比べられず、予約の流れでは分かりにくい位置に表示され、確認画面では消えてしまいます。\n\n料金も同じくらい分かりにくく、チケットに何が含まれるのか、マッサージにチケットが必要なのかも分かりませんでした。ブランドの物語も About ページにしかありませんでした。\n\nこれらはすべて、入り口がないというひとつの原因につながっていました。そこを解決することにしました。",
+      },
     },
-    {
-      type: "panel",
-      rows: ["s35kVwTGSoWuBKO9tNP4GvQpH4.webp"],
-      columns: [
-        { groups: [
-          {
-            eyebrow: { en: "Reflection" },
-            heading: { en: "What a heuristic review can and cannot tell you" },
-            body: {
-              en: "A heuristic review found real problems fast, but it cannot replace testing with actual users. The first time visitor lens caught friction that regular users overlook, though the location comparison and locker solutions still need testing to confirm they work.",
-              ja: "ヒューリスティック評価で実際の問題をすばやく見つけられましたが、実際のユーザーによるテストの代わりにはなりません。初めて訪れる人の目線は、いつも使う人が見過ごすつまずきをとらえましたが、施設の比較とロッカーの解決策がうまく働くかは、これからテストで確かめる必要があります。",
-            },
-          },
-          {
-            heading: { en: "Next Steps" },
-            items: [
-              { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約の流れで、進行役のつくユーザーテストを行う。" } },
-              { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overview ページだけでなく、施設を比べる体験をさらに深める。" } },
-            ],
-          },
-        ] },
-        { groups: [], button: { label: { en: "View Interactive Mockup" }, url: "https://www.figma.com/proto/O0kw6cyl4mGXOnfbHwjSxc/Thermea-Spa-Village?page-id=0%3A1&node-id=104-867&p=f&viewport=-581%2C21%2C0.5&t=SqEVYg0IDOKquCFs-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=104%3A867" } },
-      ],
+  },
+
+  photo: { src: "kcdyvKxzoxQJGiWuYeJ5KSOrNU.webp", alt: "Guests in a steaming outdoor thermal pool at sunset" },
+
+  // 03 解決策1の紹介
+  overview: {
+    eyebrow: "03  /  Solution 1, restructuring the entry",
+    title: "Global Overview Page.",
+    lead: {
+      en: "The current site has no entry point for the brand.\nUsers cannot really tell there are three locations until they open a small arrow beside the logo\nor until go down to end of the page.",
+      ja: "今のサイトには、ブランドの入り口がありません。\nロゴの横の小さな矢印を開くか、ページの一番下まで行かないと、\n施設が3つあることがほとんど分かりません。",
     },
+    why: {
+      en: "As a result, they land on one specific location without understanding the brand, the differences between locations, or the pricing.",
+      ja: "その結果、ブランドのことも、施設ごとの違いも、料金も分からないまま、ひとつの施設のページにたどり着いてしまいます。",
+    },
+  },
+
+  // 元のサイトと最終デザインの比較（Global Overview）
+  overviewShots: [
+    { src: "dbmAHeQq4b75JwU9RtUQJTp2Y.webp", caption: "BEFORE AND AFTER  /  THE ENTRY AND THE SITE STRUCTURE" },
+    { src: "Was6y9KpXfhVAE48ipwZJfok9L8.webp", caption: "BEFORE AND AFTER  /  THE GLOBAL OVERVIEW PAGE" },
+    { src: "1ZIObDM8iwQdizi48305l4Ss.webp", caption: "BEFORE AND AFTER  /  PRICING AND COMPARISON TABLES" },
   ],
+  overviewBlock: {
+    title: "Four gaps, one page",
+    num: "03",
+    lead: {
+      en: "The global overview page I built closes four gaps in one place:",
+      ja: "作った Global Overview ページは、4つの足りなかったところをひとつの場所で埋めます。",
+    },
+    items: [
+      { title: { en: "Brand origin up front" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」は、20年前に Chelsea で最初の火がともされた物語から始まります。About ページに埋もれていた内容が、ページを開いた瞬間に伝わるようになりました。" } },
+      { title: { en: "All three locations from the start" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitby を写真とひとことの特徴つきで横に並べました。矢印を開く必要はなく、違いがすぐに分かります。" } },
+      { title: { en: "Pricing in one place" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Access の料金を並べて表示しました。Winnipeg $97、Chelsea $99、Whitby $127。これまで施設ごとのサイトを見に行く必要があったものが、ひとつの画面で比べられます。" } },
+      { title: { en: "Differences as a comparison table" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna Collection と Bath Collection を、施設ごとにあるかないかのシンプルな印で並べました。どのサウナがどこにあるのかがひと目で分かります。施設ごとのサイトをひとつずつ見て比べていたものが、ひとつの表にまとまりました。" } },
+    ],
+  },
+
+  // 04 解決策2の紹介
+  booking: {
+    eyebrow: "04  /  Solution 2, rebuilding the booking flow",
+    title: "Booking Page.",
+    lead: {
+      en: "The booking flow stacked up anxiety and friction.\nThe three steps were vaguely divided, the calendar showed only one month, availability was unclear,\nand locker gender selection could only be handled by phone.",
+      ja: "予約の流れには、不安とつまずきが積み重なっていました。\n3つのステップの区切りがあいまいで、カレンダーは1か月分しか表示されず、空き状況も分かりにくく、\nロッカーの性別の選択は電話でしかできませんでした。",
+    },
+    why: {
+      en: "A first time visitor could not move through it with confidence.",
+      ja: "初めての人が安心して進める流れではありませんでした。",
+    },
+  },
+
+  // 一番大きな変更（日付と時間）
+  leadChange: {
+    image: { src: "MxhtJtEIDPufQtXjyPvmF5tIio4.webp", caption: "BEFORE AND AFTER  /  CHOOSING THE DATE AND TIME" },
+    title: "Lead change",
+    num: "04",
+    lead: {
+      en: "Show availability before the user commits.",
+      ja: "決める前に、空き状況が分かるようにしました。",
+    },
+    before: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分だけの表示でした。予約できるのは3か月先までですが、その制限はどこにも書かれていませんでした。ユーザーは先の予定を立てられず、先の日付が選べない理由も分かりませんでした。" },
+    after: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分を横に並べ、日付ごとの空き状況を色で示しました。到着時間は Morning、Afternoon、Evening から選び、それぞれの枠に「2 left」「1 left」のように残りの数を表示します。ユーザーがいちばん知りたい、その時間が空いているかどうかが、決める前に分かるようになりました。ニールセンの「システムの状態を見えるようにする」原則に、そのまま応える変更です。" },
+  },
+
+  // そのほかの改善
+  otherChanges: {
+    shots: [
+      { src: "11BI5yqBwyAJD4XALUQhduOzZOs.webp", caption: "BEFORE AND AFTER  /  YOUR DETAILS AND LOCKER PREFERENCE" },
+      { src: "o8IIZfKAlVfB3YUmAc78xlK4Ec.webp", caption: "BEFORE AND AFTER  /  PAYMENT" },
+    ],
+    title: "Other improvements",
+    num: "05",
+    items: [
+      { title: { en: "Gender neutral option" }, body: { en: "Locker selection now offers Female, Male, and Gender-Neutral, replacing the phone only process, to support non-binary and gender diverse users.\n\nWhether each site can physically offer a gender neutral space is an operational question, so this is a proposal to validate with the locations and internal teams, not a change I can confirm alone.", ja: "ロッカーの選択に Female、Male、Gender-Neutral を用意し、電話でしかできなかった手続きに代えました。ノンバイナリーの人や、さまざまな性のあり方の人も使えるようにするためです。\n\n各施設が実際にジェンダーニュートラルな場所を用意できるかは運営の問題なので、これは私ひとりで決められる変更ではなく、施設や社内のチームと確かめるための提案です。" } },
+      { title: { en: "Explicit tax" }, body: { en: "The total now breaks out the tax as its own line. A checkout that had no tax label, and felt opaque, is now transparent.", ja: "合計の中で、税金を別の行に分けて表示するようにしました。税金の表示がなく分かりにくかった支払い画面が、はっきり分かるものになりました。" } },
+      { title: { en: "Steps as tabs, clear location indication" }, body: { en: "1. Your Details, 2. Personalize, 3. Payment stay visible throughout, so users always know where they are and what remains. A back control was added. Location is always visible in the top navi bar.", ja: "1. Your Details、2. Personalize、3. Payment を常に表示し、今どこにいて、あと何が残っているかがいつでも分かるようにしました。戻るボタンも加えました。施設の名前は上のナビゲーションバーにいつも表示されます。" } },
+      { title: { en: "Clear error states" }, body: { en: "Missing fields are flagged with a red outline and a message, so nothing gets overlooked.", ja: "入力が抜けている項目は赤い枠とメッセージで知らせ、見落としがないようにしました。" } },
+    ],
+  },
+
+  // 最終デザインの全画面
+  final: {
+    title: "The final design",
+    num: "06",
+    text: {
+      en: "Every page of the redesign, from the Global Overview page to the three booking steps, in one view. The interactive mockup lets you click through the whole flow.",
+      ja: "Global Overview ページから予約の3つのステップまで、作り直したすべての画面をひとつにまとめました。動くモックアップで、流れ全体をクリックしながら見られます。",
+    },
+    image: { src: "s35kVwTGSoWuBKO9tNP4GvQpH4.webp", caption: "FINAL DESIGN  /  ALL SCREENS" },
+    link: { label: "View interactive mockup", url: "https://www.figma.com/proto/O0kw6cyl4mGXOnfbHwjSxc/Thermea-Spa-Village?page-id=0%3A1&node-id=104-867&p=f&viewport=-581%2C21%2C0.5&t=SqEVYg0IDOKquCFs-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=104%3A867" },
+  },
+
+  // 振り返り
+  reflection: {
+    eyebrow: "Reflection",
+    title: "What a heuristic review can\nand cannot tell you.",
+    lead: {
+      en: "A heuristic review found real problems fast,\nbut it cannot replace testing with actual users.",
+      ja: "ヒューリスティック評価で実際の問題をすばやく見つけられましたが、\n実際のユーザーによるテストの代わりにはなりません。",
+    },
+    why: {
+      en: "The first time visitor lens caught friction that regular users overlook, though the location comparison and locker solutions still need testing to confirm they work.",
+      ja: "初めて訪れる人の目線は、いつも使う人が見過ごすつまずきをとらえましたが、施設の比較とロッカーの解決策がうまく働くかは、これからテストで確かめる必要があります。",
+    },
+  },
+
+  // 次のステップ（写真と並べる）
+  nextSteps: {
+    image: { src: "vJaAgiA4i5zNNdOiBkYcD2yUcjQ.webp", alt: "The redesigned gift page on a phone" },
+    title: "Next steps",
+    num: "07",
+    items: [
+      { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約の流れで、進行役のつくユーザーテストを行う。" } },
+      { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overview ページだけでなく、施設を比べる体験をさらに深める。" } },
+    ],
+  },
 
   previous: "rituale",
   next: "onigiri",
