@@ -83,7 +83,7 @@ export default {
     num: "01",
     body: {
       en: "Before proposing changes, I mapped the existing site structure to see where the confusion came from. The same content repeats across the tree: Explore Spa Village, Thermal Experience, and Village Rituals each appear in several places (marked in purple). That redundancy is the structural source of the maze the user feels.",
-      ja: "改善案を出す前に、今のサイトの構造を図にして、分かりにくさがどこから来ているのかを確かめました。同じ内容がツリーのあちこちにくり返し出てきます。Explore Spa Village、Thermal Experience、Village Rituals は、それぞれ何か所にも出てきます（紫の印の部分）。この重複こそが、ユーザーが迷路のように感じる構造上の原因です。",
+      ja: "改善案を考える前に、まず現状のサイト構造を図に起こし、情報がわかりにくくなっている原因を調べました。\n\nその結果、同じ内容がサイト内の複数の場所に繰り返し配置されていることがわかりました。たとえば、Explore Spa Village、Thermal Experience、Village Rituals へのリンクが、それぞれ異なる階層に何度も登場しています（紫色の部分）。\n\nこうした情報の重複によって、ページ同士の関係や目的がわかりにくくなり、ユーザーがサイト内で迷いやすい構造になっていました。",
     },
   },
 
