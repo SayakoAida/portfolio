@@ -152,11 +152,11 @@ export default {
     title: "Global Overview Page.",
     lead: {
       en: "The current site has no entry point for the brand.\nUsers cannot really tell there are three locations until they open a small arrow beside the logo\nor until go down to end of the page.",
-      ja: "今のサイトには、ブランドの入り口がありません。\nロゴの横の小さな矢印を開くか、ページの一番下まで行かないと、\n施設が3つあることがほとんど分かりません。",
+      ja: "今のサイトには、ブランド全体を案内する入口がありません。\nロゴ横の小さな矢印を開くか、ページの一番下までスクロールしない限り、3つのロケーションがあることにほとんど気づけません。",
     },
     why: {
       en: "As a result, they land on one specific location without understanding the brand, the differences between locations, or the pricing.",
-      ja: "その結果、ブランドのことも、施設ごとの違いも、料金も分からないまま、ひとつの施設のページにたどり着いてしまいます。",
+      ja: "そのため、ブランドの概要やロケーションごとの違い、料金などを把握できないまま、個別のロケーションページにたどり着いてしまいます。",
     },
   },
 
