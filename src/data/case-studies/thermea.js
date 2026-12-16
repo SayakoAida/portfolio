@@ -242,11 +242,11 @@ export default {
     title: "What a heuristic review can\nand cannot tell you.",
     lead: {
       en: "A heuristic review found real problems fast,\nbut it cannot replace testing with actual users.",
-      ja: "ヒューリスティック評価で実際の問題をすばやく見つけられましたが、\n実際のユーザーによるテストの代わりにはなりません。",
+      ja: "ヒューリスティック評価によって、実際の問題を効率よく見つけることができましたが、\n実際のユーザーテストに代わるものではありません。",
     },
     why: {
       en: "The first time visitor lens caught friction that regular users overlook, though the location comparison and locker solutions still need testing to confirm they work.",
-      ja: "初めて訪れる人の目線は、いつも使う人が見過ごすつまずきをとらえましたが、施設の比較とロッカーの解決策がうまく働くかは、これからテストで確かめる必要があります。",
+      ja: "初めてサイトを訪れる人の視点で見直したことで、普段からサイトを使っている人には気づきにくい問題も見えてきました。一方で、ロケーションの比較やロッカーの選択肢を追加する改善案が、実際のユーザーにとって使いやすいものになるかは、今後テストを通じて確かめる必要があります。",
     },
   },
 
