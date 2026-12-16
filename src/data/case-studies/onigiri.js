@@ -13,7 +13,7 @@ export default {
   year: "2025 - 2026",
   location: { en: "Toronto, CA" },
   background: {
-    en: "Onigiri Co. needed a brand identity to introduce onigiri to consumers who see it as a snack rather than a complete meal. The project served as a foundation for launching the brand, spanning research, positioning, packaging, and in store marketing collateral. The goal was to create a modern and approachable visual impression while presenting onigiri as a balanced, healthy meal for busy lifestyles.",
+    en: "This project initially began with a request to develop brand guidelines. During the research phase, we found that many consumers viewed onigiri as a snack rather than a complete meal, which led us to decide on the brand direction. The project evolved into building a new brand that presents onigiri as a satisfying, balanced meal that fits into busy lifestyles.\n\nBased on this direction, we developed the brand positioning and visual identity, along with packaging and in-store marketing materials to support the brand launch.",
     ja: "Onigiri Co.は、おにぎりを軽食ではなく、満足感のある食事として提案する新しいブランドです。ブランドの立ち上げにあたり、リサーチやポジショニングの検討から、パッケージや店頭販促物のデザインまで幅広く携わりました。忙しい日々の中でも手軽に楽しめる、バランスの取れた食事としてのおにぎりを、現代的で親しみやすいビジュアルで伝えることを目指しました。",
   },
   contribution: { en: ["Desk Research", "Brand Identity & Positioning", "User Journey Mapping", "AI-Generated Imagery", "Packaging Design", "In-Store Marketing Collateral", "Cultural Interior Idea Input"] },
