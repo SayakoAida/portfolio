@@ -67,7 +67,7 @@ export default {
           heading: { en: "Outcome" },
           body: {
             en: "Onigiri Co. now has a cohesive identity and packaging system, documented in a brand guideline that keeps future work consistent.",
-            ja: "Onigiri Co. 一貫したアイデンティティとパッケージシステムが完成しました。ブランドガイドラインにまとめ、今後の制作でも一貫性を保てるようにしています。",
+            ja: "Onigiri Co.は一貫したアイデンティティとパッケージシステムが完成しました。ブランドガイドラインにまとめ、今後の制作でも一貫性を保てるようにしています。",
           },
         },
       ],
