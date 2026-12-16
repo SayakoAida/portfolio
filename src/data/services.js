@@ -5,15 +5,15 @@
 export const services = [
   {
     line: [["Branding", false]],
-    detail: { en: "Everything for your brand:\nlogos, guidelines and merchandise", ja: "ブランドのすべてを：\nロゴ、ガイドライン、グッズ" },
+    detail: { en: "Everything for your brand:\nlogos, guidelines and merchandise", ja: "ブランドにまつわるデザイン全般\nロゴ、ブランドガイドライン、グッズなど" },
   },
   {
     line: [["Campaigns", false]],
-    detail: { en: "One idea, every format:\nconcepts, key visuals and art direction", ja: "ひとつのアイデアを、あらゆる形に：\nコンセプト、キービジュアル、アートディレクション" },
+    detail: { en: "One idea, every format:\nconcepts, key visuals and art direction", ja: "ひとつのアイデアを、さまざまな形に\nコンセプト、キービジュアル、アートディレクション" },
   },
   {
     line: [["Print", false]],
-    detail: { en: "Shine your brand:\nposters, catalogues and labels", ja: "ブランドを輝かせる：\nポスター、カタログ、ラベル" },
+    detail: { en: "Shine your brand:\nposters, catalogues and labels", ja: "ブランドの魅力を伝える印刷物\nポスター、カタログ、ラベルなど" },
   },
   {
     line: [["Web & Apps", false]],
