@@ -51,7 +51,7 @@ export default {
     heading: { en: "Results & Metrics" },
     body: {
       en: "I was responsible for the concept development, structural prototypes, and executing the final paper-cut artwork. I worked closely with the creative director to lock in the visual before delivering the final physical assets.",
-      ja: "コンセプト開発、構造の試作、最終的な切り絵アートワークの制作を担当しました。クリエイティブディレクターと密に連携してビジュアルを固め、最終的な制作物を納品しました。",
+      ja: "コンセプトの立案から、構造の試作、最終的な切り絵作品の制作までを担当しました。クリエイティブディレクターと密に連携し、ビジュアルの完成に向けて制作をサポートしました。",
     },
   },
 
