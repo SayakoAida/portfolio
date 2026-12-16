@@ -72,7 +72,7 @@ export default {
         {
           heading: { en: "Reflection & Next Step" },
           body: {
-            en: "Once the brand was anchored around \"portion-perfect, meal-worthy,\" decisions about ingredient labelling, catch copies, and packaging became easier to make.\n\nThe main gap is testing; the journey map showed hesitation around portion size and fillings, but the solution addresses this through design alone, without user validation.\n\nIf I have an opportunity, run a short in-person study to see whether customers can find the key information on the signage quickly, and whether the signage itself gets noticed at all. The project just started, and more revisions will be required in the future.",
+            en: "Once the brand was anchored around \"portion perfect, meal worthy,\" decisions about ingredient labelling, taglines, and packaging became much easier.\n\nThe main gap is testing. The journey map revealed hesitation around portion size and fillings, and the design responds to both, but this has yet to be validated with users.\n\nAs a next step, I would like to run a short in person study to see whether customers notice the signage and can quickly find the key information on it. The project is still at an early stage, and I expect the design to evolve with what we learn.",
             ja: "ブランドの軸を「ちょうどいい量で、ひとつの食事になる」に定めてからは、食材の表示、キャッチコピー、パッケージについての判断がしやすくなりました。\n\n大きな課題は検証です。ジャーニーマップでは量や具について迷いが見られましたが、今回の解決策はユーザーによる検証をせず、デザインだけでこれに応えています。\n\n機会があれば、短い対面の調査を行い、お客さんがサインの大事な情報をすぐに見つけられるか、そもそもサインに気づいてもらえるかを確かめたいと考えています。プロジェクトは始まったばかりで、これからも見直しが必要になります。",
           },
         },
