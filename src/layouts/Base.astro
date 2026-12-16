@@ -26,6 +26,18 @@ const showBottomBlur = !path.startsWith("/works/");
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* SNS やメッセージでリンクを送ったときに出るカードの画像と文字（画像は public/og-image.jpg、1200 x 630） */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sayako Aida" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={abs(localizePath(path, lang))} />
+    <meta property="og:image" content={abs(withBase("/og-image.jpg"))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sayako Aida, Graphic & Brand Designer" />
+    <meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_CA"} />
+    <meta name="twitter:card" content="summary_large_image" />
     {/* ファビコン：元の Framer サイトのロゴマーク。ライトモードは黒、ダークモードは白。ホーム画面用は生成りの背景に黒 */}
     <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-light-32.png")} media="(prefers-color-scheme: light)" />
