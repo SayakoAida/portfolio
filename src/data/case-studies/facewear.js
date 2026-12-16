@@ -39,7 +39,7 @@ export default {
           heading: { en: "Design & Rationale" },
           body: {
             en: "Designed a grid layout to show product details, paired with open spaces for full-body imagery. To help buyers understand the product, photography is categorized by: bust-up shots show different styling options, full-body shots demonstrate complete outfits, and group shots capture the brand's mood. I used gray backgrounds consistently across all pages to ensure the bright product colours stand out.",
-            ja: "商品の細部を見せるグリッドのレイアウトに、全身の写真を見せる余白を組み合わせてデザインしました。バイヤーが商品を理解しやすいよう、写真を役割で分けました。バストアップでスタイリングの違いを、全身でコーディネート全体を、グループショットでブランドの雰囲気を見せています。商品の明るい色が引き立つよう、すべてのページで背景をグレーにそろえました。",
+            ja: "商品情報を整理して見せるグリッドレイアウトをベースに、全身写真を大きく配置できる余白を設けました。バイヤーが商品の特徴や着用イメージを把握しやすいよう、写真は用途に応じて構成。上半身の写真ではさまざまな着用アレンジを、全身写真ではコーディネート全体を、グループ写真ではブランドの雰囲気を伝えています。\n\nまた、全ページの背景をグレーで統一し、商品の鮮やかな色が引き立つようにしました。",
           },
         },
       ],
