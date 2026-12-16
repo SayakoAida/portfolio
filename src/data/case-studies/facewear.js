@@ -15,7 +15,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "The marketing team required a B2B sales catalogue to introduce and promote \"Facewear,\" a new accessory line from Fan Ink. The project served as a tool to launch and market the products to retailers. The goal was to create a fresh and distinct visual impression while ensuring the identity remained cohesive and tied to Fan Ink.",
-    ja: "マーケティングチームから、Fan Ink の新しいアクセサリーライン「Facewear」を紹介し広めるための B2B セールスカタログの依頼がありました。小売店に向けて商品を発表し売り込むためのツールです。新鮮で印象に残るビジュアルにしながら、Fan Ink らしさとのつながりを保つことが目標でした。",
+    ja: "マーケティングチームから、Fan Inkの新しいライン「Facewear」を小売店に紹介・販売するためのBtoB向けカタログ制作を依頼されました。新しいラインとして新鮮さや独自性を出しながらも、Fan Inkの精神も受け継いだビジュアルに仕上げることを目指しました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Logo Creation", "Marketing Collateral"] },
   team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
