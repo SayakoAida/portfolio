@@ -14,7 +14,7 @@ export default {
   location: { en: "Tokyo, JP" },
   background: {
     en: "The event required a distinct visual direction that could bridge multiple themes: fashion, culture, and community. The main objective was to explore structural ways to translate both the physical location's energy and the event's connective purpose into a workable creative concept.",
-    ja: "このイベントでは、ファッション、カルチャー、コミュニティという複数のテーマをつなぐ、はっきりとしたビジュアルの方向性が求められていました。会場の持つエネルギーと、人をつなぐというイベントの目的を、実際に形にできるクリエイティブコンセプトへ落とし込む方法を探ることが主な目標でした。",
+    ja: "このイベントでは、ファッション、カルチャー、コミュニティという複数のテーマをひとつにつなぐ、明確なビジュアルの方向性が求められていました。会場の持つエネルギーと、人々をつなぐというイベントの目的をどのように捉え、具体的なクリエイティブコンセプトへと落とし込むかが、主な課題でした。",
   },
   contribution: { en: ["Concept Development", "Art Direction Support", "Post Production", "Image Treatment"] },
   team: { en: ["Studio: LAMRON", "Freelance: Sayako Aida"] },
@@ -31,14 +31,14 @@ export default {
         heading: { en: "Research & Direction" },
         body: {
           en: "Roppongi is defined by its vibrant, diverse, and overlapping cultural sub-segments. To mirror this, the creative direction explored a core concept of “Layers and Overlapping Elements” to serve as a direct visual metaphor representing the intersection of fashion, culture, and people.",
-          ja: "六本木は、さまざまなカルチャーが重なり合う、活気にあふれた街です。その姿を映すように、「レイヤーと重なり」をコアコンセプトに据え、ファッション、カルチャー、人が交わる様子をそのまま視覚的なメタファーとして表現する方向性を探りました。",
+          ja: "六本木は、さまざまなカルチャーが交差する、活気あふれる街です。その特徴を表現するため、「レイヤーと重なり」をコンセプトの軸に据えました。ファッション、カルチャー、人々が交わり、重なり合う様子を視覚的に表現することを目指しました。",
         },
       },
       {
         heading: { en: "Design & Rationale" },
         body: {
           en: "We translated the concept of overlapping cultures into physical poster layouts through manual paper cutting. We focused entirely on this hands-on exploration of depth and shadows because intersecting physical layers provided an authentic visual framework to represent connection.",
-          ja: "重なり合うカルチャーというコンセプトを、紙を手で切り出す作業を通してポスターのレイアウトに落とし込みました。実際の紙のレイヤーが交差することで、つながりを本物の質感で表現できると考え、奥行きと影を手作業で探ることに集中しました。",
+          ja: "「重なり合うカルチャー」というコンセプトを、紙を手作業で切り貼りしながらポスターのレイアウトへと落とし込みました。実際の紙を重ね、交差させることで、人やカルチャーのつながりをリアルな質感で表現。手作業が出せる奥行きや影を調整しながら、ビジュアルを組み立てていきました。",
         },
       },
     ],
@@ -51,7 +51,7 @@ export default {
     heading: { en: "Results & Metrics" },
     body: {
       en: "I was responsible for the concept development, structural prototypes, and executing the final paper-cut artwork. I worked closely with the creative director to lock in the visual before delivering the final physical assets.",
-      ja: "コンセプト開発、構造の試作、最終的な切り絵アートワークの制作を担当しました。クリエイティブディレクターと密に連携してビジュアルを固め、最終的な制作物を納品しました。",
+      ja: "コンセプトの立案から、構造の試作、最終的な切り絵作品の制作までを担当しました。クリエイティブディレクターと密に連携し、ビジュアルの完成に向けて制作をサポートしました。",
     },
   },
 
