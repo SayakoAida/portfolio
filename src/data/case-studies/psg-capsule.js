@@ -38,7 +38,7 @@ export default {
         {
           heading: { en: "Design & Rationale" },
           body: {
-            en: "Sourced the props and vintage pieces under CD's direction, ensuring each item matched the lived-in feel. The direction was grounded in prior campaign engagement, making the shoot both a creative execution and a test of how far the lifestyle direction could go while staying true to the brand.",
+            en: "Building on the Creative Director's concept, I led the art direction and developed the story in detail. To give the space a natural, lived in feel, I selected every prop and vintage item and purchased them myself. I also saw the project through from production management on the shoot to final retouching and the design of marketing collateral.\n\nShaped by the response to past campaigns, the shoot explored how far we could push a lifestyle driven direction while staying true to the brand.",
             ja: "クリエイティブディレクターのコンセプトをもとに、アートディレクションとストーリーの具体化を担当しました。空間に自然な生活感が生まれるよう、小道具やヴィンテージアイテムは自ら選定し、買い出しまで行っています。撮影の進行管理から、撮影後のレタッチ、販促物のデザインまで一貫して手がけました。\n\n過去のキャンペーンの反響をもとに企画し、ブランドらしさを保ちながら、ライフスタイルを軸とした表現をどこまで広げられるかを探った撮影です。",
           },
         },
