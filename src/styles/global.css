@@ -74,12 +74,13 @@ html[lang="ja"] :is(.h2, .h3, .h5, .h6, .body-bold, .quote, .intro__rest, .about
 
 .back-to-top { display: flex; justify-content: center; padding: 0 var(--pad) var(--section); }
 
-/* 本文（.body）はどの幅でも14px、小さい文字（.body-small）は12pxにそろえる。スマホで読める最小の大きさにするため */
 /* ========== タブレット（Framer と同じく1440px未満） ========== */
 @media (max-width: 1439.98px) {
   .h2 { font-size: 40px; }
   .h3 { font-size: 32px; }
+  .body { font-size: 12px; }
   .body-bold { font-size: 13px; }
+  .body-small { font-size: 10px; }
 }
 
 /* ========== スマホ ========== */
@@ -87,5 +88,7 @@ html[lang="ja"] :is(.h2, .h3, .h5, .h6, .body-bold, .quote, .intro__rest, .about
   :root { --pad: 16px; --section: 60px; }
   .h2 { font-size: 32px; }
   .h3 { font-size: 22px; }
-  .body-bold { font-size: 13px; }
+  .body { font-size: 11px; }
+  .body-bold { font-size: 11px; }
+  .body-small { font-size: 10px; }
 }
