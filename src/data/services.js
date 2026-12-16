@@ -8,7 +8,7 @@ export const services = [
     detail: { en: "Everything for your brand:\nlogos, guidelines and merchandise", ja: "ブランドのすべてを：\nロゴ、ガイドライン、グッズ" },
   },
   {
-    line: [["Campaigns", true]],
+    line: [["Campaigns", false]],
     detail: { en: "One idea, every format:\nconcepts, key visuals and art direction", ja: "ひとつのアイデアを、あらゆる形に：\nコンセプト、キービジュアル、アートディレクション" },
   },
   {
@@ -16,15 +16,15 @@ export const services = [
     detail: { en: "Shine your brand:\nposters, catalogues and labels", ja: "ブランドを輝かせる：\nポスター、カタログ、ラベル" },
   },
   {
-    line: [["Web &", false], ["Apps", true]],
+    line: [["Web & Apps", false]],
     detail: { en: "Easy to use:\nwebsites, apps and prototypes", ja: "使いやすく：\nウェブサイト、アプリ、プロトタイプ" },
   },
   {
-    line: [["Marketing", true], ["Design", false]],
+    line: [["Marketing Design", false]],
     detail: { en: "Ready to share:\nsocial posts, ads and presentations", ja: "すぐにシェアできる形に：\nSNS の投稿、広告、プレゼン資料" },
   },
   {
-    line: [["Photo", false], ["Retouching", true]],
+    line: [["Photo Retouching", false]],
     detail: { en: "Photos at their best:\ncolour, cleanup and compositing", ja: "写真をいちばんよい状態に：\n色の調整、不要なものの除去、合成" },
   },
 ];
