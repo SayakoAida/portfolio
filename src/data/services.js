@@ -12,3 +12,6 @@ export const services = [
 
 // 一覧の下に置く小さな一行
 export const servicesCaption = "From print to digital.";
+
+// 真ん中の小さな写真。今はあたりの画像なので、差しかえるときは public/images/home/what-i-can-do.webp を置きかえる（縦3:4）
+export const servicesImage = "/images/home/what-i-can-do.webp";
