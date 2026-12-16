@@ -15,7 +15,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "The marketing team required a B2B sales catalogue for the Spring/Summer 2024 collection to serve as a commercial tool for suppliers. The objective was to present the product line with a fresh visual approach, balancing commercial clarity with an editorial feel while keeping the products as the central focus.",
-    ja: "マーケティングチームから、取引先に向けた営業ツールとして、2024年春夏コレクションの B2B セールスカタログの依頼がありました。商品を主役にしたまま、商品のわかりやすさと雑誌のような雰囲気のバランスをとり、新鮮なビジュアルで商品ラインを見せることが目的でした。",
+    ja: "Spring/Summer 2024コレクションの販売に向け、取引先向けのBtoBカタログを制作しました。商品の魅力を新鮮なビジュアルで伝えると同時に、商品情報の見やすさにも配慮。エディトリアルな雰囲気を取り入れながらも、商品が主役となるデザインを目指しました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Photography Management", "Marketing Collateral"] },
   team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Marketing & Product Team"] },
@@ -33,7 +33,7 @@ export default {
           muted: true, // Framer では灰色の本文
           body: {
             en: "The direction was guided by the season concept, \"Future Nostalgia,\" which draws inspiration from 1990s sports and pop culture. To bring the energy of that era into a modern lifestyle context, the creative direction incorporated digital-inspired elements, including digitized typography and AI-generated imagery, to reinforce the collection’s overarching story.",
-            ja: "方向性の軸は、1990年代のスポーツとポップカルチャーに着想を得たシーズンコンセプト「Future Nostalgia」です。その時代の勢いを今のライフスタイルに持ち込むため、デジタル風のタイポグラフィや AI で生成した画像など、デジタルを感じさせる要素を取り入れ、コレクション全体の物語を強めました。",
+            ja: "シーズンコンセプトの「Future Nostalgia」を軸に、1990年代のスポーツやポップカルチャーから着想を得て、ビジュアルの方向性を決めました。当時のエネルギーを現代のライフスタイルに落とし込むため、デジタル加工を施したタイポグラフィやAI生成画像などを取り入れ、コレクション全体の世界観を表現しました。",
           },
         },
         {
