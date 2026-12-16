@@ -32,7 +32,7 @@ export default {
           heading: { en: "Research & Direction" },
           body: {
             en: "The key challenge was to remain professional and clear for corporate partners while maintaining the brand's personality for students, carrying this thinking across reporting, social, and educational material.",
-            ja: "いちばんの課題は、企業のパートナーに向けてはきちんとわかりやすく、生徒に向けてはブランドらしい親しみを保つことでした。この考え方を、レポート、SNS、教材のすべてに通しました。",
+            ja: "一番の課題は、企業のパートナーには情報を正確かつわかりやすく伝えながら、生徒に向けてはブランドらしい親しみやすさを保つことでした。このバランスを大切にし、レポート、SNS、教材など、すべての制作物に一貫して反映しました。",
           },
         },
         {
