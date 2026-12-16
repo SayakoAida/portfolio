@@ -30,7 +30,7 @@ export default {
         {
           heading: { en: "Research & Direction" },
           body: {
-            en: "The concept, \"Fan's Sanctuary,\" follows an imaginary football enthusiast blending 90s nostalgia with contemporary streetwear, set in a loft-style studio designed to feel lived in. We sourced vintage \"slum\" magazines, a football, and a 1990s PSG jersey to ground the world in a specific era, so the products felt like part of an everyday world.",
+            en: "The concept, \"Fan's Sanctuary,\" follows an imaginary football enthusiast blending 90s nostalgia with contemporary streetwear, set in a loft-style studio designed to feel lived in. We sourced vintage \"Slam\" magazines, a football, and a 1990s PSG jersey to ground the world in a specific era, so the products felt like part of an everyday world.",
             ja: "コンセプトは「Fan's Sanctuary」です。90年代へのなつかしさと今のストリートウェアを組み合わせる、架空のサッカー好きの人物を描きました。舞台は、人が暮らしている感じのあるロフト風のスタジオです。ヴィンテージの雑誌、サッカーボール、1990年代の PSG のユニフォームを集めて特定の時代の空気をつくり、商品が日常の一部に見えるようにしました。",
           },
         },
