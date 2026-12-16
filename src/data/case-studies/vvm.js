@@ -38,7 +38,7 @@ export default {
           heading: { en: "Design & Rationale - Typography" },
           body: {
             en: "For the letterforms, I used rounded, inflated diamond shapes for interior counters against perfect circular outer strokes on letters like C, G, O, and Q, creating tension between organic and structured forms, with varied stroke widths for a hand cut paper feel.",
-            ja: "文字の形では、C、G、O、Q などの外側を正円の線にし、内側のすき間には丸くふくらんだひし形を使って、有機的な形と構造的な形のあいだに緊張感を生みました。線の太さにも変化をつけ、手で切った紙のような感触を出しています。",
+            ja: "C、G、O、Qなどの文字は、外側の輪郭を正円に近い形にし、内側の空間には丸みを帯びたひし形を取り入れました。有機的な曲線と幾何学的な構造を組み合わせることで、形に独特の緊張感を生み出しています。また、線の太さに変化をつけることで、手作業で紙を切り抜いたような質感を目指しました。",
           },
         },
       ],
