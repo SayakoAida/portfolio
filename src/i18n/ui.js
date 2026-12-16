@@ -17,7 +17,7 @@ export const ui = {
     "home.intro.rest":
       "I care about building cohesive brand experiences where identity and behaviour align to create meaningful connections.",
     "home.featured": "Featured Client Works",
-    "home.ux": "Concept UX Works",
+    "home.ux": "Digital Works",
     "home.services": "What I Can Do",
     "home.testimonials": "Testimonials",
     "home.quote": "From Tokyo to Toronto, curiosity moved me, and it still does",
