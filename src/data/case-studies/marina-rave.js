@@ -32,14 +32,14 @@ export default {
           muted: true, // Framer では灰色の本文
           body: {
             en: "Inspired by 90s rave culture, \"Marina Rave\" paired studio lighting with a snapshot style, imagining a photographer capturing candid and posed moments inside a club, supported by props like smiley balloons, rave posters, and lollipops, plus effects like laser pointers or fisheye lenses.\n\nTo fit the Facewear catalogue into the same shoot day, I simplified the concept while keeping its core identity: one background colour, no laser pointer, and the two situations merged into one simpler style. Facewear was scheduled first to account for its higher shot volume.",
-            ja: "90年代のレイブカルチャーに着想を得た「Marina Rave」は、スタジオのライティングとスナップ写真のような撮り方を組み合わせたものです。クラブの中でフォトグラファーが自然な瞬間とポーズを取った瞬間を切り取る様子をイメージし、スマイルの風船、レイブのポスター、ロリポップなどの小道具に、レーザーポインターや魚眼レンズの効果を加えました。\n\nFacewear のカタログを同じ撮影日に収めるため、コンセプトの核は残したまま内容をしぼりました。背景色は1色にし、レーザーポインターはなくし、2つのシチュエーションを1つのシンプルなスタイルにまとめました。カット数の多い Facewear を先に撮る段取りにしました。",
+            ja: "90年代のレイヴカルチャーから着想を得た「Marina Rave」。スタジオ照明とスナップ写真のような演出を組み合わせ、クラブの中でフォトグラファーが、自然な表情やポーズを捉えていく様子をイメージしました。スマイルマークのバルーンやレイヴのポスター、ロリポップなどの小道具に加え、レーザーポインターや魚眼レンズなどの効果を取り入れ、当時のクラブの雰囲気を表現しました。\n\n同じ撮影日にFacewearのカタログ撮影も行うため、コンセプトの核となる世界観は残しつつ、演出をシンプルに調整しました。背景色を一色に絞り、レーザーポインターを使わず、当初想定していた2つの撮影シーンをひとつのスタイルに統合しました。また、撮影点数の多いFacewearを先に撮影するスケジュールにしました。",
           },
         },
         {
           heading: { en: "Design & Rationale" },
           body: {
-            en: "I built a dual purpose studio setup that shifted quickly between the rave inspired lifestyle shots and the structured Facewear product photography. With two projects in one day, I built a detailed schedule and shot list in advance, and kept the team aligned using bullet pointed direction and reference images. I also handled the final photo retouching after the photographer's foundational edits.",
-            ja: "レイブをイメージしたライフスタイルのカットと、きっちり見せる Facewear の商品撮影をすばやく切り替えられる、両方に使えるスタジオのセットを組みました。1日で2つの撮影を行うため、細かなスケジュールとショットリストを事前に作り、箇条書きの指示と参考画像でチームの認識をそろえました。フォトグラファーによる基本の調整のあと、最終のレタッチも担当しました。",
+            en: "I built a dual-purpose studio setup that shifted quickly between the rave-inspired lifestyle shots and the structured Facewear product photography. With two projects in one day, I built a detailed schedule and shot list in advance and kept the team aligned using bullet-pointed direction and reference images. I also handled the final photo retouching after the photographer's foundational edits.",
+            ja: "レイヴカルチャーをイメージしたライフスタイル撮影と、Facewearの商品撮影をスムーズに切り替えられるよう、ひとつのスタジオセットを両方に対応する形で組み立てました。\n\n2つのプロジェクトを1日で進行するため、事前に詳細なスケジュールと撮影リストを作成。箇条書きの指示や参考画像を使って撮影の方向性を共有し、チーム全体で認識を合わせながら進行しました。また、フォトグラファーによる基本的なレタッチの後、最終的な写真の仕上げも担当しました。",
           },
         },
       ],
