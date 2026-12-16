@@ -47,14 +47,7 @@ const types = [].concat(pick(data.type));
   .info__title { margin-bottom: 1.3em; }
   .info__small { display: flex; flex-direction: column; gap: 6px; }
   .info__img { width: 100%; height: 100%; object-fit: cover; }
-  /* この欄の文字の大きさは、ほかのページの本文をそろえる前のままにする（Sayako さんの指定） */
-  @media (max-width: 1439.98px) {
-    .info__meta .body { font-size: 12px; }
-    .info__meta .body-small { font-size: 10px; }
-  }
   @media (max-width: 809px) {
-    .info__meta .body { font-size: 11px; }
-    .info__meta .body-bold { font-size: 11px; }
     .info { grid-template-columns: 1fr; }
     .info__bg, .info__meta { width: 100%; }
     .info__meta { flex-wrap: wrap; gap: 24px; }
