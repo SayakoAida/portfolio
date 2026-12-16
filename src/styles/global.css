@@ -58,6 +58,8 @@ html[lang="ja"] .body { line-height: 1.8; }
 html[lang="ja"] .body, html[lang="ja"] .testi__body { font-weight: 300; }
 /* 日本語の改行を文節単位にして、行末の1文字だけの改行を防ぐ */
 html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
+/* 文節で改行する設定は、英語だけの見出しを1つのかたまりにして、列からはみ出させてしまう。英語だけの見出しや作品名はふつうの改行にもどす */
+html[lang="ja"] :is(.h2, .h3, .h5, .h6, .body-bold, .quote, .intro__rest, .about__list, .panel__heading, .panel__item-title, .testi__title, .cta__title, .work__title, .card__title, .other__names, .services__line, [class^="tr-"], [class*=" tr-"]) { word-break: normal; }
 
 /* ========== 共通レイアウト ========== */
 .section { padding: var(--section) var(--pad); }
