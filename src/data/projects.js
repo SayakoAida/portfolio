@@ -39,7 +39,7 @@ export const worksIndex = [...projects].sort((a, b) => (a.date < b.date ? 1 : a.
 
 const byOrder = (a, b) => b.order - a.order;
 export const featuredProjects = projects.filter((p) => p.featured && !p.ux).sort(byOrder).slice(0, 4);
-export const uxProjects = projects.filter((p) => p.ux).sort(byOrder).slice(0, 2);
+export const uxProjects = projects.filter((p) => p.ux).sort(byOrder).slice(0, 3);
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 
 import { localizePath } from "../i18n/ui.js";
