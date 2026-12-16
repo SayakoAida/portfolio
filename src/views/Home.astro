@@ -133,7 +133,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .intro__rest { color: var(--black-50); }
   .stack { display: flex; flex-direction: column; gap: 50px; }
   .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
-  /* What I Can Do：真ん中に小さな写真（額縁のような枠つき）、左右に3行ずつ。左は右寄せ、右は左寄せで写真に寄せる */
+  /* What I Can Do：真ん中に写真、左右に3行ずつ。左は右寄せ、右は左寄せで写真に寄せる */
   .services { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 60px; padding: 40px 0; }
   .services__col { display: flex; flex-direction: column; gap: 22px; }
   .services__col--left { text-align: right; }
@@ -141,8 +141,9 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .services__line { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; color: var(--black); }
   .services__line em { font-style: italic; }
   .services__detail { margin-top: 6px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--black-60); }
-  .services__photo { margin: 0; width: 220px; padding: 14px; background: rgb(217, 199, 172); border-radius: 6px; }
-  .services__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+  /* 写真は枠なし。文字の固まりより上は高く、下は低くはみ出す大きさにしている */
+  .services__photo { margin: 0; width: 300px; }
+  .services__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   .services__caption { grid-column: 1 / -1; justify-self: center; margin-top: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black-80); }
   .testimonials { display: flex; gap: 20px; }
   /* Framer：タブレットとスマホではカードを縦に並べ、カードの間はすき間なし */
@@ -158,16 +159,16 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .testimonials { flex-direction: column; gap: 0; }
     .services { column-gap: 32px; }
     .services__line { font-size: 32px; }
-    .services__photo { width: 180px; padding: 12px; }
+    .services__photo { width: 240px; }
     .intro__text { width: 75%; }
     .quote { width: 60%; }
     .story { column-gap: 40px; }
     .story__text { width: 100%; }
   }
   /* 幅が狭いとき：写真を上に置き、その下に6行を中央ぞろえで並べる */
-  @media (max-width: 1099.98px) {
+  @media (max-width: 1199.98px) {
     .services { grid-template-columns: 1fr; row-gap: 24px; text-align: center; }
-    .services__photo { order: -1; justify-self: center; width: 160px; }
+    .services__photo { order: -1; justify-self: center; width: 200px; }
     .services__col--left, .services__col--right { text-align: center; }
     .services { row-gap: 22px; }
     .services__col--right { margin-top: 0; }
