@@ -15,7 +15,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "Fan Ink designs products that let sports fans display their team colours, targeting 19 to 30-year-olds. A previous campaign showed lifestyle-focused shots with props like books and clothing drove higher engagement. Based on this, the Spring/Summer 2023 campaign took a lifestyle direction, aligning products more closely with fans' everyday lives.",
-    ja: "Fan Ink は、スポーツファンが応援するチームの色を身につけられる商品を、19歳から30歳に向けて作っています。以前のキャンペーンで、本や服などの小道具を使ったライフスタイル寄りの写真の反応がよかったことがわかりました。そこで2023年春夏のキャンペーンではライフスタイルの方向に寄せ、商品をファンの毎日の暮らしにより近づけました。",
+    ja: "Fan Inkは、サッカーファンが応援するチームのカラーを日常に取り入れて楽しめるアイテムを展開するブランドです。19〜30歳を主なターゲットとしています。\n\n過去のキャンペーンでは、本や洋服などの小物を取り入れた、日常のワンシーンを切り取ったような写真が高い反響を得ていました。この結果を踏まえ、Spring/Summer 2023のキャンペーンでは、商品だけでなく、それを身につける人のライフスタイルも伝わるビジュアルを目指しました。",
   },
   contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Photo Retouching", "Marketing Collateral"] },
   team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: Zhongqi Liu", "Model: Ethan P"] },
