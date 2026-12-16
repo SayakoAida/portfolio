@@ -58,7 +58,7 @@ export default {
         {
           heading: { en: "Results & Metrics" },
           body: {
-            en: "The research led brand identity and packaging system reframed onigiri from a light snack into a credible, balanced meal option, giving Onigiri Co. a consistent visual language across packaging, menus, and in store touchpoints, grounded in real consumer behaviour rather than assumption.",
+            en: "Guided by research and user journey mapping, I designed the brand identity for ONIGIRI CO. A consistent visual language brings the brand's world to life across packaging, menus, and in store materials.",
             ja: "調査にもとづくブランドアイデンティティとパッケージの仕組みによって、おにぎりを軽食から、信頼できるバランスのよい食事の選択肢へと捉え直しました。思い込みではなく実際の消費者の行動をもとに、パッケージ、メニュー、店内のあらゆる接点で一貫したビジュアルの言葉を Onigiri Co. にもたらしました。",
           },
         },
