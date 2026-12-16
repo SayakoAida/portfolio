@@ -54,7 +54,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "As the principal designer, I was responsible for the concept development, all of the graphics, art direction support, and the final Photoshop composition. Then used this visual to scale the design across the venue and marketing collateral.",
-            ja: "メインデザイナーとして、コンセプトづくり、すべてのグラフィック、アートディレクションのサポート、Photoshop での最終合成を担当しました。そのうえでこのビジュアルをもとに、会場と販促ツール全体へデザインを広げました。",
+            ja: "コンセプトの立案から、すべてのグラフィック制作、アートディレクションのサポート、Photoshopでの最終合成までを担当しました。さらに、メインビジュアルを軸に、会場装飾や販促ツール全体へとデザインを展開しました。",
           },
         },
       ],
