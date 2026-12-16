@@ -40,7 +40,7 @@ export default {
           heading: { en: "Design & Rationale" },
           body: {
             en: "Designed a visual that represents the process of putting a fashion show together. To convey the movement of a live event, I developed a concept where clothes and accessories change on a walking model, similar to a \"dress-up doll.\" I proposed three distinct visual variations of this transformation to be displayed floor by floor, allowing the \"live change\" story to unfold as visitors moved up through the Laforet Harajuku building.",
-            ja: "ファッションショーができあがるまでの過程を表すビジュアルをデザインしました。ライブイベントの動きを伝えるため、歩くモデルの服や小物が「着せ替え人形」のように変わっていくコンセプトを考えました。この変化を3つのビジュアルに分けてフロアごとに展示することを提案し、来場者がラフォーレ原宿の館内を上がっていくにつれて「ライブチェンジ」の物語が進むようにしました。",
+            ja: "ファッションショーが完成するまでの過程を表現するビジュアルをデザインしました。ライブイベントならではの動きを伝えるため、モデルが歩くにつれて服や小物が「着せ替え人形」のように変化していくアイデアを考案。変化の過程を3つのビジュアルに分け、各フロアに展示することを提案しました。来場者がラフォーレ原宿の館内を上階へ進むにつれて、「ライブチェンジ」の物語を追体験できる構成にしました。",
           },
         },
       ],
