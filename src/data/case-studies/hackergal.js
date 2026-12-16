@@ -32,14 +32,14 @@ export default {
           heading: { en: "Research & Direction" },
           body: {
             en: "The key challenge was to remain professional and clear for corporate partners while maintaining the brand's personality for students, carrying this thinking across reporting, social, and educational material.",
-            ja: "いちばんの課題は、企業のパートナーに向けてはきちんとわかりやすく、生徒に向けてはブランドらしい親しみを保つことでした。この考え方を、レポート、SNS、教材のすべてに通しました。",
+            ja: "一番の課題は、企業のパートナーには情報を正確かつわかりやすく伝えながら、生徒に向けてはブランドらしい親しみやすさを保つことでした。このバランスを大切にし、レポート、SNS、教材など、すべての制作物に一貫して反映しました。",
           },
         },
         {
           heading: { en: "Design & Rationale" },
           body: {
             en: "For reporting materials, I translated key numbers into clear infographics paired with friendly icons. For social media assets, custom illustrations kept a unified brand voice recognizable to donors and students alike. For curriculum tiles, icon-like illustrations with digital elements like pixels and code brackets made them intuitive and playful.",
-            ja: "レポートでは、大事な数字を親しみやすいアイコンと組み合わせた、わかりやすいインフォグラフィックにしました。SNS の素材では、オリジナルのイラストで、寄付者にも生徒にもすぐわかる統一したブランドの声を保ちました。カリキュラムのタイルでは、ピクセルやコードの括弧などデジタルの要素を入れたアイコン風のイラストで、直感的で楽しい見た目にしました。",
+            ja: "レポートでは、重要な数字を親しみやすいアイコンと組み合わせ、情報が直感的に伝わるインフォグラフィックを制作しました。SNS用の素材にはオリジナルイラストを取り入れ、寄付者にも生徒にも伝わりやすい、一貫したブランドイメージを表現しました。カリキュラムのタイルでは、ピクセルやコードの括弧といったデジタルの要素を取り入れたアイコン風のイラストを制作し、学習内容に親しみを持てる、直感的で楽しいデザインに仕上げました。",
           },
         },
       ],
@@ -56,7 +56,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "Contributed in supporting Hackergal with a consistent visual language across reporting, social, and educational touchpoints.",
-            ja: "レポート、SNS、教材のどの接点でも一貫したビジュアルの言葉で、Hackergal の活動を支えました。",
+            ja: "レポート、SNS、教材など、あらゆる接点で一貫したビジュアル表現を通じて、Hackergalの活動を支えました。",
           },
         },
       ],
