@@ -4,15 +4,18 @@ import { useTranslations, img, tr } from "../../i18n/ui.js";
 const { data, lang } = Astro.props;
 const t = useTranslations(lang);
 const pick = (v) => tr(v, lang);
+// 説明文は空行（\n\n）で段落に分けられます。type は1行でも、配列で複数行でも書けます
+const bg = String(pick(data.background)).split(/\n\s*\n/);
+const types = [].concat(pick(data.type));
 ---
 <section class="info">
   <div class="info__panel">
-    <p class="body info__bg">{pick(data.background)}</p>
+    <div class="info__bg">{bg.map((p) => <p class="body">{p}</p>)}</div>
     <div class="info__meta">
       <div class="info__col">
         <div>
           <p class="body-bold">{data.title}</p>
-          <p class="body-bold">{pick(data.type)}</p>
+          {types.map((l) => <p class="body-bold">{l}</p>)}
         </div>
         <div class="info__small">
           <p class="body-small">{data.year}</p>
@@ -34,7 +37,8 @@ const pick = (v) => tr(v, lang);
 <style>
   .info { display: grid; grid-template-columns: 1fr 1fr; padding: 30px var(--pad) 30px; }
   .info__panel { background: var(--bg-darker); padding: 60px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; }
-  .info__bg { width: 80%; max-width: 670px; text-indent: 6em; }
+  .info__bg { width: 80%; max-width: 670px; display: flex; flex-direction: column; gap: 1.3em; }
+  .info__bg p:first-child { text-indent: 6em; }
   /* 項目は途中で改行しない。入りきらないときは列ごと次の行へ回す */
   .info__meta { display: flex; flex-wrap: wrap; gap: 24px 40px; width: 100%; max-width: 670px; }
   .info__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }

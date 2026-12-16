@@ -1,16 +1,19 @@
 ---
 // 片側に画像、反対側に文章のセクション。imageSide="left" か "right"
 // blocks が2つ以上あると上下に振り分け、1つだけなら下にそろえます。
-import { img, tr } from "../../i18n/ui.js";
+// 本文の中の空行（\n\n）は段落の区切りになります。画像の代わりに動画 { video: "..." } も使えます。
+import Media from "./Media.astro";
+import { tr } from "../../i18n/ui.js";
 const { image, blocks, lang, imageSide = "left" } = Astro.props;
+const paras = (v) => String(tr(v, lang)).split(/\n\s*\n/);
 ---
 <section class={`ic ic--${imageSide}`}>
-  <img class="ic__img" data-reveal style="--dur: 0.8s" src={img(image, 1600)} alt="" loading="lazy" />
+  <div class="ic__img"><Media media={image} /></div>
   <div class={`ic__copy ${blocks.length === 1 ? "ic__copy--bottom" : ""}`}>
     {blocks.map((b) => (
       <div class="ic__block">
         <h3 class="h6" data-words style="--stagger: 0.05s">{tr(b.heading, lang)}</h3>
-        <p class="body">{tr(b.body, lang)}</p>
+        <div class="ic__body">{paras(b.body).map((p) => <p class="body">{p}</p>)}</div>
       </div>
     ))}
   </div>
@@ -18,10 +21,10 @@ const { image, blocks, lang, imageSide = "left" } = Astro.props;
 <style>
   .ic { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--pad) 30px; }
   .ic--right .ic__img { order: 2; }
-  .ic__img { width: 100%; height: 100%; object-fit: cover; }
   .ic__copy { background: var(--bg-darker); padding: 60px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
   .ic__copy--bottom { justify-content: flex-end; }
   .ic__block { width: 80%; max-width: 540px; display: flex; flex-direction: column; gap: 10px; }
+  .ic__body { display: flex; flex-direction: column; gap: 1.3em; }
   @media (max-width: 809px) {
     .ic { grid-template-columns: 1fr; }
     .ic--right .ic__img { order: 0; }
