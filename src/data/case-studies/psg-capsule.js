@@ -1,0 +1,69 @@
+// PSG & Capsule [Fan Ink] ケーススタディの文章と画像（Framer のページと同じ内容）
+// 日本語版で日本語にするのは本文の文章（background と body）だけです。
+// 見出しやラベルは en だけ書けば、日本語版にも英語のまま表示されます。日本語訳はたたき台です。
+
+export default {
+  slug: "psg-capsule",
+  path: "/works/fanink-psg-capsule",
+  hero: "n7dc8ddmRjOY11tJQ0WmHuIhk.webp",
+  heroMobile: "3nQD80yiNYfhnGlipr27MQALSY4.webp",
+  infoImage: "SgNaVVVl6UzspTxIc14Hue4Nh0.webp",
+
+  title: "PSG & Capsule [Fan Ink]",
+  type: { en: ["Campaign Photoshoot", "Marketing Collateral", "Social & Digital"] },
+  year: "2023",
+  location: { en: "Toronto, CA" },
+  background: {
+    en: "Fan Ink designs products that let sports fans display their team colours, targeting 19 to 30-year-olds. A previous campaign showed lifestyle-focused shots with props like books and clothing drove higher engagement. Based on this, the Spring/Summer 2023 campaign took a lifestyle direction, aligning products more closely with fans' everyday lives.",
+    ja: "Fan Ink は、スポーツファンが応援するチームの色を身につけられる商品を、19歳から30歳に向けて作っています。以前のキャンペーンで、本や服などの小道具を使ったライフスタイル寄りの写真の反応がよかったことがわかりました。そこで2023年春夏のキャンペーンではライフスタイルの方向に寄せ、商品をファンの毎日の暮らしにより近づけました。",
+  },
+  contribution: { en: ["Art Direction", "Story Development", "Production Management", "Styling Support", "Photo Retouching", "Marketing Collateral"] },
+  team: { en: ["CD: William Waterman", "Manager: Mattew Pun", "AD & Design: Sayako Aida", "Photographer: Zhongqi Liu", "Model: Ethan P"] },
+
+  sections: [
+    { type: "wide", media: "UbrIGRb1PPATt3jZMs3omSFtU.webp" },
+    {
+      type: "imageCopy",
+      side: "left",
+      image: "vXvVhkvKVEo7jGg6K79rz2umfU.webp",
+      blocks: [
+        {
+          heading: { en: "Research & Direction" },
+          body: {
+            en: "The concept, \"Fan's Sanctuary,\" follows an imaginary football enthusiast blending 90s nostalgia with contemporary streetwear, set in a loft-style studio designed to feel lived in. We sourced vintage \"slum\" magazines, a football, and a 1990s PSG jersey to ground the world in a specific era, so the products felt like part of an everyday world.",
+            ja: "コンセプトは「Fan's Sanctuary」です。90年代へのなつかしさと今のストリートウェアを組み合わせる、架空のサッカー好きの人物を描きました。舞台は、人が暮らしている感じのあるロフト風のスタジオです。ヴィンテージの雑誌、サッカーボール、1990年代の PSG のユニフォームを集めて特定の時代の空気をつくり、商品が日常の一部に見えるようにしました。",
+          },
+        },
+        {
+          heading: { en: "Design & Rationale" },
+          body: {
+            en: "Sourced the props and vintage pieces under CD's direction, ensuring each item matched the lived-in feel. The direction was grounded in prior campaign engagement, making the shoot both a creative execution and a test of how far the lifestyle direction could go while staying true to the brand.",
+            ja: "CD の指示のもとで小道具とヴィンテージのアイテムを集め、どれも暮らしている感じに合うようにしました。方向性は以前のキャンペーンの反応をもとにしているので、この撮影はクリエイティブとしての実践であると同時に、ブランドらしさを保ちながらライフスタイルの方向にどこまで寄せられるかを試す場にもなりました。",
+          },
+        },
+      ],
+    },
+    { type: "wide", media: "7S5zlQs9E9GRHnHiQO1lznk5Us.webp" },
+    { type: "pair", images: ["69e1DPNfKuk3zNypGzMul94o.webp", "viX9fFBEw0RmFMr5nop04Aqoc.webp"] },
+    { type: "wide", media: "zcwxuQHX5kKJZBVCO4N5Z1jU.webp" },
+    { type: "label", text: { en: "Mood Board with Design Process" } },
+    { type: "pair", images: ["q64BzOFgihakG1QNMbYCoW1K38.webp", "tKNm3DWKbwUY9lIM2HDPjQlkvmI.webp"] },
+    {
+      type: "imageCopy",
+      side: "right",
+      image: "JmHypJDh62kz583srQnA668qv6Y.webp",
+      blocks: [
+        {
+          heading: { en: "Results & Metrics" },
+          body: {
+            en: "The final images provided the marketing teams a consistent set of visuals to use across the campaign.",
+            ja: "完成した写真は、マーケティングチームがキャンペーン全体で使える、統一感のあるビジュアル一式になりました。",
+          },
+        },
+      ],
+    },
+  ],
+
+  previous: "marina-rave",
+  next: "nobis",
+};

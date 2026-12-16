@@ -1,0 +1,66 @@
+// Vogue FNO 2016 ケーススタディの文章と画像（Framer のページと同じ内容）
+// 日本語版で日本語にするのは本文の文章（background と body）だけです。
+// 見出しやラベルは en だけ書けば、日本語版にも英語のまま表示されます。日本語訳はたたき台です。
+
+export default {
+  slug: "vogue-fno-2016",
+  path: "/works/vogue-fno-2016",
+  hero: "rME1CwuRub4QJFoxWFbZmFQ8S2Q.webp",
+  heroMobile: "8RHPqPQRH3PtEuGD2Xc0g8iZDQ.webp",
+  infoImage: "SezNBXjDTCeWXwBaIaJ6SaGofJE.webp",
+
+  title: "Vogue FNO 2016",
+  type: { en: ["Event Poster Design", "Marketing Collateral"] },
+  year: "2016",
+  location: { en: "Tokyo, JP" },
+  background: {
+    en: "The client needed a campaign poster and marketing collateral for Vogue Fashion Night Out 2016 at Laforet Harajuku. The project focused on that year’s main fashion show. My proposal was selected from the studio submission, allowing me to work as the principal designer and bring this concept to life.",
+    ja: "ラフォーレ原宿で開かれた Vogue Fashion Night Out 2016 のための、キャンペーンポスターと販促ツールの依頼です。その年のメインのファッションショーを軸にしました。スタジオ内の提案から私の案が選ばれ、メインデザイナーとしてこのコンセプトを形にしました。",
+  },
+  contribution: { en: ["Concept Development", "Full Mockup Design", "Art Direction Support", "Production Oversight", "Marketing Collateral"] },
+  team: { en: ["Studio: LAMRON", "CD: Naoto Kimura", "Principal Designer: Sayako Aida", "Photographer: Tomohiko Tagawa", "Hair & Make: YUUK (W)"] },
+
+  sections: [
+    { type: "pair", images: ["TOu9eiSC0xFrsAn3tyywhf1Doc.webp", "XjIBmKhkJNUX4V6Lzg455xbXyc.webp"] },
+    { type: "pair", images: ["7Xxh7CfbPfoiZ8T4jeOvC869wLU.webp", "AQI0BIuD4swHfSC66SOEOTYjsxA.webp"] },
+    { type: "label", text: { en: "Mood Board with Design Process" } },
+    {
+      type: "imageCopy",
+      side: "left",
+      image: "Uxv3NTvre7I7wnFdf4JRnQvAQ0.webp",
+      blocks: [
+        {
+          heading: { en: "Research & Direction" },
+          body: {
+            en: "While a fashion show spotlights models and clothing, the backstage crew makes the performance possible. To represent these unseen hands, we based the creative direction on the balance between the visible show and the invisible support, making the backstage reality the core concept of the visual story.",
+            ja: "ファッションショーで光が当たるのはモデルと服ですが、ショーを成り立たせているのは舞台裏のスタッフです。その見えない手を表すため、見えるショーと見えない支えのバランスをクリエイティブの方向性の土台にし、舞台裏のリアルをビジュアルの物語の核にしました。",
+          },
+        },
+        {
+          heading: { en: "Design & Rationale" },
+          body: {
+            en: "Designed a visual that represents the process of putting a fashion show together. To convey the movement of a live event, I developed a concept where clothes and accessories change on a walking model, similar to a \"dress-up doll.\" I proposed three distinct visual variations of this transformation to be displayed floor by floor, allowing the \"live change\" story to unfold as visitors moved up through the Laforet Harajuku building.",
+            ja: "ファッションショーができあがるまでの過程を表すビジュアルをデザインしました。ライブイベントの動きを伝えるため、歩くモデルの服や小物が「着せ替え人形」のように変わっていくコンセプトを考えました。この変化を3つのビジュアルに分けてフロアごとに展示することを提案し、来場者がラフォーレ原宿の館内を上がっていくにつれて「ライブチェンジ」の物語が進むようにしました。",
+          },
+        },
+      ],
+    },
+    {
+      type: "imageCopy",
+      side: "right",
+      image: "kSKIhV4xDQFGdgL1AjkMUAoVnU.webp",
+      blocks: [
+        {
+          heading: { en: "Results & Metrics" },
+          body: {
+            en: "As the principal designer, I was responsible for the concept development, all of the graphics, art direction support, and the final Photoshop composition. Then used this visual to scale the design across the venue and marketing collateral.",
+            ja: "メインデザイナーとして、コンセプトづくり、すべてのグラフィック、アートディレクションのサポート、Photoshop での最終合成を担当しました。そのうえでこのビジュアルをもとに、会場と販促ツール全体へデザインを広げました。",
+          },
+        },
+      ],
+    },
+  ],
+
+  previous: "fashion-connect",
+  next: "vogue-fno-2015",
+};
