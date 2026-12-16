@@ -15,7 +15,7 @@ export default {
   location: { en: "Tokyo, JP" },
   background: {
     en: "The client needed a campaign poster and marketing collateral for Vogue Fashion Night Out 2016 at Laforet Harajuku. The project focused on that year’s main fashion show. My proposal was selected from the studio submission, allowing me to work as the principal designer and bring this concept to life.",
-    ja: "ラフォーレ原宿で開かれた Vogue Fashion Night Out 2016 のための、キャンペーンポスターと販促ツールの依頼です。その年のメインのファッションショーを軸にしました。スタジオ内の提案から私の案が選ばれ、メインデザイナーとしてこのコンセプトを形にしました。",
+    ja: "ラフォーレ原宿で開催された「Vogue Fashion’s Night Out 2016」のキャンペーンポスターと販促ツールを制作しました。その年のメインイベントであるファッションショーを軸に企画を展開。スタジオから提出した複数の案の中から私の提案が採用され、メインデザイナーとしてコンセプトからデザイン制作までを担当しました。",
   },
   contribution: { en: ["Concept Development", "Full Mockup Design", "Art Direction Support", "Production Oversight", "Marketing Collateral"] },
   team: { en: ["Studio: LAMRON", "CD: Naoto Kimura", "Principal Designer: Sayako Aida", "Photographer: Tomohiko Tagawa", "Hair & Make: YUUK (W)"] },
