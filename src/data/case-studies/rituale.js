@@ -36,6 +36,7 @@ export default {
         { groups: [{
           eyebrow: { en: "Guiding Principles" },
           heading: { en: "Three principles for a system that scales" },
+          ink: true, // Framer では黒の本文
           body: {
             en: "I wanted Rituale to be as easy to build as it is to use. To hold that balance, I shaped the system around three principles:",
             ja: "Rituale を、使いやすいのと同じくらい作りやすいものにしたいと考えました。そのバランスを保つため、3つの原則を軸にシステムを組み立てました。",

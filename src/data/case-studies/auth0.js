@@ -29,6 +29,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The direction was built on a geometric foundation, using everyday motifs as metaphors for technical ideas. Gradients and soft layering added a sense of lightness, keeping the illustrations approachable rather than purely technical.",
             ja: "幾何学的な形をベースに、身近なモチーフを技術的な概念に置き換えて表現しました。グラデーションや柔らかな色の重なりで軽やかさを加え、技術的な内容にも親しみを感じられるイラストに仕上げました。",

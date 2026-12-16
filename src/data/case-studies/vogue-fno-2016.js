@@ -31,6 +31,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "While a fashion show spotlights models and clothing, the backstage crew makes the performance possible. To represent these unseen hands, we based the creative direction on the balance between the visible show and the invisible support, making the backstage reality the core concept of the visual story.",
             ja: "ファッションショーで観客の目を引くのは、ランウェイを歩くモデルや、そこで披露されるデザインです。しかし、その華やかな舞台は、多くのスタッフの仕事によって成り立っています。そうした舞台裏でショーを支える人々に着目し、「見えるもの」と「見えない支え」の対比をクリエイティブの軸に設定。舞台裏で働く人々のリアルな姿を、ビジュアルの物語の核に据えました。",

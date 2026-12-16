@@ -28,6 +28,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The challenge was connecting Nobis' technical engineering with modern lifestyle expectations. The solution transformed technical information into simple, intuitive visuals that focused on brand connection rather than specifications. For the B2B brand deck, the goal was to show each collection's personalities yet cohesive throughout the deck.",
             ja: "課題は、Nobis の技術的なものづくりと、今のライフスタイルに求められるものをつなぐことでした。そこで、技術的な情報をシンプルで直感的なビジュアルに置き換え、スペックよりもブランドとのつながりに焦点を当てました。取引先向けのブランドデックでは、コレクションごとの個性を見せながら、デック全体に統一感を持たせることを目指しました。",

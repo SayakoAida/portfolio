@@ -29,6 +29,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction - Typography" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The challenge was translating French cinematic type influences into a typeface that felt handcrafted yet contemporary. I defined a set of \"Handcrafted Elements\" to guide early sketches: distorted geometry, loose spacing, and cut paper texture. Following refinement through simplification, I polished these organic qualities into something modern and legible, moving through two rounds before it was finalized.",
             ja: "課題は、フレンチ・ニューウェーブの映画タイトルに見られる文字表現を、手作りの温かみを残しながら、現代的な感覚にも合う書体へと落とし込むことでした。\n\n初期のスケッチでは、ゆがみのある幾何学的な形、ゆったりとした字間、切り紙のような質感を手がかりに、手作業ならではの不完全さを表現しました。その後、余分な要素をそぎ落としながら形を整え、有機的な雰囲気を保ちつつ、現代的で読みやすい書体へと仕上げました。2度の修正を経て完成しました。",
@@ -52,6 +53,7 @@ export default {
       blocks: [
         {
           heading: { en: "Design & Rationale - Title Cards" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "For the title cards, at the director's request, three images from the film were incorporated, showing landscapes from Aksel's childhood that mark a quiet turning point in Julie's story. I blurred and tightly cropped them, with gradients that only reveal themselves on a longer look, mirroring her slow realization.",
             ja: "タイトルカードには、監督の希望により、映画に登場する3枚の画像を取り入れました。いずれもアクセルの幼少期の風景を写したもので、ユリヤの物語における静かな転機を象徴する場面です。\n\n画像にはぼかしと大胆なトリミングを施し、さらに、じっくりと見ることで浮かび上がるようなグラデーションを重ねました。ユリヤが少しずつ自分の気持ちに気づいていく過程を、視覚的に表現しています。",

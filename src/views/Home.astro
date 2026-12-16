@@ -28,6 +28,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     lang={lang}
     front="BSPCHMs7d6kTvTcn0jqgyoKPy4.webp"
     back="uzYy9yflRZCBAXxmRJYM7heHPY.webp"
+    frontMobile="CTYu5eHgO9jDv8WbGcYesBnxsT0.webp"
     title={tr(hero.title, lang)}
     href={projectHref(hero, lang)}
   />
@@ -153,7 +154,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .story__portrait { grid-column: span 2; width: 100%; height: 450px; object-fit: cover; }
   .story__right { grid-column: span 5; display: flex; flex-direction: column; gap: 50px; }
   .story__image { width: 100%; height: 500px; object-fit: cover; }
-  .story__text { width: 70%; display: flex; flex-direction: column; gap: 1.3em; }
+  .story__text { width: 70%; display: flex; flex-direction: column; gap: 1.3em; color: var(--black); }
   /* 行間を少し広げる（英語 1.3 → 1.5、日本語 1.8 → 1.9） */
   .story__text { line-height: 1.5; }
   :global(html[lang="ja"]) .story__text { line-height: 1.9; }
@@ -167,6 +168,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .intro__text { width: 75%; }
     .quote { width: 60%; }
     .story { column-gap: 40px; }
+    /* 幅が狭いときは頭が切れないよう、写真を上ぞろえで切り取る */
+    .story__portrait { object-position: 50% 0; }
     .story__text { width: 100%; }
   }
   /* 幅が狭いとき：写真を上に置き、その下に6行を中央ぞろえで並べる */
@@ -184,6 +187,9 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .intro__text, .quote { width: 100%; }
     .grid-featured { grid-template-columns: 1fr; }
     .services__line { font-size: 26px; }
+    /* スマホ：6行のあとに写真、その下に FROM PRINT TO DIGITAL. */
+    .services__photo { order: 1; margin-top: 18px; }
+    .services__caption { order: 2; }
     .grid-featured > div { grid-column: auto !important; }
     .stack--testi { gap: 20px; }
     .story { grid-template-columns: 1fr; row-gap: 30px; }

@@ -30,6 +30,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The key challenge was to remain professional and clear for corporate partners while maintaining the brand's personality for students, carrying this thinking across reporting, social, and educational material.",
             ja: "一番の課題は、企業のパートナーには情報を正確かつわかりやすく伝えながら、生徒に向けてはブランドらしい親しみやすさを保つことでした。このバランスを大切にし、レポート、SNS、教材など、すべての制作物に一貫して反映しました。",
