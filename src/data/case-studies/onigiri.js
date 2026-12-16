@@ -13,8 +13,8 @@ export default {
   year: "2025 - 2026",
   location: { en: "Toronto, CA" },
   background: {
-    en: "This project initially began with a request to develop brand guidelines. During the research phase, we found that many consumers viewed onigiri as a snack rather than a complete meal, which led us to decide on the brand direction. The project evolved into building a new brand that presents onigiri as a satisfying, balanced meal that fits into busy lifestyles.\n\nBased on this direction, we developed the brand positioning and visual identity, along with packaging and in-store marketing materials to support the brand launch.",
-    ja: "このプロジェクトは、当初、ブランドガイドラインの制作依頼から始まりました。リサーチを進める中で、多くの人がおにぎりを食事ではなく軽食として捉えていることがわかり、ブランドの方向性を決めました。おにぎりを、忙しい日々の中でも手軽に楽しめる、満足感のあるバランスの取れた食事として提案する新しいブランドづくりへと発展しました。\n\nこの方向性をもとに、ブランドのポジショニングやビジュアルアイデンティティを検討し、パッケージや店頭販促物など、ブランドの立ち上げに必要なデザインを制作しました。",
+    en: "This project began as a request for brand guidelines. During research, we found that many consumers saw onigiri only as a snack, not as something that could be a complete meal. That insight set the direction, and over six months the project evolved into building a new brand for busy lifestyles, from positioning and visual identity to packaging, in store materials, and an interior concept.",
+    ja: "このプロジェクトは、ブランドガイドライン制作の依頼から始まりました。リサーチを進める中で、多くの消費者がおにぎりを食事ではなく、軽食として捉えていることがわかりました。このイメージを払拭すべく、ブランドの方向性を決めました。そして、６ヶ月ほどかけて、忙しい毎日に合う新しいブランドづくりへと発展しました。ポジショニングとビジュアルアイデンティティから、パッケージ、店頭ツール、内装のコンセプトのアドバイスまで担当しました。",
   },
   contribution: { en: ["Desk Research", "Brand Identity & Positioning", "User Journey Mapping", "AI-Generated Imagery", "Packaging Design", "In-Store Marketing Collateral", "Cultural Interior Idea Input"] },
   team: { en: ["Owner: Tim Kwan", "Design: Sayako Aida", "Shop Design: Superkül"] },
@@ -26,11 +26,19 @@ export default {
       image: "FdJgwl9k7OH9W6EGYW2DaZVlU.webp",
       blocks: [
         {
-          heading: { en: "Research & Direction" },
+          heading: { en: "Research" },
           muted: true, // Framer では灰色の本文
           body: {
-            en: "Desk research combined competitor analysis, Reddit discussions and surveys to understand perceptions of onigiri, drawing on industry data from Restaurants Canada and EDC alongside tools like Google Forms and Miro for gathering and organizing feedback. While consumers valued its convenience and healthy appeal, many did not recognize it as a balanced meal. Proto personas and journey mapping showed uncertainty around portion size, nutrition, and fillings, highlighting the need for clearer guidance.\n\nThese insights informed a brand strategy centred on premium ingredients, balanced portions, visible fillings, clear labelling, and authentic Japanese sourcing to reposition onigiri as a fresh, healthy meal rather than just a snack.",
-            ja: "競合ブランドの調査やRedditでの意見、アンケートなどを通じて、おにぎりがどのように捉えられているかを調べました。Restaurants CanadaやEDCの業界データも参考にしながら、Google FormsやMiroを使って情報を集め、整理しました。\n\n調査の結果、おにぎりは手軽で健康的なイメージがある一方、食事としての満足感や栄養バランスは十分に伝わっていないことがわかりました。また、量や栄養、具材についても、購入する人にとってわかりにくい部分がありました。\n\nこうした気づきをもとに、食材の質や食べ応え、具材の見せ方、わかりやすい商品表示を重視したブランド方針を考えました。日本の食材を大切にしながら、おにぎりを軽食ではなく、毎日の食事として楽しんでもらえるブランドを目指しました。",
+            en: "We combined competitor analysis, Reddit discussions, and a Google Forms survey with industry data from Restaurants Canada and EDC. Consumers already valued onigiri for its convenience and healthy appeal. Proto personas and journey mapping, however, pointed to uncertainty around portion size, nutrition, and fillings.",
+            ja: "競合分析、Redditでの議論、Google Formsによるアンケートに、Restaurants CanadaとEDCの業界データを組み合わせました。消費者はおにぎりの手軽さやヘルシーさをすでに評価していました。一方、プロトペルソナとジャーニーマップからは、量、栄養、具材に対する不安が見えてきました。",
+          },
+        },
+        {
+          heading: { en: "Strategy" },
+          muted: true, // Framer では灰色の本文
+          body: {
+            en: "We anchored the brand around three ideas: \"freshly made, easy to portion, meal worthy.\" Onigiri is made fresh every day, satisfying enough to be a meal, and easy to adjust to your appetite, with one for now and one for later. Together with transparency and authentic Japanese sourcing, these ideas guided every decision on labelling, packaging, and copy.",
+            ja: "ブランドの軸は「freshly made, easy to portion, meal worthy」の3つです。毎日作りたてで、一食として満足でき、ひとつは今、もうひとつは後で、と食べる量も調整できます。この3つに、分かりやすさと日本産の本格的な素材を加え、表示、パッケージ、コピーの判断基準にしました。",
           },
         },
       ],
@@ -42,10 +50,10 @@ export default {
       image: "eUeFsJ3iJl9iIozhMuQrWdhAikI.webp",
       blocks: [
         {
-          heading: { en: "Design & Rationale" },
+          heading: { en: "Design" },
           body: {
-            en: "AI-generated imagery, created with Gemini, Claude, AIEASE, and Firefly, combined with art direction in Adobe Illustrator to produce consistent visuals efficiently, supported by a brand guideline. Menus and packaging featured visible ingredients, dietary icons, and simple labelling for quick decisions, while subtle Japanese patterns reinforced authenticity. Combo sets promoted balanced meals, and in-store signage emphasized freshness, premium Japanese ingredients, and omotenashi through a simple opening guide.",
-            ja: "Gemini、Claude、AIEASE、Fireflyで生成した画像をもとに、Adobe Illustratorでビジュアルを調整・制作しました。ブランドガイドラインを設けることで、AIを活用しながらも、全体に統一感のある表現を保てるようにしました。\n\nメニューやパッケージには、具材がわかる写真や食事制限に関するアイコンを取り入れ、商品を選びやすくしました。和柄は控えめに取り入れ、日本らしさを表現しています。また、セットメニューでは食事としてのバランスを提案。店頭サインでは、食材の新鮮さや日本産食材へのこだわりを伝えるとともに、初めての人でも迷わず楽しめるよう、開封方法もわかりやすく案内しました。",
+            en: "I designed the brand identity and applied it across every touchpoint. Menus and packaging use visible fillings, dietary icons, and simple labelling to support quick decisions, while subtle Japanese patterns add character. Combo sets encourage balanced meals. In store, the tagline \"MADE FRESH DAILY\" leads the message, and a simple guide to opening the wrapper adds a touch of omotenashi, the Japanese spirit of thoughtful hospitality.\n\nTo produce visuals efficiently, I combined AI generated imagery with my own art direction, refining the results in Adobe Illustrator.",
+            ja: "ブランドアイデンティティをデザインし、展開しました。メニューとパッケージでは、見える具材、食事制限に対応したアイコン、シンプルな表示で素早く選べるようにし、さりげない和柄で個性を添えています。セットメニューでは、バランスの良い食事を提案しました。店頭ではタグライン「MADE FRESH DAILY」を軸に伝え、包装の開け方を示すシンプルなガイドに「おもてなし」の心を込めました。\n\nビジュアルを効率よく制作するため、AIによる画像生成と自身のアートディレクションを組み合わせ、Adobe Illustratorで仕上げました。",
           },
         },
       ],
@@ -56,10 +64,10 @@ export default {
       image: "yGcZz8ycO08TLdefsZ7ojdglv6E.webp",
       blocks: [
         {
-          heading: { en: "Results & Metrics" },
+          heading: { en: "Outcome" },
           body: {
-            en: "Guided by research and user journey mapping, I designed the brand identity for ONIGIRI CO. A consistent visual language brings the brand's world to life across packaging, menus, and in store materials.",
-            ja: "リサーチとユーザージャーニーをもとに、ブランドアイデンティティをデザインしました。パッケージ、メニュー、店頭ツールまで、一貫したビジュアルでブランドの世界観を表現しています。",
+            en: "Onigiri Co. now has a cohesive identity and packaging system, documented in a brand guideline that keeps future work consistent.",
+            ja: "Onigiri Co.は一貫したアイデンティティとパッケージシステムが完成しました。ブランドガイドラインにまとめ、今後の制作でも一貫性を保てるようにしています。",
           },
         },
       ],
@@ -70,10 +78,10 @@ export default {
       image: "MRFyqclVABUKE1Q6PRbhfRsfA.webp",
       blocks: [
         {
-          heading: { en: "Reflection & Next Step" },
+          heading: { en: "Reflection" },
           body: {
-            en: "Once the brand was anchored around \"portion perfect, meal worthy,\" decisions about ingredient labelling, taglines, and packaging became much easier.\n\nThe main gap is testing. The journey map revealed hesitation around portion size and fillings, and the design responds to both, but this has yet to be validated with users.\n\nAs a next step, I would like to run a short in person study to see whether customers notice the signage and can quickly find the key information on it. The project is still at an early stage, and I expect the design to evolve with what we learn.",
-            ja: "ブランドの軸を「ちょうどいい量で、ひとつの食事になる」に定めてからは、食材の表示、キャッチコピー、パッケージについての判断がしやすくなりました。\n\n大きな課題は検証です。ジャーニーマップでは量や具について迷いが見られましたが、今回の解決策はユーザーによる検証をせず、デザインだけでこれに応えています。\n\n機会があれば、短い対面の調査を行い、お客さんがサインの大事な情報をすぐに見つけられるか、そもそもサインに気づいてもらえるかを確かめたいと考えています。プロジェクトは始まったばかりで、これからも見直しが必要になります。",
+            en: "The main gap is testing. The design responds to the hesitation we found in research, but it has not yet been validated with users. As a next step, I would like to run a short in person study to see whether customers notice the signage and can quickly find key information on it. The brand is still at an early stage, and I expect the design to evolve with what we learn.",
+            ja: "今回のデザインは、リサーチで明らかになった課題をもとに制作しましたが、実際にお客様にとってわかりやすいものになっているかは、まだ検証できていません。今後もし機会があれば、店頭で短いインタビューを行い、サインに気づいてもらえるか、商品を選ぶ際に必要な情報をすぐに見つけられるかを確認したいと考えています。ブランドはまだ立ち上げの初期段階にあるため、実際の反応を見ながら、少しずつ改善していく予定です。",
           },
         },
       ],
