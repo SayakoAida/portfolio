@@ -14,7 +14,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "Nobis is a Canadian outerwear brand blending technical innovation with modern design. The goal was to shift positioning from winter technical gear to urban fashion, making high-performance technology feel accessible to a younger, trend-focused audience. As a Creative Designer, I worked on a range of projects, including brand decks, line sheets, lookbooks, press mailers, digital ads, textile patterns, and more.",
-    ja: "Nobis は、技術的な革新とモダンなデザインを組み合わせたカナダのアウターブランドです。冬の機能性ウェアから都会的なファッションへと位置づけを移し、高機能な技術を、流行に敏感な若い世代にも身近に感じてもらうことが目標でした。クリエイティブデザイナーとして、ブランドデック、ラインシート、ルックブック、プレス向けの発送物、デジタル広告、テキスタイルの柄など、幅広い制作に携わりました。",
+    ja: "Nobisは、技術革新と現代的なデザインを融合させたカナダのアウターウェアブランドです。高機能なウィンターウェアという従来のイメージから、都会的なファッションブランドへと方向性を広げ、若い世代やトレンドに敏感な層にも親しみやすいブランドづくりを目指しました。\n\nクリエイティブデザイナーとして、ブランド紹介資料、ラインシート、ルックブック、プレス向けギフトのパッケージ、デジタル広告、テキスタイルパターンなど、幅広い制作に携わりました。",
   },
   contribution: { en: ["Brand Deck", "Sales Tool", "Press Mailer", "Mini Brand Guideline", "Digital Ad", "Patterns Design", "Line Sheet", "Lookbook", "GIF"] },
   team: { en: ["Manager: Matthew Pun", "Design: Sayako Aida", "Marketing & Product Team"] },
@@ -31,7 +31,7 @@ export default {
           muted: true, // Framer では灰色の本文
           body: {
             en: "The challenge was connecting Nobis' technical engineering with modern lifestyle expectations. The solution transformed technical information into simple, intuitive visuals that focused on brand connection rather than specifications. For the B2B brand deck, the goal was to show each collection's personalities yet cohesive throughout the deck.",
-            ja: "課題は、Nobis の技術的なものづくりと、今のライフスタイルに求められるものをつなぐことでした。そこで、技術的な情報をシンプルで直感的なビジュアルに置き換え、スペックよりもブランドとのつながりに焦点を当てました。取引先向けのブランドデックでは、コレクションごとの個性を見せながら、デック全体に統一感を持たせることを目指しました。",
+            ja: "Nobisが持つ技術力と、現代のライフスタイルに求められるデザイン性をどう結びつけるかが課題でした。そこで、専門的な技術情報を、スペックの説明に偏らず、ブランドの魅力や世界観が直感的に伝わるシンプルなビジュアルへと落とし込みました。\n\nBtoB向けのブランド資料では、各コレクションが持つ個性をそれぞれ表現しながらも、資料全体を通して統一感のあるビジュアルに仕上げることを目指しました。",
           },
         },
         {
