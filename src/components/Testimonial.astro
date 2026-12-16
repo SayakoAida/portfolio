@@ -21,18 +21,19 @@ const { item, lang } = Astro.props;
 
 <style>
   /* デスクトップ（1440px以上）。Framer の高さは300px固定。日本語は本文が長くなるので、はみ出さないよう最低300pxにしている */
-  .testi { flex: 1; display: flex; overflow: hidden; padding: 60px 0; background: var(--bg-darker) center / cover no-repeat; }
-  .testi__glass { flex: 1; display: flex; min-height: 300px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .testi__panel { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 0 60px; background: rgba(251, 248, 243, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: var(--brown); }
+  .testi { flex: 1 1 0; min-width: 0; display: flex; overflow: hidden; padding: 60px 0; background: var(--bg-darker) center / cover no-repeat; }
+  .testi__glass { flex: 1; min-width: 0; display: flex; min-height: 300px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .testi__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 0 60px; background: rgba(251, 248, 243, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: var(--brown); }
   .testi__panel > * { width: 100%; max-width: 500px; }
   .testi__title { font-family: var(--font-display); font-weight: 300; font-size: 1.44rem; line-height: 1.1; letter-spacing: 0; color: var(--brown); }
   .testi__body { color: var(--brown); }
   .testi__footer { display: flex; gap: 10px; color: var(--brown); line-height: 1.3 !important; }
+  /* 名前と肩書きは語の途中で切らず、幅が足りないときは会社名と肩書きの間で折り返す（Hackergal のカードがはみ出していたため） */
   .testi__who p, .testi__role span { white-space: nowrap; }
-  .testi__who { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-  .testi__role { display: flex; gap: 10px; }
-  .testi__logo { flex: 1; height: 50.5px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; }
-  .testi__logo img { width: 120px; height: auto; }
+  .testi__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .testi__role { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 4px; }
+  .testi__logo { flex: 0 1 120px; min-width: 0; height: 50.5px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; }
+  .testi__logo img { width: 120px; max-width: 100%; height: auto; }
 
   /* 日本語は本文が長く枠いっぱいになるので、上下にタブレットと同じ40pxの余白を足す */
   :global(html[lang="ja"]) .testi__panel { padding: 40px 60px; }
