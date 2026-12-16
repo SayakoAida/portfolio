@@ -21,7 +21,7 @@ export default {
   team: { en: ["CD: William Waterman", "Manager: Matthew Pun", "AD & Design: Sayako Aida", "Photographer: James Mui", "Hair & Makeup: Ryan Brennan", "Model: Sadie Kim, Eric C, Ethan B"] },
 
   sections: [
-    { type: "wide", media: { video: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4" } },
+    { type: "wide", media: { video: "https://framerusercontent.com/assets/AE6HjKNrNDDfeTJy1LnqegSSO8.mp4" } },
     {
       type: "imageCopy",
       side: "left",
@@ -32,14 +32,14 @@ export default {
           muted: true, // Framer では灰色の本文
           body: {
             en: "The direction focused on communicating the product’s main feature: its dual functionality and its cultural shift from the stadium to the street. For the logo, I illustrated this two-way use by overlapping a heavy block font (\"FACE\") with a flowing script (\"WEAR\"), directly representing the physical action of pulling the fabric over the face.",
-            ja: "方向性は、商品のいちばんの特徴を伝えることに置きました。2通りに使えることと、スタジアムからストリートへと文化的に広がったことです。ロゴでは、太いブロック体の「FACE」と流れるような筆記体の「WEAR」を重ねてこの2通りの使い方を表し、布を顔まで引き上げる動きそのものを表現しました。",
+            ja: "商品の特徴である、顔を覆うフェイスカバーとネックウォーマーの2通りの使い方を表現の軸にしました。また、サッカーの試合会場で使うアイテムから、普段のファッションにも取り入れられるアイテムへと広がるイメージを目指しました。\n\nロゴは、太く力強い「FACE」と、柔らかな筆記体の「WEAR」を重ねてデザイン。顔に柔らかい布を被せたイメージを、2つの書体の組み合わせで表現しました。",
           },
         },
         {
           heading: { en: "Design & Rationale" },
           body: {
             en: "Designed a grid layout to show product details, paired with open spaces for full-body imagery. To help buyers understand the product, photography is categorized by: bust-up shots show different styling options, full-body shots demonstrate complete outfits, and group shots capture the brand's mood. I used gray backgrounds consistently across all pages to ensure the bright product colours stand out.",
-            ja: "商品の細部を見せるグリッドのレイアウトに、全身の写真を見せる余白を組み合わせてデザインしました。バイヤーが商品を理解しやすいよう、写真を役割で分けました。バストアップでスタイリングの違いを、全身でコーディネート全体を、グループショットでブランドの雰囲気を見せています。商品の明るい色が引き立つよう、すべてのページで背景をグレーにそろえました。",
+            ja: "商品情報を整理して見せるグリッドレイアウトをベースに、全身写真を大きく配置できる余白を設けました。バイヤーが商品の特徴や着用イメージを把握しやすいよう、写真は用途に応じて構成。上半身の写真ではさまざまな着用アレンジを、全身写真ではコーディネート全体を、グループ写真ではブランドの雰囲気を伝えています。\n\nまた、全ページの背景をグレーで統一し、商品の鮮やかな色が引き立つようにしました。",
           },
         },
       ],
