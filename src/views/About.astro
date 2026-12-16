@@ -37,7 +37,7 @@ const t = useTranslations(lang);
   .about__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 60px; align-self: stretch; }
   /* Framer の Body スタイル：14px（タブレット12px、スマホ11px）、行間130%、太さ350。
      段落の間は空行1行ぶん、最初の段落は字下げ */
-  .about__text, .about__clients { font-size: 14px; line-height: 1.3; font-weight: 350; letter-spacing: 0; }
+  .about__text, .about__clients { font-family: var(--font-text); font-size: 14px; line-height: 1.3; font-weight: 350; letter-spacing: 0; }
   :global(html[lang="ja"]) .about__text { line-height: 1.6; }
   .about__text { color: var(--black); display: flex; flex-direction: column; gap: 1.3em; }
   :global(html[lang="ja"]) .about__text { gap: 1.6em; }
