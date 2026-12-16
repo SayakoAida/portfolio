@@ -31,7 +31,7 @@ export default {
           heading: { en: "Research & Direction - Typography" },
           body: {
             en: "The challenge was translating French cinematic type influences into a typeface that felt handcrafted yet contemporary. I defined a set of \"Handcrafted Elements\" to guide early sketches: distorted geometry, loose spacing, and cut paper texture. Following refinement through simplification, I polished these organic qualities into something modern and legible, moving through two rounds before it was finalized.",
-            ja: "課題は、フランス映画の文字の影響を、手作りらしさがありながら今の感覚にも合う書体へと置き換えることでした。初期のスケッチの指針として、ゆがんだ幾何学、ゆるい字間、切り紙の質感という「手作りの要素」を決めました。そこから要素をそぎ落として形を整え、有機的な味わいをモダンで読みやすいものへと磨き上げました。2回の見直しを経て完成しました。",
+            ja: "課題は、フレンチ・ニューウェーブの映画タイトルに見られる文字表現を、手作りの温かみを残しながら、現代的な感覚にも合う書体へと落とし込むことでした。\n\n初期のスケッチでは、ゆがみのある幾何学的な形、ゆったりとした字間、切り紙のような質感を手がかりに、手作業ならではの不完全さを表現しました。その後、余分な要素をそぎ落としながら形を整え、有機的な雰囲気を保ちつつ、現代的で読みやすい書体へと仕上げました。2度の修正を経て完成しました。",
           },
         },
         {
