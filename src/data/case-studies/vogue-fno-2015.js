@@ -32,7 +32,7 @@ export default {
           heading: { en: "Research & Direction" },
           body: {
             en: "The direction focused on the \"present and future,\" since fashion shows current trends while hinting at what is ahead. Because the event centered on a DJ performance, we used the modern practice of DJs using CDs instead of vinyl records to represent \"now,\" paired with a futuristic, otherworldly look.",
-            ja: "ファッションはいまの流行を見せながら、その先も感じさせるものなので、方向性は「現在と未来」に置きました。イベントの中心が DJ のパフォーマンスだったため、レコードではなく CD を使う今の DJ のスタイルで「いま」を表し、そこに未来的で、この世のものではないような雰囲気を組み合わせました。",
+            ja: "ファッションは、その時代のトレンドを映し出すと同時に、これからの時代を予感させるものでもあります。そこで、デザインの方向性を「現在と未来」に定めました。\n\nイベントのメインであるDJパフォーマンスに着目し、当時のDJシーンを象徴するCDをモチーフに「現在」を表現。そこに未来的で、どこか非現実的な雰囲気を組み合わせました。",
           },
         },
         {
