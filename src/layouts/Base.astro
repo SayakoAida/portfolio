@@ -26,6 +26,11 @@ const showBottomBlur = !path.startsWith("/works/");
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* ファビコン：元の Framer サイトのロゴマーク。ライトモードは黒、ダークモードは白。ホーム画面用は生成りの背景に黒 */}
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-light-32.png")} media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-dark-32.png")} media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
     <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en"))} />
     <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja"))} />
     <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en"))} />
