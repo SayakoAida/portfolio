@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const hero = getProject("fashion-connect");
 const spans = [4, 3, 3, 4];
-// Concept UX Works も Featured と同じ並び。3つ目は横幅いっぱいの1枚にする
+// Digital Works（UX のコンセプト作品）も Featured と同じ並び。3つ目は横幅いっぱいの1枚にする
 const uxSpans = [4, 3, 7];
 const count = (n) => `(${String(n).padStart(2, "0")})`;
 ---
@@ -60,7 +60,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
       <div class="grid-featured" data-reveal>
         {uxProjects.map((p, i) => (
           <div style={`grid-column: span ${uxSpans[i] ?? 4}`}>
-            <ProjectCard project={p} index={i} lang={lang} />
+            <ProjectCard project={p} index={i} lang={lang} tag="UX Concept" />
           </div>
         ))}
       </div>
