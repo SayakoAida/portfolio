@@ -5,27 +5,27 @@
 export const services = [
   {
     line: [["Branding", false]],
-    detail: { en: "Everything for your brand:\nlogos, guidelines and merchandise", ja: "ブランドのすべてを：\nロゴ、ガイドライン、グッズ" },
+    detail: { en: "Everything for your brand:\nlogos, guidelines and merchandise", ja: "ブランドにまつわるデザイン全般\nロゴ、ブランドガイドライン、グッズなど" },
   },
   {
     line: [["Campaigns", false]],
-    detail: { en: "One idea, every format:\nconcepts, key visuals and art direction", ja: "ひとつのアイデアを、あらゆる形に：\nコンセプト、キービジュアル、アートディレクション" },
+    detail: { en: "One idea, every format:\nconcepts, key visuals and art direction", ja: "ひとつのアイデアを、さまざまな形に\nコンセプト、キービジュアル、アートディレクション" },
   },
   {
     line: [["Print", false]],
-    detail: { en: "Shine your brand:\nposters, catalogues and labels", ja: "ブランドを輝かせる：\nポスター、カタログ、ラベル" },
+    detail: { en: "Shine your brand:\nposters, catalogues and labels", ja: "ブランドの魅力を伝える印刷物\nポスター、カタログ、ラベルなど" },
   },
   {
     line: [["Web & Apps", false]],
-    detail: { en: "Easy to use:\nwebsites, apps and prototypes", ja: "使いやすく：\nウェブサイト、アプリ、プロトタイプ" },
+    detail: { en: "Easy to use:\nwebsites, apps and prototypes", ja: "使いやすさを大切にしたデザイン\nウェブサイト、アプリ、プロトタイプ" },
   },
   {
     line: [["Marketing", false]],
-    detail: { en: "Ready to share:\nsocial posts, ads and presentations", ja: "すぐにシェアできる形に：\nSNS の投稿、広告、プレゼン資料" },
+    detail: { en: "Ready to share:\nsocial posts, ads and presentations", ja: "伝わる情報発信をサポート\nSNS投稿、広告、プレゼンテーション資料" },
   },
   {
     line: [["Retouching", false]],
-    detail: { en: "Photos at their best:\ncolour, cleanup and compositing", ja: "写真をいちばんよい状態に：\n色の調整、不要なものの除去、合成" },
+    detail: { en: "Photos at their best:\ncolour, cleanup and compositing", ja: "写真の魅力を引き出す仕上げ\n色調補正、不要物の除去、合成など" },
   },
 ];
 
