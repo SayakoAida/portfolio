@@ -39,7 +39,7 @@ export default {
           heading: { en: "Design & Rationale" },
           body: {
             en: "For reporting materials, I translated key numbers into clear infographics paired with friendly icons. For social media assets, custom illustrations kept a unified brand voice recognizable to donors and students alike. For curriculum tiles, icon-like illustrations with digital elements like pixels and code brackets made them intuitive and playful.",
-            ja: "レポートでは、大事な数字を親しみやすいアイコンと組み合わせた、わかりやすいインフォグラフィックにしました。SNS の素材では、オリジナルのイラストで、寄付者にも生徒にもすぐわかる統一したブランドの声を保ちました。カリキュラムのタイルでは、ピクセルやコードの括弧などデジタルの要素を入れたアイコン風のイラストで、直感的で楽しい見た目にしました。",
+            ja: "レポートでは、重要な数字を親しみやすいアイコンと組み合わせ、情報が直感的に伝わるインフォグラフィックを制作しました。SNS用の素材にはオリジナルイラストを取り入れ、寄付者にも生徒にも伝わりやすい、一貫したブランドイメージを表現しました。カリキュラムのタイルでは、ピクセルやコードの括弧といったデジタルの要素を取り入れたアイコン風のイラストを制作し、学習内容に親しみを持てる、直感的で楽しいデザインに仕上げました。",
           },
         },
       ],
