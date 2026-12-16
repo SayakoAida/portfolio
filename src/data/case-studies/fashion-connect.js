@@ -38,7 +38,7 @@ export default {
         heading: { en: "Design & Rationale" },
         body: {
           en: "We translated the concept of overlapping cultures into physical poster layouts through manual paper cutting. We focused entirely on this hands-on exploration of depth and shadows because intersecting physical layers provided an authentic visual framework to represent connection.",
-          ja: "重なり合うカルチャーというコンセプトを、紙を手で切り出す作業を通してポスターのレイアウトに落とし込みました。実際の紙のレイヤーが交差することで、つながりを本物の質感で表現できると考え、奥行きと影を手作業で探ることに集中しました。",
+          ja: "「重なり合うカルチャー」というコンセプトを、紙を手作業で切り貼りしながらポスターのレイアウトへと落とし込みました。実際の紙を重ね、交差させることで、人やカルチャーのつながりをリアルな質感で表現。手作業が出せる奥行きや影を調整しながら、ビジュアルを組み立てていきました。",
         },
       },
     ],
