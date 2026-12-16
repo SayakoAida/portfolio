@@ -17,6 +17,7 @@
   /* 英語の飾り文字（Romie）以外は、すべて PP Neue Montreal（Web ライセンス購入済み） */
   --font-body: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
   --font-body-alt: var(--font-body);
+  --font-text: "PP Neue Montreal Text", var(--font-body);
 
   --pad: 30px;
   --section: 90px;
@@ -50,7 +51,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
 .h3 { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
 .h5 { font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; line-height: 1.1; }
 .h6 { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; line-height: 1.4; letter-spacing: 0.01em; }
-.body { font-size: 14px; line-height: 1.3; font-weight: 350; color: var(--black-80); }
+.body { font-family: var(--font-text); font-size: 14px; line-height: 1.3; font-weight: 350; color: var(--black-80); }
 .body-bold { font-family: var(--font-body-alt); font-size: 14px; line-height: 1.3; letter-spacing: 0.04em; color: var(--black); }
 .body-small { font-family: var(--font-body-alt); font-size: 12px; line-height: 1.5; letter-spacing: 0.05em; color: var(--black-80); }
 html[lang="ja"] .body { line-height: 1.8; }
