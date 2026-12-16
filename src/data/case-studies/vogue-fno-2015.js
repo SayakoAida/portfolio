@@ -39,7 +39,7 @@ export default {
           heading: { en: "Design & Rationale" },
           body: {
             en: "Designed a visual featuring a model wearing glasses made from CDs to represent modern DJ culture. To add the futuristic element, we decided to paint the model's skin pink to make her look less human. I created a detailed photo composition in Photoshop to present this final image clearly to the client.",
-            ja: "今の DJ カルチャーを表すため、CD で作ったメガネをかけたモデルのビジュアルをデザインしました。未来的な要素を加えるため、モデルの肌をピンクに塗り、人間らしさを少し消すことにしました。この完成イメージをクライアントにはっきり伝えられるよう、Photoshop で細かな合成カンプを作りました。",
+            ja: "当時のDJカルチャーを表現するため、CDを使ったメガネをかけたモデルのビジュアルを制作しました。さらに、未来的な印象を加えるため、モデルの肌をピンクに加工し、人間らしさをあえて抑えた表現に仕上げました。完成形をクライアントに具体的にイメージしてもらえるよう、Photoshopで細部まで作り込んだ合成カンプを制作しました。",
           },
         },
       ],
