@@ -29,6 +29,7 @@ export default {
     blocks: [
       {
         heading: { en: "Research & Direction" },
+        muted: true, // Framer では灰色の本文
         body: {
           en: "Roppongi is defined by its vibrant, diverse, and overlapping cultural sub-segments. To mirror this, the creative direction explored a core concept of “Layers and Overlapping Elements” to serve as a direct visual metaphor representing the intersection of fashion, culture, and people.",
           ja: "六本木は、さまざまなカルチャーが交差する、活気あふれる街です。その特徴を表現するため、「レイヤーと重なり」をコンセプトの軸に据えました。ファッション、カルチャー、人々が交わり、重なり合う様子を視覚的に表現することを目指しました。",

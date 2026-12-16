@@ -39,8 +39,6 @@ const types = [].concat(pick(data.type));
   .info__panel { background: var(--bg-darker); padding: 60px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; }
   .info__bg { width: 80%; max-width: 670px; display: flex; flex-direction: column; gap: 1.3em; }
   .info__bg p:first-child { text-indent: 6em; }
-  /* 概要の文章は About の文章と同じ黒にする（ほかの本文はグレー） */
-  .info__bg .body { color: var(--black); }
   /* 項目は途中で改行しない。入りきらないときは列ごと次の行へ回す */
   .info__meta { display: flex; flex-wrap: wrap; gap: 24px 40px; width: 100%; max-width: 670px; }
   .info__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }

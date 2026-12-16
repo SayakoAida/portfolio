@@ -13,7 +13,7 @@ const paras = (v) => String(tr(v, lang)).split(/\n\s*\n/);
     {blocks.map((b) => (
       <div class="ic__block">
         <h3 class="h6" data-words style="--stagger: 0.05s">{tr(b.heading, lang)}</h3>
-        <div class="ic__body">{paras(b.body).map((p) => <p class="body">{p}</p>)}</div>
+        <div class={`ic__body ${b.muted ? "ic__body--muted" : ""}`}>{paras(b.body).map((p) => <p class="body">{p}</p>)}</div>
       </div>
     ))}
   </div>
@@ -25,6 +25,9 @@ const paras = (v) => String(tr(v, lang)).split(/\n\s*\n/);
   .ic__copy--bottom { justify-content: flex-end; }
   .ic__block { width: 80%; max-width: 540px; display: flex; flex-direction: column; gap: 10px; }
   .ic__body { display: flex; flex-direction: column; gap: 1.3em; }
+  /* Framer と同じく、本文は黒。最初の欄など Framer で灰色の本文は muted: true で灰色にする */
+  .ic__body .body { color: var(--black); }
+  .ic__body--muted .body { color: var(--black-80); }
   @media (max-width: 809px) {
     .ic { grid-template-columns: 1fr; }
     .ic--right .ic__img { order: 0; }
