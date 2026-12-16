@@ -1,0 +1,417 @@
+---
+// Rituale のケーススタディ。英語版と日本語版の両方がこのファイルを使います。
+// Thermea Spa Village（Thermea.astro）と同じ構成、同じ色、文字、余白で組んでいます。
+// 文章を変えたいときは src/data/case-studies/rituale.js を編集します。
+// 画像はクリックすると大きく表示できます（評価の図や画面の比較は細かいため）。
+import Base from "../../layouts/Base.astro";
+import OtherProjects from "../../components/case/OtherProjects.astro";
+import ZoomDialog from "../../components/case/ZoomDialog.astro";
+import { useTranslations, tr, img } from "../../i18n/ui.js";
+import data from "../../data/case-studies/rituale.js";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const pick = (v) => tr(v, lang);
+// 「\n」で区切った行（パソコンの画面でだけ改行する）
+const lines = (v) => String(pick(v)).split("\n");
+// 空行（\n\n）で分けた段落
+const paras = (v) => String(pick(v)).split(/\n\s*\n/);
+// 見出しの「\n」は、どの画面でも改行する
+const titleLines = (v) => String(v).split("\n");
+
+const { principles, system, components, concept, prototype, reflection } = data;
+---
+<Base lang={lang} path={data.path} title={`${data.title} | Sayako Aida`} description={pick(data.intro.blocks[0].body)}>
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+  </Fragment>
+
+  <div class="tr">
+    {/* ===== トップ画像 ===== */}
+    <section class="tr-hero">
+      <picture>
+        <source media="(max-width: 809px)" srcset={img(data.heroMobile, 1200)} />
+        <img class="tr-hero__img" src={img(data.hero, 2400)} alt="Rituale app screens" />
+      </picture>
+      <div class="tr-hero__text">
+        <div class="tr-hero__clip tr-hero__left"><p class="tr-label tr-hero__drop" style="--d: 0.3s">{data.heroText.left.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
+        <div class="tr-hero__clip tr-hero__right"><p class="tr-label tr-hero__drop" style="--d: 0.4s">{data.heroText.right.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
+      </div>
+    </section>
+
+    {/* ===== 概要（Overview、Goal） ===== */}
+    <section class="tr-intro">
+      <div class="tr-intro__brand" data-reveal>
+        <p class="th-name">{data.intro.name}</p>
+        <p class="tr-intro__wordmark">{data.intro.wordmark.map((l, i) => <>{i > 0 && <br />}<span class={i ? "is-sub" : ""}>{l}</span></>)}</p>
+      </div>
+      <div class="tr-intro__blocks">
+        {data.intro.blocks.map((b, i) => (
+          <div class={`tr-intro__block is-${i}`}>
+            <div class="tr-intro__head" data-reveal>
+              <span>{b.label}</span>
+              <span class="tr-num">{b.num}</span>
+            </div>
+            {b.heading && <p class="th-item__title ri-heading" data-reveal>{b.heading}</p>}
+            {paras(b.body).map((p) => <p class="tr-body ri-para" data-words>{p}</p>)}
+            {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ===== 01 原則 ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{principles.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{principles.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(principles.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+      </div>
+    </section>
+
+    <section class="tr-area">
+      <div class="tr-stage">
+        <figure>
+          <button type="button" class="th-shot" data-zoom={img(principles.block.image, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+            <img src={img(principles.block.image, 2400)} alt="Rituale design system overview" loading="lazy" />
+          </button>
+        </figure>
+        <div class="tr-block">
+          <div class="tr-block__head" data-reveal>
+            <span>{principles.block.title}</span>
+            <span class="tr-num">{principles.block.num}</span>
+          </div>
+          <ol class="tr-block__list">
+            {principles.block.items.map((it, k) => (
+              <li class="tr-item" data-reveal>
+                <span class="tr-item__n">{k + 1}</span>
+                <div class="th-item">
+                  <p class="th-item__title">{pick(it.title)}</p>
+                  {paras(it.body).map((p) => <p class="tr-item__text">{p}</p>)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    {/* ===== 02 システム ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{system.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{system.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(system.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+      </div>
+    </section>
+
+    <section class="tr-area">
+      <div class="tr-stage">
+        {system.areas.map((a, k) => (
+          <div class={k ? "ri-next" : ""}>
+            <figure>
+              <button type="button" class="th-shot" data-zoom={img(a.image, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+                <img src={img(a.image, 2400)} alt={a.title} loading="lazy" />
+              </button>
+            </figure>
+            <div class="tr-block">
+              <div class="tr-block__head" data-reveal>
+                <span>{a.title}</span>
+                <span class="tr-num">{a.num}</span>
+              </div>
+              {paras(a.body).map((p) => <p class="tr-body th-text" data-words>{p}</p>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ===== 03 コンポーネント ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{components.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{components.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(components.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+      </div>
+    </section>
+
+    <section class="tr-ba">
+      <div class="tr-stage">
+        <figure>
+          <button type="button" class="th-shot" data-zoom={img(components.image, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+            <img src={img(components.image, 2400)} alt="Rituale components" loading="lazy" />
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    {/* ===== 04 プロダクトのコンセプト ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{concept.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{concept.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(concept.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-why is-muted">{pick(concept.why)}</p>
+      </div>
+    </section>
+
+    <section class="tr-area">
+      <div class="tr-stage">
+        {concept.images.map((row, k) => Array.isArray(row) ? (
+          <div class="th-pair">
+            {row.map((src, j) => (
+              <figure>
+                <button type="button" class="th-shot" data-zoom={img(src, 2800)} aria-label="Enlarge image" data-reveal style={`--dur: 0.8s; --delay:${0.1 + j * 0.15}s`}>
+                  <img src={img(src, 1600)} alt="Rituale screens" loading="lazy" />
+                </button>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <figure>
+            <button type="button" class="th-shot" data-zoom={img(row, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+              <img src={img(row, 2400)} alt="Rituale screens" loading="lazy" />
+            </button>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    {/* ===== 05 プロトタイプ ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{prototype.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{prototype.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(prototype.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-why is-muted">{pick(prototype.why)}</p>
+      </div>
+    </section>
+
+    <section class="tr-widths">
+      <div class="tr-stage">
+        <figure>
+          <button type="button" class="th-shot" data-zoom={img(prototype.image, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+            <img src={img(prototype.image, 2400)} alt="Rituale screens built from the tokens" loading="lazy" />
+          </button>
+        </figure>
+        <div class="tr-split ri-split">
+          <p class="tr-split__title" data-reveal>{prototype.flow.title}<span class="tr-num">{prototype.flow.num}</span></p>
+          <p class="tr-body" data-words>{pick(prototype.flow.text)}</p>
+        </div>
+        <figure class="th-final">
+          <button type="button" class="th-shot" data-zoom={img(prototype.flow.image, 2800)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+            <img src={img(prototype.flow.image, 2400)} alt="The full Rituale flow" loading="lazy" />
+          </button>
+        </figure>
+        <a class="th-link" href={prototype.link.url} target="_blank" rel="noopener" data-reveal>{prototype.link.label}<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </section>
+
+    {/* ===== 振り返り ===== */}
+    <section class="tr-lead-sec">
+      <p class="tr-eyebrow">{reflection.eyebrow}</p>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{reflection.title}</h2>
+      <div class="tr-lead-sec__copy">
+        <p class="tr-lead">{lines(reflection.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+      </div>
+    </section>
+
+    {/* ===== 次のステップ（写真と並べる） ===== */}
+    <section class="tr-motion th-steps">
+      <div class="tr-stage th-steps__grid">
+        <div class="th-steps__photo" data-reveal style="--dur: 0.8s">
+          <img src={img(data.nextSteps.image.src, 1600)} alt={data.nextSteps.image.alt} loading="lazy" />
+        </div>
+        <div class="tr-block th-steps__block">
+          <div class="tr-block__head" data-reveal>
+            <span>{data.nextSteps.title}</span>
+            <span class="tr-num">{data.nextSteps.num}</span>
+          </div>
+          <ol class="tr-block__list">
+            {data.nextSteps.items.map((it, k) => (
+              <li class="tr-item" data-reveal>
+                <span class="tr-item__n">{k + 1}</span>
+                <div class="th-item">
+                  <p class="th-item__title">{pick(it.title)}</p>
+                  {paras(it.body).map((p) => <p class="tr-item__text">{p}</p>)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <OtherProjects previous={data.previous} next={data.next} lang={lang} />
+  <div class="back-to-top"><a class="link-small" href="#top">{t("common.backToTop")}</a></div>
+  <ZoomDialog />
+</Base>
+
+<style>
+  /* ---------- 共通（The Row と同じ） ---------- */
+  .tr {
+    --tr-sans: "Arimo", "Helvetica Neue", Arial, sans-serif;
+    --tr-text: "Noto Sans JP", "Arimo", sans-serif;
+    --ink: #111111;
+    --grey: #6b6b6b;
+    --side: clamp(var(--pad), 8vw, 320px);
+    font-family: var(--tr-sans);
+    color: var(--ink);
+  }
+  :global(:where(.tr p, .tr h2)) { margin: 0; }
+  .tr > section { overflow-x: clip; }
+  .tr ul, .tr ol { list-style: none; margin: 0; padding: 0; }
+  .tr figure { margin: 0; }
+  .tr-stage { width: min(1280px, 100% - var(--side) * 2); margin-inline: auto; }
+  .tr-label { font-family: var(--tr-sans); font-size: 12px; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; white-space: pre-wrap; }
+  .tr-body { font-family: var(--tr-text); font-weight: 300; font-size: 17px; line-height: 1.6; color: var(--ink); }
+  .tr-num { font-size: 13px; }
+  .tr :global(.dbr) { display: inline; }
+
+  /* 画面の画像。影をつけ、クリックで大きく表示できる */
+  .th-shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12); }
+  .th-shot img { display: block; width: 100%; height: auto; }
+  .th-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3.125%; margin-top: clamp(60px, 5.2vw, 100px); }
+  .tr figure.th-next { margin-top: clamp(90px, 8vw, 150px); }
+  .th-link { display: inline-block; margin-top: 56px; font-family: var(--tr-sans); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .th-text { max-width: 1176px; }
+  .th-text + .th-text { margin-top: -8px; }
+
+  /* ---------- トップ画像 ---------- */
+  .tr-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #3f4a3c; }
+  .tr-hero picture { display: block; width: 100%; height: 100%; }
+  .tr-hero__img { width: 100%; height: 100%; object-fit: cover; }
+  .tr-hero__text { position: absolute; inset: 0; pointer-events: none; }
+  .tr-hero__clip { position: absolute; overflow: hidden; }
+  .tr-hero__drop { animation: drop-in 0.4s var(--ease-appear) var(--d) both; }
+  @media (prefers-reduced-motion: reduce) { .tr-hero__drop { animation: none; } }
+  .tr-hero__left, .tr-hero__right { bottom: max(40px, 5.9vh); color: #fff; }
+  .tr-hero__left { left: clamp(16px, 4.17vw, 80px); }
+  .tr-hero__right { right: clamp(16px, 4.17vw, 80px); text-align: right; }
+
+  /* ---------- 概要 ---------- */
+  .tr-intro { background: #ecece5; padding: clamp(120px, 12.5vw, 240px) 0 clamp(100px, 10.4vw, 200px); }
+  .tr-intro__brand { display: flex; justify-content: center; align-items: flex-start; gap: 32px; padding-inline: var(--pad); }
+  /* The Row のロゴと同じ大きさの位置に、名前を文字で置く */
+  .th-name { font-family: var(--tr-sans); font-size: clamp(30px, 2.6vw, 50px); line-height: 1; letter-spacing: 0.22em; color: #111; margin-top: 2px; }
+  .tr-intro__wordmark { font-size: clamp(20px, 1.77vw, 34px); line-height: 1.15; color: #111; }
+  .tr-intro__wordmark .is-sub { color: var(--grey); }
+  .tr-intro__blocks { width: min(1520px, 100% - clamp(var(--pad), 10.4vw, 200px) * 2); margin: clamp(80px, 11.1vw, 214px) auto 0; }
+  .tr-intro__block { width: 36.85%; }
+  .tr-intro__block + .tr-intro__block { margin-top: 60px; }
+  .tr-intro__block.is-1 { margin-left: 31.58%; }
+  .tr-intro__block.is-2 { margin-left: 63.15%; }
+  .tr-intro__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--grey); margin-bottom: 14px; }
+  .tr-intro__meta { margin-top: 1.6em; }
+
+  /* ---------- 白い紹介セクション ---------- */
+  .tr-lead-sec { background: #f8f7f5; padding: clamp(90px, 9.4vw, 180px) var(--pad); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .tr-eyebrow { font-size: 13px; line-height: 1.5; color: var(--grey); white-space: pre-wrap; }
+  .tr-title { margin-top: 20px; max-width: 900px; font-family: var(--tr-sans); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; color: var(--ink); }
+  .tr-lead-sec__copy { margin-top: 20px; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .tr-lead { font-family: var(--tr-text); font-weight: 300; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
+  .tr-why { max-width: 620px; font-family: var(--tr-text); font-weight: 300; font-size: 15px; line-height: 1.6; }
+  .tr-why.is-muted { color: var(--grey); }
+
+  /* ---------- 評価とマトリクス ---------- */
+  .tr-audit { background: #dadbda; padding: clamp(60px, 7.3vw, 140px) 0 clamp(100px, 8.3vw, 160px); }
+  .tr-audit__stage { width: min(1440px, 100% - clamp(var(--pad), 6vw, 240px) * 2); margin-inline: auto; }
+  .tr figure.th-matrix { width: min(900px, 100%); margin-inline: auto; }
+  .tr-issues { margin-top: clamp(60px, 5.2vw, 100px); }
+  .tr-issues__group { display: grid; grid-template-columns: 30.56% 47.22%; column-gap: 16.67%; padding: 56px 0; border-top: 1px solid rgba(84, 84, 84, 0.25); }
+  .tr-issues__group:last-child { border-bottom: 1px solid rgba(84, 84, 84, 0.25); }
+  .tr-issues__principle { display: flex; flex-direction: column; gap: 6px; }
+  .tr-issues__title { font-family: var(--tr-text); font-weight: 400; font-size: 20px; line-height: 1.5; }
+  .tr-issues__sub { font-size: 14px; line-height: 1.5; color: #545454; }
+  .tr-issues__list { display: flex; flex-direction: column; gap: 20px; }
+  .tr-issues__list li { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; align-items: baseline; }
+  .tr-issues__n { font-family: var(--tr-text); font-weight: 400; font-size: 16px; color: #a6361c; }
+  .tr-issues__text { font-family: var(--tr-text); font-weight: 300; font-size: 17px; line-height: 1.6; }
+  .th-clear { margin-top: clamp(80px, 7.3vw, 140px); }
+
+  /* ---------- 写真 ---------- */
+  .tr-photo { overflow: hidden; }
+  .tr-photo img { width: 100%; height: auto; }
+
+  /* ---------- 全体の比較 ---------- */
+  .tr-ba { background: #cec9c1; padding: clamp(60px, 7.3vw, 140px) 0 clamp(100px, 8.3vw, 160px); }
+  .tr-ba__label { margin-top: 48px; }
+
+  /* ---------- エリアごと ---------- */
+  .tr-area { background: #dadbda; padding: clamp(90px, 9.4vw, 180px) 0 clamp(100px, 8.3vw, 160px); }
+  .tr-area__label { margin-top: 40px; color: #444; }
+
+  .tr-block { margin-top: 80px; display: flex; flex-direction: column; gap: 24px; }
+  .tr-block__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.5; color: #444; text-transform: uppercase; }
+  .tr-block__list { width: min(1176px, 100%); }
+  .tr-item { display: grid; grid-template-columns: 56px 1fr; padding: 20px 0; align-items: baseline; }
+  .tr-block__list .tr-item + .tr-item { border-top: 1px solid rgba(68, 68, 68, 0.35); }
+  .tr-item.th-pair-item { grid-template-columns: 1fr; }
+  .tr-item__n { font-family: var(--tr-text); font-weight: 400; font-size: 15px; line-height: 1.6; }
+  .tr-item__pair { display: flex; flex-direction: column; gap: 12px; }
+  .tr-item__pair p { display: grid; grid-template-columns: 88px 1fr; align-items: baseline; }
+  .tr-item__tag { font-size: 11px; letter-spacing: 0.12em; }
+  .tr-item__tag.is-before { color: #a6361c; }
+  .tr-item__tag.is-after { color: #1b5e63; }
+  .tr-item__text { font-family: var(--tr-text); font-weight: 300; font-size: 15px; line-height: 1.6; }
+  .th-item { display: flex; flex-direction: column; gap: 6px; }
+  .th-item__title { font-family: var(--tr-text); font-weight: 400; font-size: 16px; line-height: 1.6; }
+  .th-item .tr-item__text + .tr-item__text { margin-top: 6px; }
+
+  /* ---------- 最終デザイン ---------- */
+  .tr-widths { background: #c5beb4; padding: clamp(90px, 8.3vw, 160px) 0 clamp(90px, 6.2vw, 120px); }
+  .tr-split { display: grid; grid-template-columns: 56.25% 43.75%; align-items: start; }
+  .tr-split__title { font-size: 15px; line-height: 1.5; white-space: pre-wrap; display: flex; gap: 24px; align-items: baseline; }
+  .tr-widths .tr-split__title { color: #4c4c4c; }
+  .tr figure.th-final { margin-top: clamp(60px, 6.8vw, 130px); }
+  .tr-widths__caption { margin-top: 44px; color: #4c4c4c; }
+
+  /* ---------- 次のステップ ---------- */
+  .tr-motion { background: #a19a90; padding: clamp(90px, 8.3vw, 160px) 0 clamp(100px, 10.4vw, 200px); }
+  .th-steps__grid { display: grid; grid-template-columns: 38% 1fr; column-gap: 8%; align-items: stretch; }
+  .tr-motion.th-steps { padding: 0; }
+  .th-steps__photo { position: relative; min-height: 100%; }
+  .th-steps__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .th-steps__block { margin-top: 0; padding: clamp(90px, 8.3vw, 160px) 0 clamp(100px, 10.4vw, 200px); display: flex; flex-direction: column; justify-content: space-between; }
+  .th-steps__block .tr-block__list .tr-item:last-child { padding-bottom: 0; }
+  .th-steps .tr-block__head { color: #222; }
+
+  /* ---------- Rituale だけの調整 ---------- */
+  .ri-heading { margin-bottom: 10px; }
+  .ri-para + .ri-para { margin-top: 1em; }
+  .tr-area .ri-next { margin-top: clamp(90px, 8vw, 150px); }
+  .tr-area .th-pair:first-child { margin-top: 0; }
+  .tr figure.th-final { margin-top: clamp(60px, 6.8vw, 130px); }
+  .ri-split { margin-top: clamp(60px, 6.8vw, 130px); }
+  .th-steps .tr-block__list .tr-item + .tr-item { border-top-color: rgba(34, 34, 34, 0.35); }
+
+  /* ---------- タブレット ---------- */
+  @media (max-width: 1100px) {
+    .tr-intro__block { width: 70%; }
+    .tr-intro__block.is-1 { margin-left: 15%; }
+    .tr-intro__block.is-2 { margin-left: 30%; }
+  }
+
+  /* ---------- スマホ ---------- */
+  @media (max-width: 809px) {
+    .tr-body { font-size: 15px; }
+    .tr :global(.dbr) { display: none; }
+    .tr-intro__brand { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+    .tr-intro__block, .tr-intro__block.is-1, .tr-intro__block.is-2 { width: 100%; margin-left: 0; }
+    .tr-intro__block + .tr-intro__block { margin-top: 48px; }
+    .tr-issues__group { grid-template-columns: 1fr; row-gap: 20px; padding: 36px 0; }
+    .tr-issues__list li { grid-template-columns: 28px 1fr; }
+    .tr-issues__text { font-size: 15px; }
+    .th-pair { grid-template-columns: 1fr; gap: 80px; }
+    .tr-block { margin-top: 60px; }
+    .tr-item { grid-template-columns: 36px 1fr; }
+    .tr-item__pair p { grid-template-columns: 1fr; gap: 2px; }
+    .tr-split { grid-template-columns: 1fr; gap: 16px; }
+    .th-steps__grid { grid-template-columns: 1fr; row-gap: 48px; }
+    .th-steps__photo { width: calc(100% + var(--side) * 2); margin-inline: calc(var(--side) * -1); min-height: 0; }
+    .th-steps__photo img { position: static; height: auto; }
+    .th-steps__block { display: block; padding: 0 0 clamp(90px, 8.3vw, 160px); }
+  }
+</style>
