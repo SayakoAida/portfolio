@@ -204,8 +204,8 @@ export default {
       en: "Show availability before the user commits.",
       ja: "決める前に、空き状況が分かるようにしました。",
     },
-    before: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分だけの表示でした。予約できるのは3か月先までですが、その制限はどこにも書かれていませんでした。ユーザーは先の予定を立てられず、先の日付が選べない理由も分かりませんでした。" },
-    after: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分を横に並べ、日付ごとの空き状況を色で示しました。到着時間は Morning、Afternoon、Evening から選び、それぞれの枠に「2 left」「1 left」のように残りの数を表示します。ユーザーがいちばん知りたい、その時間が空いているかどうかが、決める前に分かるようになりました。ニールセンの「システムの状態を見えるようにする」原則に、そのまま応える変更です。" },
+    before: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分しか表示されていませんでした。予約できるのは3か月先まででしたが、その制限についての説明がなく、ユーザーは先の予定を立てにくい状態でした。また、先の日付を選べない理由も分かりませんでした。" },
+    after: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分のカレンダーを横並びで表示し、日付ごとの空き状況を色で示しました。到着時間はMorning、Afternoon、Eveningから選べ、それぞれの時間帯に「残り2枠」「残り1枠」のように空き数を表示します。予約を決める前に、希望する日や時間帯に空きがあるかを確認できるようになりました。ニールセンのユーザビリティ原則のひとつである「システムの状態を見えるようにする」に沿った改善です。" },
   },
 
   // そのほかの改善
