@@ -15,7 +15,7 @@ const types = [].concat(pick(data.type));
       <div class="info__col">
         <div>
           <p class="body-bold info__title">{data.title}</p>
-          {types.map((l) => <p class="body-bold">{l}</p>)}
+          {types.map((l) => <p class="body-small">{l}</p>)}
         </div>
         <div class="info__small">
           <p class="body-small">{data.year}</p>
@@ -24,11 +24,11 @@ const types = [].concat(pick(data.type));
       </div>
       <div class="info__col">
         <p class="body-bold">{t("case.contribution")}</p>
-        <div class="body">{pick(data.contribution).map((line) => <p>{line}</p>)}</div>
+        <div class="body-small">{pick(data.contribution).map((line) => <p>{line}</p>)}</div>
       </div>
       <div class="info__col">
         <p class="body-bold">{t("case.team")}</p>
-        <div class="body">{pick(data.team).map((line) => <p>{line}</p>)}</div>
+        <div class="body-small">{pick(data.team).map((line) => <p>{line}</p>)}</div>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@ const types = [].concat(pick(data.type));
   .info__col:first-child { gap: 20px; }
   /* 作品名と種類のあいだを1行あける */
   .info__title { margin-bottom: 1.3em; }
-  .info__small { display: flex; flex-direction: column; gap: 6px; }
+  .info__small { display: flex; flex-direction: column; }
   .info__img { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 809px) {
     .info { grid-template-columns: 1fr; }
