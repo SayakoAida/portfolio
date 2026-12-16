@@ -54,7 +54,7 @@ export default {
           heading: { en: "Design & Rationale - Title Cards" },
           body: {
             en: "For the title cards, at the director's request, three images from the film were incorporated, showing landscapes from Aksel's childhood that mark a quiet turning point in Julie's story. I blurred and tightly cropped them, with gradients that only reveal themselves on a longer look, mirroring her slow realization.",
-            ja: "タイトルカードには、監督の希望で映画の中の3枚の画像を取り入れました。アクセルの子どもの頃の風景で、ユリヤの物語の静かな転機となる場面です。画像はぼかしてきつくトリミングし、じっくり見たときにだけ見えてくるグラデーションを重ねて、彼女がゆっくりと気づいていく様子に重ねました。",
+            ja: "タイトルカードには、監督の希望により、映画に登場する3枚の画像を取り入れました。いずれもアクセルの幼少期の風景を写したもので、ユリヤの物語における静かな転機を象徴する場面です。\n\n画像にはぼかしと大胆なトリミングを施し、さらに、じっくりと見ることで浮かび上がるようなグラデーションを重ねました。ユリヤが少しずつ自分の気持ちに気づいていく過程を、視覚的に表現しています。",
           },
         },
         {
