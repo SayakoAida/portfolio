@@ -455,10 +455,11 @@ const [evaluation, priority, overview, booking, reflection] = leads;
 
   /* ---------- 次のステップ ---------- */
   .tr-motion { background: #a19a90; padding: clamp(90px, 8.3vw, 160px) 0 clamp(100px, 10.4vw, 200px); }
-  .th-steps__grid { display: grid; grid-template-columns: 38% 1fr; column-gap: 8%; align-items: center; }
+  .th-steps__grid { display: grid; grid-template-columns: 38% 1fr; column-gap: 8%; align-items: stretch; }
   .th-steps__photo { box-shadow: 0 36px 72px rgba(0, 0, 0, 0.1); }
   .th-steps__photo img { display: block; width: 100%; height: auto; }
-  .th-steps__block { margin-top: 0; }
+  .th-steps__block { margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .th-steps__block .tr-block__list .tr-item:last-child { padding-bottom: 0; }
   .th-steps .tr-block__head { color: #222; }
   .th-steps .tr-block__list .tr-item + .tr-item { border-top-color: rgba(34, 34, 34, 0.35); }
 
@@ -486,5 +487,6 @@ const [evaluation, priority, overview, booking, reflection] = leads;
     .tr-split { grid-template-columns: 1fr; gap: 16px; }
     .th-steps__grid { grid-template-columns: 1fr; row-gap: 48px; }
     .th-steps__photo { width: 70%; margin-inline: auto; }
+    .th-steps__block { display: block; }
   }
 </style>
