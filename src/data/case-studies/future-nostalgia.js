@@ -55,7 +55,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "The resulting catalogue effectively balanced narrative storytelling with structured product data. By organizing collection lines through a distinct color system and clear timelines, the design streamlined the ordering workflow for suppliers, earning positive feedback from B2B buyers.",
-            ja: "できあがったカタログは、物語を伝えることと、整理された商品情報のバランスがうまくとれたものになりました。コレクションのラインを色分けし、スケジュールをはっきり示したことで取引先の発注の流れがスムーズになり、B2B のバイヤーから好評を得ました。",
+            ja: "シーズンの世界観を伝えるビジュアルと、商品情報を整理した実用的なレイアウトを両立させました。コレクションごとの色分けや、オーダー・納品スケジュールをわかりやすく整理することで、取引先が商品を探しやすく、発注も進めやすいカタログに仕上げました。BtoBの取引先からも好評を得ました。",
           },
         },
       ],
