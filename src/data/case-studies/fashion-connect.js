@@ -14,7 +14,7 @@ export default {
   location: { en: "Tokyo, JP" },
   background: {
     en: "The event required a distinct visual direction that could bridge multiple themes: fashion, culture, and community. The main objective was to explore structural ways to translate both the physical location's energy and the event's connective purpose into a workable creative concept.",
-    ja: "このイベントでは、ファッション、カルチャー、コミュニティという複数のテーマをつなぐ、はっきりとしたビジュアルの方向性が求められていました。会場の持つエネルギーと、人をつなぐというイベントの目的を、実際に形にできるクリエイティブコンセプトへ落とし込む方法を探ることが主な目標でした。",
+    ja: "このイベントでは、ファッション、カルチャー、コミュニティという複数のテーマをひとつにつなぐ、明確なビジュアルの方向性が求められていました。会場の持つエネルギーと、人々をつなぐというイベントの目的をどのように捉え、具体的なクリエイティブコンセプトへと落とし込むかが、主な課題でした。",
   },
   contribution: { en: ["Concept Development", "Art Direction Support", "Post Production", "Image Treatment"] },
   team: { en: ["Studio: LAMRON", "Freelance: Sayako Aida"] },
@@ -31,7 +31,7 @@ export default {
         heading: { en: "Research & Direction" },
         body: {
           en: "Roppongi is defined by its vibrant, diverse, and overlapping cultural sub-segments. To mirror this, the creative direction explored a core concept of “Layers and Overlapping Elements” to serve as a direct visual metaphor representing the intersection of fashion, culture, and people.",
-          ja: "六本木は、さまざまなカルチャーが重なり合う、活気にあふれた街です。その姿を映すように、「レイヤーと重なり」をコアコンセプトに据え、ファッション、カルチャー、人が交わる様子をそのまま視覚的なメタファーとして表現する方向性を探りました。",
+          ja: "六本木は、さまざまなカルチャーが交差する、活気あふれる街です。その特徴を表現するため、「レイヤーと重なり」をコンセプトの軸に据えました。ファッション、カルチャー、人々が交わり、重なり合う様子を視覚的に表現することを目指しました。",
         },
       },
       {
