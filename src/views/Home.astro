@@ -168,6 +168,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .intro__text { width: 75%; }
     .quote { width: 60%; }
     .story { column-gap: 40px; }
+    /* 幅が狭いときは頭が切れないよう、写真を上ぞろえで切り取る */
+    .story__portrait { object-position: 50% 0; }
     .story__text { width: 100%; }
   }
   /* 幅が狭いとき：写真を上に置き、その下に6行を中央ぞろえで並べる */
