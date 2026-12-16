@@ -29,6 +29,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The direction focused on communicating the product’s main feature: its dual functionality and its cultural shift from the stadium to the street. For the logo, I illustrated this two-way use by overlapping a heavy block font (\"FACE\") with a flowing script (\"WEAR\"), directly representing the physical action of pulling the fabric over the face.",
             ja: "方向性は、商品のいちばんの特徴を伝えることに置きました。2通りに使えることと、スタジアムからストリートへと文化的に広がったことです。ロゴでは、太いブロック体の「FACE」と流れるような筆記体の「WEAR」を重ねてこの2通りの使い方を表し、布を顔まで引き上げる動きそのものを表現しました。",

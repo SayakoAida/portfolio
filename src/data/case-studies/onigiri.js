@@ -27,6 +27,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "Desk research combined competitor analysis, Reddit discussions and surveys to understand perceptions of onigiri, drawing on industry data from Restaurants Canada and EDC alongside tools like Google Forms and Miro for gathering and organizing feedback. While consumers valued its convenience and healthy appeal, many did not recognize it as a balanced meal. Proto personas and journey mapping showed uncertainty around portion size, nutrition, and fillings, highlighting the need for clearer guidance.\n\nThese insights informed a brand strategy centred on premium ingredients, balanced portions, visible fillings, clear labelling, and authentic Japanese sourcing to reposition onigiri as a fresh, healthy meal rather than just a snack.",
             ja: "おにぎりがどう受け止められているかを知るため、競合の分析、Reddit での議論、アンケートを組み合わせたデスクリサーチを行いました。Restaurants Canada や EDC の業界データを参考にし、意見の収集と整理には Google Forms や Miro を使いました。手軽さや健康的なイメージは評価されている一方で、バランスのとれた食事だと認識している人は多くありませんでした。プロトペルソナとジャーニーマップからは、量、栄養、具について迷いがあることが分かり、もっと分かりやすい案内が必要だと見えてきました。\n\nこうした気づきをもとに、上質な食材、ちょうどよい量、見える具、分かりやすい表示、日本産へのこだわりを軸にしたブランド戦略を立て、おにぎりを単なる軽食ではなく、新鮮で健康的な食事として位置づけ直しました。",

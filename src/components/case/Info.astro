@@ -14,7 +14,7 @@ const types = [].concat(pick(data.type));
     <div class="info__meta">
       <div class="info__col">
         <div>
-          <p class="body-bold">{data.title}</p>
+          <p class="body-bold info__title">{data.title}</p>
           {types.map((l) => <p class="body-bold">{l}</p>)}
         </div>
         <div class="info__small">
@@ -43,6 +43,8 @@ const types = [].concat(pick(data.type));
   .info__meta { display: flex; flex-wrap: wrap; gap: 24px 40px; width: 100%; max-width: 670px; }
   .info__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }
   .info__col:first-child { gap: 20px; }
+  /* 作品名と種類のあいだを1行あける */
+  .info__title { margin-bottom: 1.3em; }
   .info__small { display: flex; flex-direction: column; gap: 6px; }
   .info__img { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 809px) {

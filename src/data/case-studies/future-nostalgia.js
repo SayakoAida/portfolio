@@ -30,6 +30,7 @@ export default {
       blocks: [
         {
           heading: { en: "Research & Direction" },
+          muted: true, // Framer では灰色の本文
           body: {
             en: "The direction was guided by the season concept, \"Future Nostalgia,\" which draws inspiration from 1990s sports and pop culture. To bring the energy of that era into a modern lifestyle context, the creative direction incorporated digital-inspired elements, including digitized typography and AI-generated imagery, to reinforce the collection’s overarching story.",
             ja: "方向性の軸は、1990年代のスポーツとポップカルチャーに着想を得たシーズンコンセプト「Future Nostalgia」です。その時代の勢いを今のライフスタイルに持ち込むため、デジタル風のタイポグラフィや AI で生成した画像など、デジタルを感じさせる要素を取り入れ、コレクション全体の物語を強めました。",
