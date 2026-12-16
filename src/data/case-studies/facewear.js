@@ -54,7 +54,7 @@ export default {
           heading: { en: "Results & Metrics" },
           body: {
             en: "The catalogue was a functional tool for B2B purposes by balancing clean layouts with full-body photography. The visual framework directly supported the sales team during retail pitches and supplier presentations.",
-            ja: "すっきりしたレイアウトと全身の写真のバランスをとったことで、カタログは B2B の場で役立つツールになりました。このビジュアルの枠組みは、小売店への提案や取引先へのプレゼンで営業チームを直接支えました。",
+            ja: "すっきりとしたレイアウトと全身写真を組み合わせ、商品の情報と着用イメージの両方が伝わるカタログに仕上げました。小売店への提案や取引先へのプレゼンテーションなど、営業チームが商談の場で活用できるツールとして制作しました。",
           },
         },
       ],
