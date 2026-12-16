@@ -11,7 +11,7 @@ const { lang, path } = Astro.props;
     <nav class="nav__links">
       <a href={pageHref("/works", lang)} class="roll-host"><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
       <a href={pageHref("/about", lang)} class="roll-host"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
-      <a href="https://www.sayakoaida.me/" target="_blank" rel="noopener" class="roll-host"><span class="roll"><span>Personal Website</span><span aria-hidden="true">Personal Website</span></span></a>
+      <a href="https://nemyu.pages.dev/" target="_blank" rel="noopener" class="roll-host"><span class="roll"><span>Personal Website</span><span aria-hidden="true">Personal Website</span></span></a>
     </nav>
     <div class="nav__lang" aria-label="Language">
       <a href={localizePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>EN</a>
