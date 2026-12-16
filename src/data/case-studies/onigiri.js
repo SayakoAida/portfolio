@@ -14,7 +14,7 @@ export default {
   location: { en: "Toronto, CA" },
   background: {
     en: "Onigiri Co. needed a brand identity to introduce onigiri to consumers who see it as a snack rather than a complete meal. The project served as a foundation for launching the brand, spanning research, positioning, packaging, and in store marketing collateral. The goal was to create a modern and approachable visual impression while presenting onigiri as a balanced, healthy meal for busy lifestyles.",
-    ja: "調査から、はっきりとした認識のずれが見えてきました。多くの人はおにぎりを、ひとつの食事ではなく軽食として見ていたのです。このプロジェクトでは、おにぎりを忙しい毎日のための、バランスのとれた健康的な食事として位置づけ直す、モダンで親しみやすいビジュアルアイデンティティを作りました。6か月かけて、調査、ブランドアイデンティティと位置づけ、ユーザージャーニーマップ、AI による画像生成、パッケージデザイン、店内の販促ツール、日本の文化を感じる内装コンセプトの方向づけに一緒に取り組みました。",
+    ja: "Onigiri Co.は、おにぎりを軽食ではなく、満足感のある食事として提案する新しいブランドです。ブランドの立ち上げにあたり、リサーチやポジショニングの検討から、パッケージや店頭販促物のデザインまで幅広く携わりました。忙しい日々の中でも手軽に楽しめる、バランスの取れた食事としてのおにぎりを、現代的で親しみやすいビジュアルで伝えることを目指しました。",
   },
   contribution: { en: ["Desk Research", "Brand Identity & Positioning", "User Journey Mapping", "AI-Generated Imagery", "Packaging Design", "In-Store Marketing Collateral", "Cultural Interior Idea Input"] },
   team: { en: ["Owner: Tim Kwan", "Design: Sayako Aida", "Shop Design: Superkül"] },
