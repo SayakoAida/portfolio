@@ -256,8 +256,8 @@ export default {
     title: "Next steps",
     num: "07",
     items: [
-      { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約の流れで、進行役のつくユーザーテストを行う。" } },
-      { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overview ページだけでなく、施設を比べる体験をさらに深める。" } },
+      { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約フローを使って、進行役を交えたユーザーテストを実施する。" } },
+      { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overviewページにとどまらず、ロケーション同士を比較する体験をさらに改善する。" } },
     ],
   },
 
