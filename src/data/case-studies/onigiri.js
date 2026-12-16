@@ -45,7 +45,7 @@ export default {
           heading: { en: "Design & Rationale" },
           body: {
             en: "AI-generated imagery, created with Gemini, Claude, AIEASE, and Firefly, combined with art direction in Adobe Illustrator to produce consistent visuals efficiently, supported by a brand guideline. Menus and packaging featured visible ingredients, dietary icons, and simple labelling for quick decisions, while subtle Japanese patterns reinforced authenticity. Combo sets promoted balanced meals, and in-store signage emphasized freshness, premium Japanese ingredients, and omotenashi through a simple opening guide.",
-            ja: "Gemini、Claude、AIEASE、Firefly で生成した画像を、Adobe Illustrator でのアートディレクションと組み合わせ、ブランドガイドラインに沿って、統一感のあるビジュアルを効率よく作りました。メニューとパッケージには、見える具、食事制限のアイコン、シンプルな表示を入れてすぐに選べるようにし、控えめな和柄で本物らしさを伝えました。セットメニューでバランスのよい食事をすすめ、店内のサインでは、シンプルな開け方の案内を通して、鮮度、上質な日本の食材、おもてなしを伝えました。",
+            ja: "Gemini、Claude、AIEASE、Fireflyで生成した画像をもとに、Adobe Illustratorでビジュアルを調整・制作しました。ブランドガイドラインを設けることで、AIを活用しながらも、全体に統一感のある表現を保てるようにしました。\n\nメニューやパッケージには、具材がわかる写真や食事制限に関するアイコンを取り入れ、商品を選びやすくしました。和柄は控えめに取り入れ、日本らしさを表現しています。また、セットメニューでは食事としてのバランスを提案。店頭サインでは、食材の新鮮さや日本産食材へのこだわりを伝えるとともに、初めての人でも迷わず楽しめるよう、開封方法もわかりやすく案内しました。",
           },
         },
       ],
