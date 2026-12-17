@@ -42,7 +42,7 @@ export default {
           "location": "Toronto, Canada",
           "contribution": ["Concept", "Design System", "UI Design", "Prototyping", "Accessibility"],
           "team": ["Solo designer"],
-          "tools": ["Figma", "Claude", "Gemini"]
+          "tools": ["Figma", "Claude"]
         }
       },
       {
