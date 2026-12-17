@@ -133,7 +133,7 @@ export default {
           "en": "Each state gives clear feedback. The pressed state shrinks by 5% to feel like a physical press.",
           "ja": "どの状態でも、はっきりとした反応を返します。押したときは5%小さくなり、実際にボタンを押したような感触を出しています。"
         },
-        "image": "t3a23t7XV3UhycEqHFZLCK7kQQ.webp"
+        "image": "/images/rituale/04-buttons.webp"
       },
       {
         "title": "Colour",
@@ -142,7 +142,7 @@ export default {
           "en": "The same hue maps to related roles, like fillSelected and lineSelected, so active states feel unified. They stay separate semantic tokens, so any one can change later without affecting the rest.",
           "ja": "fillSelected と lineSelected のように、関連する役割には同じ色相を割り当て、選択中の状態に統一感を持たせました。それぞれは別の意味のトークンとして分けてあるので、あとからひとつだけ変えても、ほかには影響しません。"
         },
-        "image": "KAIjePKoynJumL3W0ao9bNY3KCo.webp"
+        "image": "/images/rituale/05-colour.webp"
       },
       {
         "title": "Typography",
@@ -151,7 +151,7 @@ export default {
           "en": "A type scale on a 1.125 (Major Second) ratio creates a quiet hierarchy. Instrument Serif for headings, Be Vietnam Pro for legible body copy.",
           "ja": "1.125（Major Second）の比率で文字の大きさを段階づけ、控えめな階層を作りました。見出しには Instrument Serif、読みやすい本文には Be Vietnam Pro を使っています。"
         },
-        "image": "IVL3gQMrt0R0hnutO9LktxmHAo.webp"
+        "image": "/images/rituale/06-typography.webp"
       },
       {
         "title": "Foundations",
@@ -160,7 +160,7 @@ export default {
           "en": "Spacing, elevation, and border radius all follow a 4px scale, so layout stays predictable.",
           "ja": "余白、重なりの高さ、角の丸みは、すべて4pxの単位にそろえ、レイアウトを予測しやすくしました。"
         },
-        "image": "CnxfFNwiyvmT0p7mloAG4Sy5TN8.webp"
+        "image": "/images/rituale/07-foundations.webp"
       }
     ]
   },
@@ -171,7 +171,7 @@ export default {
       "en": "With the tokens set, I built the components between them and the screens: buttons, nav bar, toggles, filter tabs, input cards. A change to a token flows through every component that uses it.",
       "ja": "トークンが決まったところで、トークンと画面のあいだをつなぐコンポーネントを作りました。ボタン、ナビゲーションバー、トグル、フィルターのタブ、入力カードです。トークンを変えると、それを使うすべてのコンポーネントに反映されます。"
     },
-    "image": "Pl32BWc2PBNfBKp9QqEcY86RbJ0.webp"
+    "image": "/images/rituale/08-components.webp"
   },
   "concept": {
     "eyebrow": "04  /  Product Concept",
@@ -185,14 +185,14 @@ export default {
       "ja": "結果より意図を大切にする考えをプロダクトに落とし込むため、どんな努力もデジタルの庭を育てる記録機能をデザインしました。進み具合は途切れてしまう連続記録ではなく、手をかけて育てていくものです。"
     },
     "images": [
-      "rCqacSTnMvMx4Qh8hAKQLoX5ro.webp",
+      "/images/rituale/01-hero.webp",
       [
         "qsZmnlpYtQ8jgK7BOyiML8IOWOg.webp",
         "0tDv33hXczruTKaL0MpFJXzjjk.webp"
       ],
       [
-        "YTyE5gKlKU1EHOQfYYmOWOJ4U0.webp",
-        "7h0dGBJXBO7XJufl1Jw96OeoVnk.webp"
+        "/images/rituale/02-interactive-concept.webp",
+        "/images/rituale/03-daily-care-tools.webp"
       ]
     ]
   },
@@ -207,7 +207,7 @@ export default {
       "en": "textDisabled on past dates, fillSelected on today, brandPrimary on the checkmark, moodInk on the growth bar, tagBody on the category tag. Every element traces to a named token, so the system is what the interface is made of.",
       "ja": "過去の日付には textDisabled、今日には fillSelected、チェックマークには brandPrimary、成長のバーには moodInk、カテゴリーのタグには tagBody を使っています。どの要素も名前のついたトークンにさかのぼれるので、システムそのものが画面を形づくっています。"
     },
-    "image": "kmLpyIIMzoR4MYjxd9wM5AGOc.webp",
+    "image": "/images/rituale/09-home-annotated.webp",
     "flow": {
       "title": "One foundation across the whole flow",
       "num": "07",
@@ -215,7 +215,7 @@ export default {
         "en": "The same foundation carries across the full flow: onboarding, daily home, the timer, the journal, and adding rituals.",
         "ja": "同じ土台が、オンボーディング、毎日のホーム画面、タイマー、ジャーナル、習慣の追加まで、流れ全体を通して使われています。"
       },
-      "image": "p92FEuRsrq8EDSiANDdNiP9Os.webp"
+      "image": "/images/rituale/10-flow.webp"
     },
     "tryIt": {
       "title": "Try the prototype",
