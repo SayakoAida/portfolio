@@ -50,7 +50,8 @@ const t = useTranslations(lang);
   .index__tab.is-active { color: var(--black); }
 
   .works__grid { display: grid; grid-template-columns: repeat(3, 200px); gap: 40px; }
-  .work { display: block; width: 200px; height: 440px; }
+  /* 高さは中身に合わせる（説明が長いと、下の段の画像に重なってしまうため）。同じ段のカードは一番長いものにそろう */
+  .work { display: block; width: 200px; }
   .work[hidden] { display: none; }
   .work__inner { display: flex; flex-direction: column; }
   .work__img { width: 200px; height: 300px; overflow: hidden; background: var(--bg-darker); }
@@ -63,7 +64,6 @@ const t = useTranslations(lang);
   @media (max-width: 1439.98px) {
     .index__label, .index__tab { font-size: 32px; }
     .works__grid { grid-template-columns: repeat(2, 200px); gap: 10px 40px; }
-    .work { height: auto; }
   }
   /* スマホ：分類は縦に並べ、作品は1列（左寄せ、すき間60px）。見出しは22px */
   @media (max-width: 809px) {
