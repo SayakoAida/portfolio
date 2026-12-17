@@ -28,6 +28,10 @@ export default {
       {
         "label": "Overview",
         "num": "01",
+        "heading": {
+          "en": "A habit app you can keep up without pressure",
+          "ja": "無理なく続けられる習慣づくりのアプリ"
+        },
         "body": {
           "en": "Rituale is a concept app that helps people build habits they can keep up without pressure. It values small daily efforts over results, so users can grow at their own pace.\n\nThis case study focuses on the design system behind the app. I built it from scratch, from the color palette and type scale to interactive components.",
           "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果だけにとらわれず、日々の小さな積み重ねを大切にしながら、自分のペースで成長できる体験を目指しました。\n\nこのケーススタディでは、アプリの土台となるデザインシステムを紹介します。カラーパレットや文字サイズのルールから、操作に応じて変化するコンポーネントまで作成しました。"
@@ -217,25 +221,29 @@ export default {
       "title": "Try the prototype",
       "num": "08",
       "text": {
-        "en": "The working prototype runs on the same tokens and components. Tap through it here, or open it on your phone.",
-        "ja": "動くプロトタイプも、同じトークンとコンポーネントでできています。ここでそのまま操作するか、スマートフォンで開いて試せます。"
+        "en": "The working prototype is built with the same tokens and components. Try it right here, or open it from the link below.",
+        "ja": "このプロトタイプも、同じトークンとコンポーネントで作っています。この画面で操作するか、下記のリンクからお試しください。"
       },
       "hints": [
         {
-          "en": "Check off a ritual and watch the plant grow.",
-          "ja": "習慣にチェックを入れて、植物が育つのを見る。"
+          "en": "Check off a habit and watch your plant grow.",
+          "ja": "習慣にチェックを入れて、植物の成長を見る。"
         },
         {
-          "en": "Set how much you did. A partial effort still counts.",
-          "ja": "どれだけできたかを選ぶ。少しだけでも記録に残ります。"
+          "en": "Choose how much you did. Even a little counts.",
+          "ja": "どれくらいできたかを選ぶ。少しだけでも記録に残ります。"
         },
         {
-          "en": "Write in the journal and switch between Reflect and Grow.",
-          "ja": "ジャーナルを書いて、Reflect と Grow を切り替える。"
+          "en": "Write a journal entry, then switch between Reflect and Grow.",
+          "ja": "ジャーナルを書いて、ReflectとGrowを切り替える。"
         },
         {
-          "en": "Start the timer, or turn on dark mode in Settings.",
-          "ja": "タイマーを始める。設定からダークモードにもできます。"
+          "en": "Start a timer.",
+          "ja": "タイマーを始める。"
+        },
+        {
+          "en": "Turn on dark mode in Settings.",
+          "ja": "設定でダークモードに切り替える。"
         }
       ],
       "note": {

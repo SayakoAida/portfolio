@@ -55,6 +55,7 @@ const [evaluation, priority, overview, booking, reflection] = leads;
               <span>{b.label}</span>
               <span class="tr-num">{b.num}</span>
             </div>
+            {b.heading && <p class="tr-intro__heading" data-reveal>{pick(b.heading)}</p>}
             <p class="tr-body" data-words>{pick(b.body)}</p>
             {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
           </div>
@@ -386,6 +387,7 @@ const [evaluation, priority, overview, booking, reflection] = leads;
   .tr-intro__wordmark .is-sub { color: var(--grey); }
   .tr-intro__blocks { width: min(1520px, 100% - clamp(var(--pad), 10.4vw, 200px) * 2); margin: clamp(80px, 11.1vw, 214px) auto 0; }
   .tr-intro__block { width: 36.85%; }
+  .tr-intro__heading { font-family: var(--tr-text); font-weight: 400; font-size: 16px; line-height: 1.6; margin-bottom: 10px; }
   .tr-intro__block + .tr-intro__block { margin-top: 60px; }
   .tr-intro__block.is-1 { margin-left: 31.58%; }
   .tr-intro__block.is-2 { margin-left: 63.15%; }

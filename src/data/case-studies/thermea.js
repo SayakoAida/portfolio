@@ -24,6 +24,10 @@ export default {
       {
         label: "Overview",
         num: "01",
+        heading: {
+          en: "A site that guides you from choosing a location to booking",
+          ja: "ロケーション選びから予約まで、迷わず進めるサイトへ",
+        },
         body: {
           en: "This is a website redesign concept for Thermea Spa Village, a spa brand with three locations across Canada. While looking for a spa myself, I found it hard to compare locations, which led me to focus on how information is presented before the booking screen. I added a new Global Overview page and restructured the site so visitors can move easily from choosing a location to booking.",
           ja: "カナダに3施設を展開するスパブランド、Thermea Spa Villageのサイト改善案です。自分でスパを探した際に施設の比較に苦労した経験から、予約画面の前段階にある情報の見せ方に着目しました。Global Overviewページを新設し、施設選びから予約まで迷わず進める構成に見直しています。",
@@ -35,6 +39,10 @@ export default {
       {
         label: "Problem",
         num: "02",
+        heading: {
+          en: "Hard to compare locations or know where to start",
+          ja: "ロケーションごとの違いがわかりにくく、どこから見ればよいか迷う",
+        },
         body: {
           en: "I visited the Thermea Spa Village website while looking for a spa for a special occasion. It was hard to tell how the locations and services differed, and I wasn't sure where to start. Working backward from the booking screen, I realized the problem went beyond booking usability. The details people need before they commit, such as services, pricing, and location, were not clearly organized, and comparing locations was difficult.",
           ja: "特別な日に利用するスパを探してThermea Spa Villageのサイトを訪れましたが、施設ごとの違いやサービス内容がつかみにくく、どこから見ればよいのか迷いました。サイト全体を見直すと、問題は予約の操作性だけではありませんでした。サービス内容、料金、場所など、予約前に知りたい情報が整理されておらず、施設同士の比較も難しい状態でした。",
@@ -43,6 +51,10 @@ export default {
       {
         label: "Solution",
         num: "03",
+        heading: {
+          en: "A clear entry point for the brand and reorganized information",
+          ja: "ブランド全体の入口をつくり、情報を整理し直す",
+        },
         body: {
           en: "Clarify the brand's entry point and streamline the path to booking. That meant cutting redundancy, improving hierarchy, and giving first-time visitors enough context to decide with confidence.",
           ja: "まず、ブランド全体を紹介するページを設け、各施設の情報へスムーズにアクセスできる構成にしました。さらに、重複する情報を整理し、内容ごとに優先順位をつけ直すことで、サービスや料金、施設の違いを把握しやすくしました。\n\n初めて訪れる人が必要な情報を見つけ、自分に合った施設やプランを納得して選び、予約へ進めるサイトを目指しました。",

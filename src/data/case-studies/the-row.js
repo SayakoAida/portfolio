@@ -45,6 +45,10 @@ export default {
       {
         label: "Overview",
         num: "01",
+        heading: {
+          en: "Keeping the brand tone while making the page easier to use",
+          ja: "ブランドトーンを保ったまま、使いやすい一覧ページへ",
+        },
         body: {
           en: "The Row’s women’s outerwear page is quiet and refined, but it is hard to tell where you are on the page and which filters are on. This project redesigns the Women’s Outerwear listing page for desktop, tablet and phone, improving visibility and ease of use while keeping the brand’s minimal, luxurious world intact.",
           ja: "The Rowらしい静かで洗練された美しさを保ちながら、ページ内の現在位置やフィルターの選択状態がわかりにくいという課題に着目しました。本プロジェクトでは、ブランドのミニマルな世界観と高級感を維持しつつ、視認性と操作性を向上させたWomen’s Outerwear一覧ページを、デスクトップ・タブレット・スマートフォンに対応する形で再設計しました。",
@@ -56,6 +60,10 @@ export default {
       {
         label: "Problem",
         num: "02",
+        heading: {
+          en: "Hard to tell where you are and what is selected",
+          ja: "今どこにいて、何を選んでいるかがわかりにくい",
+        },
         body: {
           en: "An audit of the current page found 9 issues. Active filters showed only as a number, so it was hard to tell what was selected, and the single row of category links gave no clear sense of where you are. Currency and price also sat on two lines, which slowed down reading the price.",
           ja: "現在のページを監査した結果、9件の改善点が見つかりました。適用中のフィルターは数字のみで選択内容がわかりにくく、カテゴリーリンクも横並びのため、現在のページ位置を直感的に把握しづらい状態です。また、通貨と価格が2行に分かれ、価格の読み取りに一瞬引っかかります。",
@@ -64,6 +72,10 @@ export default {
       {
         label: "Solution",
         num: "03",
+        heading: {
+          en: "A persistent left menu that always shows where you are",
+          ja: "常設の左メニューで、いつでも現在地がわかる構成に",
+        },
         body: {
           en: "A persistent left menu, inspired by CELINE, keeps the current category path in view. Filters come together in one drawer that opens from the left. Below 1024px the menu folds into a panel, so every screen size works the same way.",
           ja: "CELINEを参考に常設の左メニューを設け、現在のカテゴリー階層を常に把握できるようにしました。フィルターは左から開く単一のドロワーに集約。1024px未満ではメニューを折りたたみ式に切り替え、すべての画面サイズで一貫した操作性を実現しました。",
