@@ -1,12 +1,14 @@
 ---
 import { img, tr } from "../i18n/ui.js";
 const { item, lang } = Astro.props;
+// 日本語ページでは英語の見出しの空白が改行しない空白になり、枠からはみ出していたので、ふつうの空白に戻す
+const title = String(tr(item.title, lang)).replace(/\u00a0/g, " ");
 ---
 <!-- Framer の Testimonials コンポーネントと同じ構造と数値 -->
 <article class="testi" style={`background-image:url(${img(item.bg, 1200)})`}>
   <div class="testi__glass">
     <div class="testi__panel">
-      <p class="testi__title">{tr(item.title, lang)}</p>
+      <p class="testi__title">{title}</p>
       <p class="testi__body body">{tr(item.body, lang)}</p>
       <div class="testi__footer body">
         <div class="testi__who">
@@ -23,7 +25,7 @@ const { item, lang } = Astro.props;
   /* デスクトップ（1440px以上）。Framer の高さは300px固定。日本語は本文が長くなるので、はみ出さないよう最低300pxにしている */
   .testi { flex: 1 1 0; min-width: 0; display: flex; overflow: hidden; padding: 60px 0; background: var(--bg-darker) center / cover no-repeat; }
   .testi__glass { flex: 1; min-width: 0; display: flex; min-height: 300px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .testi__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 0 60px; background: rgba(251, 248, 243, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: var(--brown); }
+  .testi__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 40px 60px; background: rgba(251, 248, 243, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: var(--brown); }
   .testi__panel > * { width: 100%; max-width: 500px; }
   .testi__title { font-family: var(--font-display); font-weight: 300; font-size: 1.44rem; line-height: 1.1; letter-spacing: 0; color: var(--brown); }
   .testi__body { color: var(--brown); }
@@ -34,6 +36,11 @@ const { item, lang } = Astro.props;
   .testi__role { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 4px; }
   .testi__logo { flex: 0 1 120px; min-width: 0; height: 50.5px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; }
   .testi__logo img { width: 120px; max-width: 100%; height: auto; }
+
+  /* 横に3枚並ぶときは、見出しと本文を上ぞろえにし、名前とロゴは下にそろえる（3枚の中身の高さがばらばらだったため） */
+  .testi__panel { justify-content: flex-start; }
+  .testi__footer { margin-top: auto; }
+  .testi__title { overflow-wrap: break-word; }
 
   /* 日本語は本文が長く枠いっぱいになるので、上下にタブレットと同じ40pxの余白を足す */
   :global(html[lang="ja"]) .testi__panel { padding: 40px 60px; }
