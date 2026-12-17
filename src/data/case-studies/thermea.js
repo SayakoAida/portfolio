@@ -29,8 +29,7 @@ export default {
           ja: "Thermea Spa Villageは、カナダのChelsea、Winnipeg、Whitbyに施設を展開するスパブランドです。\n\n特別な日のためにスパを探していた際、ウェブサイトの情報がわかりにくく、施設やサービスを比較するのに苦労しました。予約までの流れをさかのぼって調べたところ、予約画面だけでなく、その前段階にある情報の見せ方にも課題があることがわかりました。\n\nそこで、ブランド全体を紹介するGlobal Overviewページを新たに設け、施設選びから予約まで、初めて訪れる人にもわかりやすい構成へと見直しました。",
         },
         meta: {
-          en: ["Method: Heuristic evaluation (Nielsen), WCAG 2.1", "Scope: Heuristic evaluation, site mapping, prototyping", "Team: Solo designer, with AI (Claude & Gemini)", "Timeline: 7 weeks, self initiated"],
-          ja: ["Method: ヒューリスティック評価（Nielsen）、WCAG 2.1", "Scope: ヒューリスティック評価、サイトマップ作成、プロトタイピング", "Team: 個人プロジェクト（AIツール：Claude、Geminiを活用）", "Timeline: 7週間、自主プロジェクト"],
+          en: ["Type: Personal Project", "Year: 2025 to 2026 (7 weeks)", "Location: Toronto, Canada", "Role: Heuristic Evaluation, Site Mapping, Prototyping", "Team: Solo designer", "Tools: Claude, Gemini"],
         },
       },
       {

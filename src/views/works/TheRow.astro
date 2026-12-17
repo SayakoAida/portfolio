@@ -2,7 +2,7 @@
 // The Row のケーススタディ。英語版と日本語版の両方がこのファイルを使います。
 // 文章を変えたいときは src/data/case-studies/the-row.js を編集します。
 // Figma のデザイン（1920px 幅）をもとに、色、文字の大きさ、余白をそのまま再現しています。
-// 文字は Figma と同じく、見出しとラベルが Arimo、本文が Noto Sans JP（Google Fonts）です。
+// 文字は見出し、ラベル、本文ともに PP Neue Montreal Text です。日本語の文字だけ Noto Sans JP（Google Fonts）で表示します。
 import Base from "../../layouts/Base.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import { useTranslations, tr, withBase } from "../../i18n/ui.js";
@@ -29,7 +29,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
 ---
 <Base lang={lang} path={data.path} title={`${data.title} | Sayako Aida`} description={pick(data.intro.blocks[0].body)}>
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
   </Fragment>
 
   <div class="tr">
@@ -307,8 +307,8 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
 <style>
   /* ---------- 共通 ---------- */
   .tr {
-    --tr-sans: "Arimo", "Helvetica Neue", Arial, sans-serif;
-    --tr-text: "Noto Sans JP", "Arimo", sans-serif;
+    --tr-sans: "PP Neue Montreal Text", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    --tr-text: "PP Neue Montreal Text", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
     --ink: #111111;
     --grey: #6b6b6b;
     --side: clamp(var(--pad), 8vw, 320px);
