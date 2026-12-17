@@ -117,8 +117,8 @@ export default {
         "title": "Token naming",
         "num": "02",
         "body": {
-          "en": "Every token is built from three parts: Element, Tone plus State. An element like Fill or Line, a tone like Brand or Success, a state like Selected or Disabled. Naming by purpose gives design and engineering a shared language.",
-          "ja": "すべてのトークンは、Element、Tone、State の3つの部分でできています。Fill や Line などの要素、Brand や Success などのトーン、Selected や Disabled などの状態です。役割で名前をつけることで、デザインと開発が同じ言葉で話せるようになります。"
+          "en": "Each token name combines three parts: Element (such as Fill or Line), Tone (such as Brand or Success), and State (such as Selected or Disabled). Naming tokens by role rather than appearance gives designers and developers a shared language.",
+          "ja": "トークンの名前は、Element（FillやLineなど）、Tone（BrandやSuccessなど）、State（SelectedやDisabledなど）の3つを組み合わせて付けています。見た目ではなく役割で名付けることで、デザイナーとエンジニアが同じ言葉でやりとりできます。"
         },
         "image": "AOye3uLtpElsEnWn8JwLfbHK5gI.webp"
       },
