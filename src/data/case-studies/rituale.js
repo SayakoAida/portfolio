@@ -14,14 +14,14 @@ export default {
       "2026 (3 WEEKS)"
     ],
     "right": [
-      "MINI DESIGN SYSTEM",
+      "DESIGN SYSTEM",
       "UI DESIGN"
     ]
   },
   "intro": {
     "name": "RITUALE",
     "wordmark": [
-      "Mini design system",
+      "Design system",
       "UI design"
     ],
     "blocks": [
@@ -29,15 +29,15 @@ export default {
         "label": "Overview",
         "num": "01",
         "body": {
-          "en": "Rituale is a concept app designed to help you build sustainable routines without burnout. It follows an intent-over-outcome model, where any effort counts and growth is treated as a forgiving process.\n\nThis case study is about the visual foundation behind it. I built a mini design system from scratch: the colour palette, the type scale, and the interactive components, structured so the interface stays consistent as it grows.",
-          "ja": "Rituale は、燃え尽きることなく続けられる習慣づくりを助けるコンセプトアプリです。結果より意図を大切にする考え方にもとづき、どんな小さな努力も数に入れ、成長をやさしく見守るものとして扱います。\n\nこのケーススタディは、その裏にあるビジュアルの土台についてのものです。カラーパレット、文字の大きさの段階、操作できるコンポーネントまで、ミニデザインシステムを一から作り、画面が増えても見た目の一貫性が保たれるように組み立てました。"
+          "en": "Rituale is a concept app designed to help you build sustainable routines without burnout. It follows an intent-over-outcome model, where any effort counts and growth is treated as a forgiving process.\n\nThis case study is about the visual foundation behind it. I built a design system from scratch: the colour palette, the type scale, and the interactive components, structured so the interface stays consistent as it grows.",
+          "ja": "Rituale は、燃え尽きることなく続けられる習慣づくりを助けるコンセプトアプリです。結果より意図を大切にする考え方にもとづき、どんな小さな努力も数に入れ、成長をやさしく見守るものとして扱います。\n\nこのケーススタディは、その裏にあるビジュアルの土台についてのものです。カラーパレット、文字の大きさの段階、操作できるコンポーネントまで、デザインシステムを一から作り、画面が増えても見た目の一貫性が保たれるように組み立てました。"
         },
         "meta": {
           "en": [
-            "Type: Self-Initiated Project, Mini Design System, UI Design",
+            "Type: Self-Initiated Project, Design System, UI Design",
             "Year: 2026 (3 Weeks)",
             "Location: Toronto, CA",
-            "Contribution: Mini Design System, UI Design, Concept Building",
+            "Contribution: Design System, UI Design, Concept Building",
             "Team: Solo Designer, Collaborator: AI (Claude & Gemini)"
           ]
         }
