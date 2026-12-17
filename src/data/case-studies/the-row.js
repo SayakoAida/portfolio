@@ -57,7 +57,7 @@ export default {
           type: ["Personal Project"],
           year: "2026",
           location: "Toronto, Canada",
-          contribution: ["Heuristic Evaluation", "WCAG 2.2 AA", "UI Design"],
+          contribution: ["Heuristic Evaluation", "UI Design", "Accessibility"],
           team: ["Solo designer"],
           tools: ["Figma", "Claude"],
         },

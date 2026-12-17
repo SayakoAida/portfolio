@@ -36,9 +36,9 @@ export default {
           type: ["Personal Project"],
           year: "2025 to 2026 (7 weeks)",
           location: "Toronto, Canada",
-          contribution: ["Heuristic Evaluation", "Site Mapping", "Prototyping"],
+          contribution: ["Heuristic Evaluation", "Site Mapping", "Prototyping", "Accessibility"],
           team: ["Solo designer"],
-          tools: ["Claude", "Gemini"],
+          tools: ["Figma", "Claude", "Gemini"],
         },
       },
       {
