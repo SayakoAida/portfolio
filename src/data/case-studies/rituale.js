@@ -221,8 +221,8 @@ export default {
       "title": "Try the prototype",
       "num": "08",
       "text": {
-        "en": "The working prototype is built with the same tokens and components. Try it right here, or open it on your phone.",
-        "ja": "このプロトタイプも、同じトークンとコンポーネントで作っています。この画面で操作するか、スマートフォンで開いてお試しください。"
+        "en": "The working prototype is built with the same tokens and components. Try it right here, or open it from the link below.",
+        "ja": "このプロトタイプも、同じトークンとコンポーネントで作っています。この画面で操作するか、下記のリンクからお試しください。"
       },
       "hints": [
         {
