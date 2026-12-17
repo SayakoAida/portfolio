@@ -171,13 +171,13 @@ export default {
     num: "03",
     lead: {
       en: "The global overview page I built closes four gaps in one place:",
-      ja: "作った Global Overview ページは、4つの足りなかったところをひとつの場所で埋めます。",
+      ja: "新しく作成したGlobal Overviewページでは、これまで不足していた4つの情報をひとつのページにまとめました。",
     },
     items: [
-      { title: { en: "Brand origin up front" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」は、20年前に Chelsea で最初の火がともされた物語から始まります。About ページに埋もれていた内容が、ページを開いた瞬間に伝わるようになりました。" } },
-      { title: { en: "All three locations from the start" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitby を写真とひとことの特徴つきで横に並べました。矢印を開く必要はなく、違いがすぐに分かります。" } },
-      { title: { en: "Pricing in one place" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Access の料金を並べて表示しました。Winnipeg $97、Chelsea $99、Whitby $127。これまで施設ごとのサイトを見に行く必要があったものが、ひとつの画面で比べられます。" } },
-      { title: { en: "Differences as a comparison table" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna Collection と Bath Collection を、施設ごとにあるかないかのシンプルな印で並べました。どのサウナがどこにあるのかがひと目で分かります。施設ごとのサイトをひとつずつ見て比べていたものが、ひとつの表にまとまりました。" } },
+      { title: { en: "Brand origin up front", ja: "ブランドの成り立ちを最初に伝える" }, body: { en: "\"Three Villages, One Spirit\" opens with the story of the first fire lit in Chelsea twenty years ago. What used to be buried in the About page is now clear the moment you land.", ja: "「Three Villages, One Spirit」というコンセプトのもと、20年前にChelseaで最初の施設が誕生したところから、ブランドのストーリーを紹介しています。これまでAboutページに掲載されていた情報を、ページを開いてすぐに目に入る位置に配置しました。" } },
+      { title: { en: "All three locations from the start", ja: "3つのロケーションを一覧で紹介" }, body: { en: "Chelsea, Winnipeg, and Whitby sit side by side with a photo and a one line character for each. No arrow to open, and the differences are visible immediately.", ja: "Chelsea、Winnipeg、Whitbyを写真とそれぞれの特徴を添えて横並びにしました。メニューを開かなくても、3つのロケーションの存在と違いがひと目で分かります。" } },
+      { title: { en: "Pricing in one place", ja: "料金をひと目で比較" }, body: { en: "Spa Village Access is shown side by side: Winnipeg $97, Chelsea $99, Whitby $127. What used to require visiting each location's own site can now be compared on one screen.", ja: "Spa Village Accessの料金を一覧にしました。Winnipegは$97、Chelseaは$99、Whitbyは$127。これまで各ロケーションのサイトを個別に確認する必要があった料金を、ひとつの画面で比較できます。" } },
+      { title: { en: "Differences as a comparison table", ja: "施設ごとの設備を比較" }, body: { en: "Sauna Collection and Bath Collection are laid out per location with a simple yes or no mark. You can see at a glance which sauna is where. The comparison that used to mean visiting each site one by one now lives in a single table.", ja: "Sauna CollectionとBath Collectionについて、各ロケーションにある設備を表にまとめました。どのロケーションでどの設備を利用できるのかが、ひと目で分かります。これまで個別のサイトを行き来して確認していた情報を、ひとつの表で比較できるようにしました。" } },
     ],
   },
 
@@ -187,11 +187,11 @@ export default {
     title: "Booking Page.",
     lead: {
       en: "The booking flow stacked up anxiety and friction.\nThe three steps were vaguely divided, the calendar showed only one month, availability was unclear,\nand locker gender selection could only be handled by phone.",
-      ja: "予約の流れには、不安とつまずきが積み重なっていました。\n3つのステップの区切りがあいまいで、カレンダーは1か月分しか表示されず、空き状況も分かりにくく、\nロッカーの性別の選択は電話でしかできませんでした。",
+      ja: "予約の流れには、いくつもの分かりにくい点がありました。\n3つのステップの区切りがあいまいで、カレンダーには1か月分しか表示されず、空き状況も把握しにくい状態でした。また、ロッカーに関して不安がある人は電話で問い合わせる必要がありました。",
     },
     why: {
       en: "A first time visitor could not move through it with confidence.",
-      ja: "初めての人が安心して進める流れではありませんでした。",
+      ja: "初めて利用する人にとって、安心して予約を進められる流れとはいえませんでした。",
     },
   },
 
@@ -204,8 +204,8 @@ export default {
       en: "Show availability before the user commits.",
       ja: "決める前に、空き状況が分かるようにしました。",
     },
-    before: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分だけの表示でした。予約できるのは3か月先までですが、その制限はどこにも書かれていませんでした。ユーザーは先の予定を立てられず、先の日付が選べない理由も分かりませんでした。" },
-    after: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分を横に並べ、日付ごとの空き状況を色で示しました。到着時間は Morning、Afternoon、Evening から選び、それぞれの枠に「2 left」「1 left」のように残りの数を表示します。ユーザーがいちばん知りたい、その時間が空いているかどうかが、決める前に分かるようになりました。ニールセンの「システムの状態を見えるようにする」原則に、そのまま応える変更です。" },
+    before: { en: "The calendar showed a single month. Booking was only allowed up to three months ahead, but that limit was never communicated. Users could not plan ahead and had no idea why later dates were unavailable.", ja: "カレンダーは1か月分しか表示されていませんでした。予約できるのは3か月先まででしたが、その制限についての説明がなく、ユーザーは先の予定を立てにくい状態でした。また、先の日付を選べない理由も分かりませんでした。" },
+    after: { en: "Two months sit side by side with availability marked by color on each date. Arrival time is chosen by Morning, Afternoon, or Evening, and each slot shows how many spots are left, like \"2 left\" or \"1 left.\" The one thing users most want to know, whether a time is open, is now visible before they commit. A direct answer to Nielsen's visibility of system status.", ja: "2か月分のカレンダーを横並びで表示し、日付ごとの空き状況を色で示しました。到着時間はMorning、Afternoon、Eveningから選べ、それぞれの時間帯に「残り2枠」「残り1枠」のように空き数を表示します。予約を決める前に、希望する日や時間帯に空きがあるかを確認できるようになりました。ニールセンのユーザビリティ原則のひとつである「システムの状態を見えるようにする」に沿った改善です。" },
   },
 
   // そのほかの改善
@@ -217,10 +217,10 @@ export default {
     title: "Other improvements",
     num: "05",
     items: [
-      { title: { en: "Gender neutral option" }, body: { en: "Locker selection now offers Female, Male, and Gender-Neutral, replacing the phone only process, to support non-binary and gender diverse users.\n\nWhether each site can physically offer a gender neutral space is an operational question, so this is a proposal to validate with the locations and internal teams, not a change I can confirm alone.", ja: "ロッカーの選択に Female、Male、Gender-Neutral を用意し、電話でしかできなかった手続きに代えました。ノンバイナリーの人や、さまざまな性のあり方の人も使えるようにするためです。\n\n各施設が実際にジェンダーニュートラルな場所を用意できるかは運営の問題なので、これは私ひとりで決められる変更ではなく、施設や社内のチームと確かめるための提案です。" } },
-      { title: { en: "Explicit tax" }, body: { en: "The total now breaks out the tax as its own line. A checkout that had no tax label, and felt opaque, is now transparent.", ja: "合計の中で、税金を別の行に分けて表示するようにしました。税金の表示がなく分かりにくかった支払い画面が、はっきり分かるものになりました。" } },
-      { title: { en: "Steps as tabs, clear location indication" }, body: { en: "1. Your Details, 2. Personalize, 3. Payment stay visible throughout, so users always know where they are and what remains. A back control was added. Location is always visible in the top navi bar.", ja: "1. Your Details、2. Personalize、3. Payment を常に表示し、今どこにいて、あと何が残っているかがいつでも分かるようにしました。戻るボタンも加えました。施設の名前は上のナビゲーションバーにいつも表示されます。" } },
-      { title: { en: "Clear error states" }, body: { en: "Missing fields are flagged with a red outline and a message, so nothing gets overlooked.", ja: "入力が抜けている項目は赤い枠とメッセージで知らせ、見落としがないようにしました。" } },
+      { title: { en: "Gender neutral option", ja: "性別を問わないロッカーの選択肢" }, body: { en: "Locker selection now offers Female, Male, and Gender-Neutral, replacing the phone only process, to support non-binary and gender diverse users.\n\nWhether each site can physically offer a gender neutral space is an operational question, so this is a proposal to validate with the locations and internal teams, not a change I can confirm alone.", ja: "ロッカーの選択肢にFemale、Maleに加えてGender-Neutralを設け、電話でしか対応できなかった手続きをオンラインで完結できるようにする案を加えました。ノンバイナリーの人を含め、さまざまな性のあり方の人が利用しやすくするための提案です。\n\nただし、ジェンダーニュートラルなロッカーを実際に用意できるかどうかは、各施設の運営にも関わります。そのため、これは私だけで決められる変更ではなく、施設や社内チームとの確認が必要な提案として位置づけています。" } },
+      { title: { en: "Explicit tax", ja: "税金の内訳を明示" }, body: { en: "The total now breaks out the tax as its own line. A checkout that had no tax label, and felt opaque, is now transparent.", ja: "支払い画面で、合計金額の中から税金を別の項目として表示するようにしました。これまで分かりにくかった支払い金額の内訳を、ひと目で確認できるようにしています。" } },
+      { title: { en: "Steps as tabs, clear location indication", ja: "予約ステップとロケーションを常に表示" }, body: { en: "1. Your Details, 2. Personalize, 3. Payment stay visible throughout, so users always know where they are and what remains. A back control was added. Location is always visible in the top navi bar.", ja: "「1. Your Details」「2. Personalize」「3. Payment」の3つのステップを常に表示し、現在の位置と残りのステップが分かるようにしました。また、前のステップに戻れるボタンを追加し、選択したロケーション名もナビゲーションバーに常に表示するようにしました。" } },
+      { title: { en: "Clear error states", ja: "エラー箇所を分かりやすく表示" }, body: { en: "Missing fields are flagged with a red outline and a message, so nothing gets overlooked.", ja: "入力が不足している項目は、赤い枠とメッセージで知らせるようにしました。どこを修正すればよいかが分かり、入力漏れにも気づきやすくなります。" } },
     ],
   },
 
@@ -230,7 +230,7 @@ export default {
     num: "06",
     text: {
       en: "Every page of the redesign, from the Global Overview page to the three booking steps, in one view. The interactive mockup lets you click through the whole flow.",
-      ja: "Global Overview ページから予約の3つのステップまで、作り直したすべての画面をひとつにまとめました。動くモックアップで、流れ全体をクリックしながら見られます。",
+      ja: "Global Overviewページから予約完了まで、今回 redesign したすべての画面をひとつのプロトタイプにまとめました。クリックしながら、サイト全体の構成と予約までの流れを確認できます。",
     },
     image: { src: "s35kVwTGSoWuBKO9tNP4GvQpH4.webp", caption: "FINAL DESIGN  /  ALL SCREENS" },
     link: { label: "View interactive mockup", url: "https://www.figma.com/proto/O0kw6cyl4mGXOnfbHwjSxc/Thermea-Spa-Village?page-id=0%3A1&node-id=104-867&p=f&viewport=-581%2C21%2C0.5&t=SqEVYg0IDOKquCFs-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=104%3A867" },
@@ -242,11 +242,11 @@ export default {
     title: "What a heuristic review can\nand cannot tell you.",
     lead: {
       en: "A heuristic review found real problems fast,\nbut it cannot replace testing with actual users.",
-      ja: "ヒューリスティック評価で実際の問題をすばやく見つけられましたが、\n実際のユーザーによるテストの代わりにはなりません。",
+      ja: "ヒューリスティック評価によって、実際の問題を効率よく見つけることができましたが、\n実際のユーザーテストに代わるものではありません。",
     },
     why: {
       en: "The first time visitor lens caught friction that regular users overlook, though the location comparison and locker solutions still need testing to confirm they work.",
-      ja: "初めて訪れる人の目線は、いつも使う人が見過ごすつまずきをとらえましたが、施設の比較とロッカーの解決策がうまく働くかは、これからテストで確かめる必要があります。",
+      ja: "初めてサイトを訪れる人の視点で見直したことで、普段からサイトを使っている人には気づきにくい問題も見えてきました。一方で、ロケーションの比較やロッカーの選択肢を追加する改善案が、実際のユーザーにとって使いやすいものになるかは、今後テストを通じて確かめる必要があります。",
     },
   },
 
@@ -256,8 +256,8 @@ export default {
     title: "Next steps",
     num: "07",
     items: [
-      { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約の流れで、進行役のつくユーザーテストを行う。" } },
-      { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overview ページだけでなく、施設を比べる体験をさらに深める。" } },
+      { title: { en: "Test" }, body: { en: "Run moderated sessions on the new booking flow.", ja: "新しい予約フローを使って、進行役を交えたユーザーテストを実施する。" } },
+      { title: { en: "Refine" }, body: { en: "Push the location comparison experience further, beyond the Global Overview page.", ja: "Global Overviewページにとどまらず、ロケーション同士を比較する体験をさらに改善する。" } },
     ],
   },
 
