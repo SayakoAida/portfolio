@@ -4,6 +4,7 @@
 // 文章を変えたいときは src/data/case-studies/rituale.js を編集します。
 // 画像はクリックすると大きく表示できます（評価の図や画面の比較は細かいため）。
 import Base from "../../layouts/Base.astro";
+import Phrases from "../../components/case/Phrases.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import ZoomDialog from "../../components/case/ZoomDialog.astro";
 import { useTranslations, tr, img, withBase } from "../../i18n/ui.js";
@@ -65,7 +66,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{principles.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{pick(principles.title)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(principles.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(principles.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -101,7 +102,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{system.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{pick(system.title)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(system.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(system.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -131,7 +132,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{components.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{components.title}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(components.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(components.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -150,8 +151,8 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{concept.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{concept.title}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(concept.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
-        <p class="tr-why is-muted">{pick(concept.why)}</p>
+        <p class="tr-lead">{lines(concept.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
+        <p class="tr-why is-muted"><Phrases text={pick(concept.why)} lang={lang} /></p>
       </div>
     </section>
 
@@ -182,8 +183,8 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{prototype.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{prototype.title}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(prototype.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
-        <p class="tr-why is-muted">{pick(prototype.why)}</p>
+        <p class="tr-lead">{lines(prototype.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
+        <p class="tr-why is-muted"><Phrases text={pick(prototype.why)} lang={lang} /></p>
       </div>
     </section>
 
@@ -235,7 +236,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
       <p class="tr-eyebrow">{reflection.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{reflection.title}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(reflection.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(reflection.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -335,6 +336,9 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .tr-lead { font-family: var(--tr-text); font-weight: 300; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
   .tr-why { max-width: 620px; font-family: var(--tr-text); font-weight: 300; font-size: 15px; line-height: 1.6; }
   .tr-why.is-muted { color: var(--grey); }
+  /* 中央ぞろえの見出しと段落は行の長さをそろえ、1語だけの行を作らない。日本語は文節の切れ目だけで改行する */
+  .tr-lead-sec .tr-title, .tr-lead, .tr-why { text-wrap: balance; }
+  :global(html[lang="ja"]) .tr-lead, :global(html[lang="ja"]) .tr-why { word-break: keep-all; overflow-wrap: anywhere; }
 
   /* ---------- 評価とマトリクス ---------- */
   .tr-audit { background: #dadbda; padding: clamp(60px, 7.3vw, 140px) 0 clamp(100px, 8.3vw, 160px); }

@@ -1,0 +1,7 @@
+---
+// 中央ぞろえの段落の日本語を文節で区切り、区切りの所だけで改行できるように <wbr> を入れます。英語はそのまま出します。
+import { phrases } from "../../utils/phrases.js";
+const { text, lang } = Astro.props;
+const parts = phrases(text, lang);
+---
+{parts.map((c, k) => <>{k > 0 && <wbr />}{c}</>)}
