@@ -29,7 +29,13 @@ export const services = [
   },
 ];
 
-// 一覧の下に置く小さな一行
+// 大きな名前の下に置く短い説明。改行（\n）の位置で行が分かれます。
+export const servicesSummary = {
+  en: "Logos, guidelines and key visuals\nPosters, web, social and retouching\nand everything creative around your brand",
+  ja: "ロゴ・ガイドライン・キービジュアル\nポスター・ウェブ・SNS・レタッチ\nその他ブランド周りのクリエイティブ",
+};
+
+// 上に置く小さな一行
 export const servicesCaption = "From print to digital.";
 
 // 真ん中の小さな写真。木の椅子の写真。差しかえるときは public/images/home/what-i-can-do.webp を置きかえる（縦4:5）
