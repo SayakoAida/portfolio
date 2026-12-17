@@ -8,6 +8,8 @@ import { worksIndex, categories, projectHref } from "../data/projects.js";
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// 作品名はカードの幅で折り返す（日本語版では英語の単語の間がつながる設定になっているので、作品名だけふつうの空白にもどす）
+const title = (p) => String(tr(p.title, lang)).replace(/\u00a0/g, " ");
 ---
 <Base lang={lang} path="/works" title="Works | Sayako Aida" description="Selected works by Sayako Aida, graphic designer.">
   <section class="works">
@@ -24,7 +26,7 @@ const t = useTranslations(lang);
             <div class="work__inner" data-reveal style="--dur: 1s">
               <div class="work__img"><img src={img(p.thumb ?? p.hero, 800)} alt={tr(p.title, lang)} loading="lazy" /></div>
               <div class="work__text">
-                <p class="work__title h5"><span class="roll"><span>{tr(p.title, lang)}</span><span aria-hidden="true">{tr(p.title, lang)}</span></span></p>
+                <p class="work__title h5"><span class="roll"><span>{title(p)}</span><span aria-hidden="true">{title(p)}</span></span></p>
                 <p class="work__desc body">{tr(p.desc, lang)}</p>
               </div>
             </div>
