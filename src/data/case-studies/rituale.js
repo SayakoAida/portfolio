@@ -36,15 +36,13 @@ export default {
           "en": "Rituale is a concept app that helps people build habits they can keep up without pressure. It values small daily efforts over results, so users can grow at their own pace.\n\nThis case study focuses on the design system behind the app. I built it from scratch, from the color palette and type scale to interactive components.",
           "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果だけにとらわれず、日々の小さな積み重ねを大切にしながら、自分のペースで成長できる体験を目指しました。\n\nこのケーススタディでは、アプリの土台となるデザインシステムを紹介します。カラーパレットや文字サイズのルールから、操作に応じて変化するコンポーネントまで作成しました。"
         },
-        "meta": {
-          "en": [
-            "Type: Personal Project",
-            "Year: 2026 (3 weeks)",
-            "Location: Toronto, Canada",
-            "Role: Concept, Design System, UI Design",
-            "Team: Solo designer",
-            "Tools: Claude, Gemini"
-          ]
+        "credits": {
+          "type": ["Personal Project"],
+          "year": "2026 (3 weeks)",
+          "location": "Toronto, Canada",
+          "contribution": ["Concept", "Design System", "UI Design"],
+          "team": ["Solo designer"],
+          "tools": ["Claude", "Gemini"]
         }
       },
       {

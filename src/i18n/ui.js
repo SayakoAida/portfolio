@@ -41,6 +41,7 @@ export const ui = {
 
     "case.contribution": "Contribution",
     "case.team": "Team",
+    "case.tools": "Tools",
 
     "works.index": "Index:",
     "works.all": "ALL",
