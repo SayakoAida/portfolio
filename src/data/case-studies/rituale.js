@@ -237,8 +237,8 @@ export default {
       },
       "hints": [
         {
-          "en": "Check off a habit and watch your plant grow.",
-          "ja": "習慣にチェックを入れて、植物の成長を見る。"
+          "en": "Check off a ritual and watch your plant grow.",
+          "ja": "やることにチェックを入れて、植物の成長を見る。"
         },
         {
           "en": "Choose how much you did. Even a little counts.",
