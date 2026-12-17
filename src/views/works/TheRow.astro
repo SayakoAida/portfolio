@@ -4,6 +4,7 @@
 // Figma のデザイン（1920px 幅）をもとに、色、文字の大きさ、余白をそのまま再現しています。
 // 文字は見出し、ラベル、本文ともに PP Neue Montreal Text です。日本語の文字だけ Noto Sans JP（Google Fonts）で表示します。
 import Base from "../../layouts/Base.astro";
+import Phrases from "../../components/case/Phrases.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import { useTranslations, tr, withBase } from "../../i18n/ui.js";
 import data from "../../data/case-studies/the-row.js";
@@ -69,8 +70,8 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
       <p class="tr-eyebrow">{data.problem.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{lines(data.problem.title).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(data.problem.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
-        <p class="tr-why">{lines(data.problem.why).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(data.problem.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
+        <p class="tr-why">{lines(data.problem.why).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -113,8 +114,8 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
       <p class="tr-eyebrow">{data.solution.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{lines(data.solution.title).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(data.solution.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
-        <p class="tr-why is-muted">{lines(data.solution.why).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(data.solution.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
+        <p class="tr-why is-muted">{lines(data.solution.why).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -137,7 +138,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
       <p class="tr-eyebrow">{data.round.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{lines(data.round.title).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(data.round.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(data.round.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -268,7 +269,7 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
       <p class="tr-eyebrow">{data.widthIntro.eyebrow}</p>
       <h2 class="tr-title" data-words style="--stagger: 0.05s">{lines(data.widthIntro.title).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
       <div class="tr-lead-sec__copy">
-        <p class="tr-lead">{lines(data.widthIntro.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
+        <p class="tr-lead">{lines(data.widthIntro.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
       </div>
     </section>
 
@@ -365,6 +366,9 @@ const pinStyle = (p, box) => `left:${pct((p.x + 14 - box.x) / box.w)};top:${pct(
   .tr-lead { font-family: var(--tr-text); font-weight: 300; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
   .tr-why { max-width: 620px; font-family: var(--tr-text); font-weight: 300; font-size: 15px; line-height: 1.6; }
   .tr-why.is-muted { color: var(--grey); }
+  /* 中央ぞろえの見出しと段落は行の長さをそろえ、1語だけの行を作らない。日本語は文節の切れ目だけで改行する */
+  .tr-lead-sec .tr-title, .tr-lead, .tr-why { text-wrap: balance; }
+  :global(html[lang="ja"]) .tr-lead, :global(html[lang="ja"]) .tr-why { word-break: keep-all; overflow-wrap: anywhere; }
 
   /* ---------- 監査 ---------- */
   .tr-audit { background: #dadbda; padding: clamp(60px, 7.3vw, 140px) 0 clamp(100px, 8.3vw, 160px); }
