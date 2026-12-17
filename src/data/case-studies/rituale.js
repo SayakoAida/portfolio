@@ -29,16 +29,17 @@ export default {
         "label": "Overview",
         "num": "01",
         "body": {
-          "en": "Rituale is a concept app designed to help you build sustainable routines without burnout. It follows an intent-over-outcome model, where any effort counts and growth is treated as a forgiving process.\n\nThis case study is about the visual foundation behind it. I built a design system from scratch: the colour palette, the type scale, and the interactive components, structured so the interface stays consistent as it grows.",
-          "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果よりも日々の取り組みを大切にし、小さな努力も前向きに捉えながら、自分のペースで成長できることを目指しています。\n\nこのケーススタディでは、アプリ全体のビジュアルを支えるデザインの基盤づくりに焦点を当てています。カラーパレット、文字サイズのルール、操作に応じて変化するコンポーネントまで、デザインシステムをゼロから構築しました。画面や機能が増えても、統一感のあるビジュアルを保てるようにしています。"
+          "en": "Rituale is a concept app that helps people build habits they can keep up without pressure. It values small daily efforts over results, so users can grow at their own pace.\n\nThis case study focuses on the design system behind the app. I built it from scratch, from the color palette and type scale to interactive components.",
+          "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果だけにとらわれず、日々の小さな積み重ねを大切にしながら、自分のペースで成長できる体験を目指しました。\n\nこのケーススタディでは、アプリの土台となるデザインシステムを紹介します。カラーパレットや文字サイズのルールから、操作に応じて変化するコンポーネントまで作成しました。"
         },
         "meta": {
           "en": [
-            "Type: Self-Initiated Project, Design System, UI Design",
-            "Year: 2026 (3 Weeks)",
-            "Location: Toronto, CA",
-            "Contribution: Design System, UI Design, Concept Building",
-            "Team: Solo Designer, Collaborator: AI (Claude & Gemini)"
+            "Type: Personal Project",
+            "Year: 2026 (3 weeks)",
+            "Location: Toronto, Canada",
+            "Role: Concept, Design System, UI Design",
+            "Team: Solo designer",
+            "Tools: Claude, Gemini"
           ]
         }
       },
@@ -46,22 +47,25 @@ export default {
         "label": "Goal",
         "num": "02",
         "heading": {
-          "en": "A foundation that scales without breaking",
-          "ja": "拡張しても一貫性を保てるデザインの基盤をつくる"
+          "en": "Build a system that stays consistent as the app grows",
+          "ja": "画面が増えても、統一感を保てる仕組みをつくる"
         },
         "body": {
-          "en": "Build a foundation that prevents visual inconsistency, reduces handoff friction, and makes future mobile screens easier to design and build. I studied existing design systems and adapted their rules for this project",
-          "ja": "ビジュアルのばらつきを防ぎ、デザインから実装への引き継ぎをスムーズにすることで、今後のモバイル画面も効率よく制作できる基盤をつくることを目指しました。\n\nそのために、既存のデザインシステムを調査し、それぞれのルールや考え方を参考にしながら、このプロジェクトに合う形に取り入れました。"
+          "en": "The goal was to prevent visual inconsistencies, make developer handoff smoother, and speed up the design of future screens. I studied existing design systems and adapted their rules and principles to suit Rituale.",
+          "ja": "デザインのばらつきを防ぎ、実装への引き継ぎをスムーズにすることで、今後の画面も効率よく制作できる状態を目指しました。そのために既存のデザインシステムを調査し、参考になるルールや考え方を、Ritualeに合う形で取り入れました。"
         }
       }
     ]
   },
   "principles": {
     "eyebrow": "01  /  Guiding Principles",
-    "title": "Three principles for a system that scales",
+    "title": {
+      "en": "Three principles for a system that scales",
+      "ja": "3つの原則"
+    },
     "lead": {
       "en": "I wanted Rituale to be as easy to build as it is to use. To hold that balance, I shaped the system around three principles:",
-      "ja": "Rituale を、使いやすいのと同じくらい作りやすいものにしたいと考えました。そのバランスを保つため、3つの原則を軸にシステムを組み立てました。"
+      "ja": "使う人にも作る人にもやさしいアプリにするため、3つの原則をもとにデザインしました。"
     },
     "block": {
       "title": "Guiding Principles",
@@ -100,18 +104,21 @@ export default {
   },
   "system": {
     "eyebrow": "02  /  The System",
-    "title": "Guided by the concept",
+    "title": {
+      "en": "Guided by the concept",
+      "ja": "コンセプトから考えるデザイン"
+    },
     "lead": {
-      "en": "Because Rituale should feel calm and forgiving, the system avoids sharp colours and strong motion. That intent guided every choice below.",
-      "ja": "Rituale は穏やかでやさしく感じられるものであってほしいので、システムでは強い色や激しい動きを避けています。この考えが、以下のすべての判断の指針になりました。"
+      "en": "I wanted Rituale to feel calm and gentle, so I avoided strong colors and abrupt motion. Every choice below follows from that idea.",
+      "ja": "穏やかでやさしい印象のアプリにしたかったので、強い色や激しい動きは使っていません。色も文字も動きも、すべてこの考えをもとに決めました。"
     },
     "areas": [
       {
         "title": "Token naming",
         "num": "02",
         "body": {
-          "en": "Every token is built from three parts: Element, Tone plus State. An element like Fill or Line, a tone like Brand or Success, a state like Selected or Disabled. Naming by purpose gives design and engineering a shared language.",
-          "ja": "すべてのトークンは、Element、Tone、State の3つの部分でできています。Fill や Line などの要素、Brand や Success などのトーン、Selected や Disabled などの状態です。役割で名前をつけることで、デザインと開発が同じ言葉で話せるようになります。"
+          "en": "Each token name combines three parts: Element (such as Fill or Line), Tone (such as Brand or Success), and State (such as Selected or Disabled). Naming tokens by role rather than appearance gives designers and developers a shared language.",
+          "ja": "トークンの名前は、Element（FillやLineなど）、Tone（BrandやSuccessなど）、State（SelectedやDisabledなど）の3つを組み合わせて付けています。見た目ではなく役割で名付けることで、デザイナーとエンジニアが同じ言葉でやりとりできます。"
         },
         "image": "AOye3uLtpElsEnWn8JwLfbHK5gI.webp"
       },
