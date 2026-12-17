@@ -6,7 +6,7 @@
 import Base from "../../layouts/Base.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import ZoomDialog from "../../components/case/ZoomDialog.astro";
-import { useTranslations, tr, img } from "../../i18n/ui.js";
+import { useTranslations, tr, img, withBase } from "../../i18n/ui.js";
 import data from "../../data/case-studies/rituale.js";
 
 const { lang } = Astro.props;
@@ -203,6 +203,29 @@ const { principles, system, components, concept, prototype, reflection } = data;
             <img src={img(prototype.flow.image, 2400)} alt="The full Rituale flow" loading="lazy" />
           </button>
         </figure>
+        {/* 触れるプロトタイプ。public/prototypes/rituale/ の HTML をそのまま埋め込む */}
+        <div class="ri-try">
+          <div class="tr-block ri-try__block">
+            <div class="tr-block__head" data-reveal>
+              <span>{prototype.tryIt.title}</span>
+              <span class="tr-num">{prototype.tryIt.num}</span>
+            </div>
+            <p class="tr-body" data-words>{pick(prototype.tryIt.text)}</p>
+            <ol class="tr-block__list">
+              {prototype.tryIt.hints.map((h, k) => (
+                <li class="tr-item" data-reveal>
+                  <span class="tr-item__n">{k + 1}</span>
+                  <p class="tr-item__text">{pick(h)}</p>
+                </li>
+              ))}
+            </ol>
+            <p class="tr-item__text ri-try__note" data-reveal>{pick(prototype.tryIt.note)}</p>
+            <a class="th-link ri-try__open" href={withBase(prototype.tryIt.src)} target="_blank" rel="noopener" data-reveal>{prototype.tryIt.open}<span aria-hidden="true"> ↗</span></a>
+          </div>
+          <div class="ri-phone" data-reveal style="--dur: 0.8s">
+            <iframe src={withBase(prototype.tryIt.src)} title="Rituale interactive prototype" loading="lazy"></iframe>
+          </div>
+        </div>
         <a class="th-link" href={prototype.link.url} target="_blank" rel="noopener" data-reveal>{prototype.link.label}<span aria-hidden="true"> ↗</span></a>
       </div>
     </section>
@@ -387,8 +410,21 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .ri-split { margin-top: clamp(60px, 6.8vw, 130px); }
   .th-steps .tr-block__list .tr-item + .tr-item { border-top-color: rgba(34, 34, 34, 0.35); }
 
+  /* 触れるプロトタイプ：左に説明、右にスマホの枠 */
+  .ri-try { display: grid; grid-template-columns: 1fr 390px; column-gap: 8%; align-items: center; margin-top: clamp(90px, 8vw, 150px); }
+  .ri-try__block { margin-top: 0; }
+  .ri-try__block .tr-block__list { margin-top: 8px; }
+  .ri-try__note { color: #4c4c4c; }
+  .tr-widths .ri-try__block .tr-block__head { color: #4c4c4c; }
+  .tr-widths .ri-try__block .tr-item + .tr-item { border-top-color: rgba(76, 76, 76, 0.35); }
+  .ri-try__open { margin-top: 8px; align-self: flex-start; }
+  .ri-phone { width: 390px; aspect-ratio: 390 / 844; border-radius: 46px; overflow: hidden; background: #fdfaf5; box-shadow: 0 0 0 10px #1d1f1c, 0 0 0 11px #3a3d37, 0 30px 80px rgba(0, 0, 0, 0.18); }
+  .ri-phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+
   /* ---------- タブレット ---------- */
   @media (max-width: 1100px) {
+    .ri-try { grid-template-columns: 1fr 340px; column-gap: 6%; }
+    .ri-phone { width: 340px; }
     .tr-intro__block { width: 70%; }
     .tr-intro__block.is-1 { margin-left: 15%; }
     .tr-intro__block.is-2 { margin-left: 30%; }
@@ -413,5 +449,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
     .th-steps__photo { width: calc(100% + var(--side) * 2); margin-inline: calc(var(--side) * -1); min-height: 0; }
     .th-steps__photo img { position: static; height: auto; }
     .th-steps__block { display: block; padding: 0 0 clamp(90px, 8.3vw, 160px); }
+    .ri-try { grid-template-columns: 1fr; row-gap: 56px; }
+    .ri-phone { width: min(390px, 100% - 22px); margin-inline: auto; border-radius: 36px; }
   }
 </style>
