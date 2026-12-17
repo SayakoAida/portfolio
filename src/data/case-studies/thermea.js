@@ -38,7 +38,7 @@ export default {
           location: "Toronto, Canada",
           contribution: ["Heuristic Evaluation", "Site Mapping", "Prototyping", "Accessibility"],
           team: ["Solo designer"],
-          tools: ["Figma", "Claude", "Gemini"],
+          tools: ["Figma", "Claude", "ChatGPT"],
         },
       },
       {
