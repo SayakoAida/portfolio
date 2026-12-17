@@ -148,7 +148,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .services__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .services__caption { grid-column: 1 / -1; justify-self: center; margin-top: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black-80); }
   .testimonials { display: flex; gap: 20px; }
-  /* Framer：タブレットとスマホではカードを縦に並べ、カードの間はすき間なし */
   .quote { width: 39%; margin: 0 auto; text-align: center; }
   .story { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 90px; }
   .story__portrait { grid-column: span 2; width: 100%; height: 450px; object-fit: cover; }
@@ -161,7 +160,9 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .story__text p:first-child { text-indent: 6em; }
 
   @media (max-width: 1439.98px) {
-    .testimonials { flex-direction: column; gap: 0; }
+    /* 縦に並ぶときは、カードを横幅いっぱいにせず中央に置き、カードの間に40pxのすき間をあける */
+    .testimonials { flex-direction: column; align-items: center; gap: 40px; }
+    .testimonials > :global(.testi) { width: 80%; max-width: 960px; }
     .services { column-gap: 32px; }
     .services__line { font-size: 32px; }
     .services__photo { width: 240px; }
@@ -192,6 +193,9 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .services__caption { order: 2; }
     .grid-featured > div { grid-column: auto !important; }
     .stack--testi { gap: 20px; }
+    /* スマホは幅が狭いので、カードは横幅いっぱいのまま、すき間は24px */
+    .testimonials { gap: 24px; }
+    .testimonials > :global(.testi) { width: 100%; }
     .story { grid-template-columns: 1fr; row-gap: 30px; }
     .story__portrait, .story__right { grid-column: auto; }
     .story__portrait { height: 420px; }
