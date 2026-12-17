@@ -25,8 +25,8 @@ export default {
         label: "Overview",
         num: "01",
         body: {
-          en: "Thermea Spa Village is a Canadian thermal spa with locations in Chelsea, Winnipeg, and Whitby. Tracing the friction in the booking flow led to the root cause: the brand had no clear entry point. So I built a Global Overview page as that entry, then rebuilt the booking flow it leads into.",
-          ja: "Thermea Spa Villageは、カナダのChelsea、Winnipeg、Whitbyに施設を展開するスパブランドです。\n\n特別な日のためにスパを探していた際、ウェブサイトの情報がわかりにくく、施設やサービスを比較するのに苦労しました。予約までの流れをさかのぼって調べたところ、予約画面だけでなく、その前段階にある情報の見せ方にも課題があることがわかりました。\n\nそこで、ブランド全体を紹介するGlobal Overviewページを新たに設け、施設選びから予約まで、初めて訪れる人にもわかりやすい構成へと見直しました。",
+          en: "This is a website redesign concept for Thermea Spa Village, a spa brand with three locations across Canada. While looking for a spa myself, I found it hard to compare locations, which led me to focus on how information is presented before the booking screen. I added a new Global Overview page and restructured the site so visitors can move easily from choosing a location to booking.",
+          ja: "カナダに3施設を展開するスパブランド、Thermea Spa Villageのサイト改善案です。自分でスパを探した際に施設の比較に苦労した経験から、予約画面の前段階にある情報の見せ方に着目しました。Global Overviewページを新設し、施設選びから予約まで迷わず進める構成に見直しています。",
         },
         meta: {
           en: ["Type: Personal Project", "Year: 2025 to 2026 (7 weeks)", "Location: Toronto, Canada", "Role: Heuristic Evaluation, Site Mapping, Prototyping", "Team: Solo designer", "Tools: Claude, Gemini"],
