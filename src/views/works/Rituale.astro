@@ -99,7 +99,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
     {/* ===== 02 システム ===== */}
     <section class="tr-lead-sec">
       <p class="tr-eyebrow">{system.eyebrow}</p>
-      <h2 class="tr-title" data-words style="--stagger: 0.05s">{system.title}</h2>
+      <h2 class="tr-title" data-words style="--stagger: 0.05s">{pick(system.title)}</h2>
       <div class="tr-lead-sec__copy">
         <p class="tr-lead">{lines(system.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}{l}</>)}</p>
       </div>

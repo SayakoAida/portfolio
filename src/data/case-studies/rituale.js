@@ -104,10 +104,13 @@ export default {
   },
   "system": {
     "eyebrow": "02  /  The System",
-    "title": "Guided by the concept",
+    "title": {
+      "en": "Guided by the concept",
+      "ja": "コンセプトから考えるデザイン"
+    },
     "lead": {
-      "en": "Because Rituale should feel calm and forgiving, the system avoids sharp colours and strong motion. That intent guided every choice below.",
-      "ja": "Rituale は穏やかでやさしく感じられるものであってほしいので、システムでは強い色や激しい動きを避けています。この考えが、以下のすべての判断の指針になりました。"
+      "en": "I wanted Rituale to feel calm and gentle, so I avoided strong colors and abrupt motion. Every choice below follows from that idea.",
+      "ja": "穏やかでやさしい印象のアプリにしたかったので、強い色や激しい動きは使っていません。色も文字も動きも、すべてこの考えをもとに決めました。"
     },
     "areas": [
       {
