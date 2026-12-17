@@ -1,42 +1,31 @@
 ---
 // UXケーススタディの概要にある作品情報。
 // グラフィックのケーススタディ（Info.astro）の作品情報と同じ文字の大きさ、色、間隔で、1列に縦に積みます。
-// 上から：作品名、種類、年と場所。Role。Team と Tools。
+// 上から：作品名、種類、年、場所。そのあと Role、Team、Tools を1行ずつ。
 import { useTranslations, tr } from "../../i18n/ui.js";
 const { title, credits, lang } = Astro.props;
 const t = useTranslations(lang);
 const list = (v) => [].concat(tr(v, lang) ?? []);
 ---
 <div class="credits" data-reveal>
-  <div class="credits__col">
-    <div>
-      <p class="body-bold credits__title">{title}</p>
-      {list(credits.type).map((l) => <p class="body-small">{l}</p>)}
-    </div>
-    <div class="credits__small">
-      <p class="body-small">{tr(credits.year, lang)}</p>
-      <p class="body-small">{tr(credits.location, lang)}</p>
-    </div>
+  <div class="credits__head">
+    <p class="body-bold credits__title">{title}</p>
+    {list(credits.type).map((l) => <p class="body-small">{l}</p>)}
+    <p class="body-small">{tr(credits.year, lang)}</p>
+    <p class="body-small">{tr(credits.location, lang)}</p>
   </div>
-  <div class="credits__col">
-    <p class="body-bold">{t("case.contribution")}</p>
-    <div class="body-small">{list(credits.contribution).map((l) => <p>{l}</p>)}</div>
-  </div>
-  <div class="credits__col">
-    <p class="body-bold">{t("case.team")}</p>
-    <div class="body-small">{list(credits.team).map((l) => <p>{l}</p>)}</div>
-    {credits.tools && <p class="body-bold credits__sub">{t("case.tools")}</p>}
-    {credits.tools && <div class="body-small">{list(credits.tools).map((l) => <p>{l}</p>)}</div>}
+  <div class="credits__lines">
+    <p class="credits__line"><span class="body-bold">{t("case.contribution")}:</span> <span class="body-small">{list(credits.contribution).join(", ")}</span></p>
+    <p class="credits__line"><span class="body-bold">{t("case.team")}:</span> <span class="body-small">{list(credits.team).join(", ")}</span></p>
+    {credits.tools && <p class="credits__line"><span class="body-bold">{t("case.tools")}:</span> <span class="body-small">{list(credits.tools).join(", ")}</span></p>}
   </div>
 </div>
 <style>
-  /* 3つのまとまりを1列に縦に積む。縦に長くなりすぎないよう、間隔は詰めてそろえる */
-  .credits { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
-  .credits__col { display: flex; flex-direction: column; gap: 4px; }
-  .credits__col:first-child { gap: 8px; }
+  /* 最初のレイアウトのように、Role、Team、Tools はそれぞれ1行にまとめる。文字の大きさと太さは今のまま */
+  .credits { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+  .credits__head { display: flex; flex-direction: column; }
   /* 作品名と種類のあいだは少しだけあける */
   .credits__title { margin-bottom: 4px; }
-  .credits__small { display: flex; flex-direction: column; }
-  /* Tools の見出しは、ほかのまとまりと同じ間隔で区切る */
-  .credits__sub { margin-top: 16px; }
+  .credits__lines { display: flex; flex-direction: column; gap: 4px; }
+  .credits__line { line-height: 1.5; }
 </style>
