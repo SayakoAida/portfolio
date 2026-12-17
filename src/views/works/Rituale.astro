@@ -415,10 +415,12 @@ const { principles, system, components, concept, prototype, reflection } = data;
   /* 触れるプロトタイプ：左に説明、右にスマホの枠 */
   .ri-try { display: grid; grid-template-columns: 1fr 390px; column-gap: 8%; align-items: center; margin-top: clamp(90px, 8vw, 150px); }
   .ri-try__block { margin-top: 0; }
-  .ri-try__block .tr-block__list { margin-top: 8px; }
+  .ri-try__block .tr-block__list { margin-top: 20px; margin-bottom: 20px; }
   .ri-try__note { color: #4c4c4c; }
   .tr-widths .ri-try__block .tr-block__head { color: #4c4c4c; }
-  .tr-widths .ri-try__block .tr-item + .tr-item { border-top-color: rgba(76, 76, 76, 0.35); }
+  /* 手順リストは区切り線なしで、余白だけで行を分ける */
+  .ri-try__block .tr-block__list .tr-item { padding: 7px 0; }
+  .ri-try__block .tr-block__list .tr-item + .tr-item { border-top: none; }
   .ri-try__open { margin-top: 8px; align-self: flex-start; }
   .ri-phone { width: 390px; aspect-ratio: 390 / 844; border-radius: 46px; overflow: hidden; background: #fdfaf5; box-shadow: 0 0 0 10px #1d1f1c, 0 0 0 11px #3a3d37, 0 30px 80px rgba(0, 0, 0, 0.18); }
   .ri-phone iframe { display: block; width: 100%; height: 100%; border: 0; }
