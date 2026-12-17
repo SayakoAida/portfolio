@@ -30,7 +30,7 @@ export default {
         "num": "01",
         "body": {
           "en": "Rituale is a concept app that helps people build habits they can keep up without pressure. It values small daily efforts over results, so users can grow at their own pace.\n\nThis case study focuses on the design system behind the app. I built it from scratch, from the color palette and type scale to interactive components.",
-          "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果だけにとらわれず、日々の小さな積み重ねを大切にしながら、自分のペースで成長できる体験を目指しました。\n\nこのケーススタディでは、アプリの土台となるデザインシステムを紹介します。カラーパレットや文字サイズのルールから、操作に応じて変化するコンポーネント作成しました。"
+          "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果だけにとらわれず、日々の小さな積み重ねを大切にしながら、自分のペースで成長できる体験を目指しました。\n\nこのケーススタディでは、アプリの土台となるデザインシステムを紹介します。カラーパレットや文字サイズのルールから、操作に応じて変化するコンポーネントまで作成しました。"
         },
         "meta": {
           "en": [
@@ -59,10 +59,13 @@ export default {
   },
   "principles": {
     "eyebrow": "01  /  Guiding Principles",
-    "title": "Three principles for a system that scales",
+    "title": {
+      "en": "Three principles for a system that scales",
+      "ja": "3つの原則"
+    },
     "lead": {
       "en": "I wanted Rituale to be as easy to build as it is to use. To hold that balance, I shaped the system around three principles:",
-      "ja": "Rituale を、使いやすいのと同じくらい作りやすいものにしたいと考えました。そのバランスを保つため、3つの原則を軸にシステムを組み立てました。"
+      "ja": "使う人にも作る人にもやさしいアプリにするため、3つの原則をもとにデザインしました。"
     },
     "block": {
       "title": "Guiding Principles",
