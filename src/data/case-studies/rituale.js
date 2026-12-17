@@ -190,8 +190,8 @@ export default {
       "ja": "実際に使ったシステムです。上のトークンとコンポーネントで画面を作りました。"
     },
     "why": {
-      "en": "textDisabled on past dates, fillSelected on today, brandPrimary on the checkmark, brandAchievement on the growth bar, tagBody on the category tag. Every element traces to a named token, so the system is what the interface is made of.",
-      "ja": "過去の日付には textDisabled、今日には fillSelected、チェックマークには brandPrimary、成長のバーには brandAchievement、カテゴリーのタグには tagBody を使っています。どの要素も名前のついたトークンにさかのぼれるので、システムそのものが画面を形づくっています。"
+      "en": "textDisabled on past dates, fillSelected on today, brandPrimary on the checkmark, moodInk on the growth bar, tagBody on the category tag. Every element traces to a named token, so the system is what the interface is made of.",
+      "ja": "過去の日付には textDisabled、今日には fillSelected、チェックマークには brandPrimary、成長のバーには moodInk、カテゴリーのタグには tagBody を使っています。どの要素も名前のついたトークンにさかのぼれるので、システムそのものが画面を形づくっています。"
     },
     "image": "kmLpyIIMzoR4MYjxd9wM5AGOc.webp",
     "flow": {
@@ -237,7 +237,7 @@ export default {
     },
     "link": {
       "label": "View Design System",
-      "url": "https://www.figma.com/design/foDZov53yCOBUUeR9Iq3mO/Rituale?node-id=1-1854&p=f"
+      "url": "https://www.figma.com/design/uxK63ACR3fGr9y0lA6swfL/Rituale--Copy-?node-id=1-1854&p=f"
     }
   },
   "reflection": {
@@ -261,8 +261,8 @@ export default {
           "en": "Extend"
         },
         "body": {
-          "en": "Add dark mode and more component states as the screen set grows.",
-          "ja": "画面が増えるのに合わせて、ダークモードとコンポーネントの状態を増やす。"
+          "en": "Add more component states as the screen set grows.",
+          "ja": "画面が増えるのに合わせて、コンポーネントの状態を増やす。"
         }
       },
       {
