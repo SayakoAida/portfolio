@@ -175,12 +175,12 @@ export default {
     "eyebrow": "04  /  Product Concept",
     "title": "Progress you tend, not a streak you break",
     "lead": {
-      "en": "Rituale rests on three pillars: Stillness, Intention, and Continuity.\nTogether, they support a forgiving model that celebrates sustainable growth.",
-      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（続けること）の3つの柱の上に成り立っています。\nこの3つが一緒になって、無理なく続く成長を大切にする、やさしい仕組みを支えています。"
+      "en": "Rituale is built on three pillars: Stillness, Intention, and Continuity.\nTogether, they support a gentle system for growth that lasts.",
+      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（続けること）の3つを柱にしています。\nこの3つが支え合い、無理なく続けられる、やさしい成長の仕組みをつくっています。"
     },
     "why": {
-      "en": "To carry intent over outcome into the product, I designed a tracking feature where any effort nurtures a growing digital garden. Progress is something you tend, not a streak you can break.",
-      "ja": "結果より意図を大切にする考えをプロダクトに落とし込むため、どんな努力もデジタルの庭を育てる記録機能をデザインしました。進み具合は途切れてしまう連続記録ではなく、手をかけて育てていくものです。"
+      "en": "To put intention before outcome, I designed a tracking feature where every effort, however small, helps a digital garden grow. Progress is not a streak that can break. It is something you tend over time.",
+      "ja": "大切にしたのは、結果よりも意図です。その考えを形にするため、どんな小さな取り組みもデジタルの庭を育てる力になる記録機能をデザインしました。ここでの進み具合は、一日休めば途切れてしまう連続記録ではなく、手をかけながら育てていくものです。"
     },
     "images": [
       "/images/rituale/01-hero.webp",
@@ -210,8 +210,8 @@ export default {
       "title": "One foundation across the whole flow",
       "num": "07",
       "text": {
-        "en": "The same foundation carries across the full flow: onboarding, daily home, the timer, the journal, and adding rituals.",
-        "ja": "同じ土台が、オンボーディング、毎日のホーム画面、タイマー、ジャーナル、習慣の追加まで、流れ全体を通して使われています。"
+        "en": "From onboarding to the daily home screen, timer, journal, and adding a habit, every screen is built on the same foundation.",
+        "ja": "オンボーディングから毎日のホーム画面、タイマー、ジャーナル、習慣の追加まで、すべての画面が同じ土台の上に成り立っています。"
       },
       "image": "/images/rituale/10-flow.webp"
     },
