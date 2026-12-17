@@ -50,8 +50,7 @@ export default {
           ja: "The Rowらしい静かで洗練された美しさを保ちながら、ページ内の現在位置やフィルターの選択状態がわかりにくいという課題に着目しました。本プロジェクトでは、ブランドのミニマルな世界観と高級感を維持しつつ、視認性と操作性を向上させたWomen’s Outerwear一覧ページを、デスクトップ・タブレット・スマートフォンに対応する形で再設計しました。",
         },
         meta: {
-          en: ["Target: WCAG 2.2 AA", "Method: Heuristic evaluation (Nielsen)", "Tool: Figma & Claude"],
-          ja: ["Target：WCAG 2.2 AA", "Method：Heuristic evaluation (Nielsen)", "Tool：Figma & Claude"],
+          en: ["Type: Personal Project", "Year: 2026", "Location: Toronto, Canada", "Role: Heuristic Evaluation, WCAG 2.2 AA, UI Design", "Team: Solo designer", "Tools: Figma, Claude"],
         },
       },
       {

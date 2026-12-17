@@ -24,7 +24,7 @@ const [evaluation, priority, overview, booking, reflection] = leads;
 ---
 <Base lang={lang} path={data.path} title={`${data.title} | Sayako Aida`} description={pick(data.intro.blocks[0].body)}>
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
   </Fragment>
 
   <div class="tr">
@@ -337,8 +337,8 @@ const [evaluation, priority, overview, booking, reflection] = leads;
 <style>
   /* ---------- 共通（The Row と同じ） ---------- */
   .tr {
-    --tr-sans: "Arimo", "Helvetica Neue", Arial, sans-serif;
-    --tr-text: "Noto Sans JP", "Arimo", sans-serif;
+    --tr-sans: "PP Neue Montreal Text", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    --tr-text: "PP Neue Montreal Text", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
     --ink: #111111;
     --grey: #6b6b6b;
     --side: clamp(var(--pad), 8vw, 320px);
