@@ -1,7 +1,7 @@
 ---
 // UXケーススタディの概要にある作品情報。
-// グラフィックのケーススタディ（Info.astro）の作品情報と同じ文字の大きさ、色、間隔で、3列に並べます。
-// 1列目：作品名、種類、年と場所。2列目：Contribution。3列目：Team と Tools。
+// グラフィックのケーススタディ（Info.astro）の作品情報と同じ文字の大きさ、色、間隔で、1列に縦に積みます。
+// 上から：作品名、種類、年と場所。Contribution。Team と Tools。
 import { useTranslations, tr } from "../../i18n/ui.js";
 const { title, credits, lang } = Astro.props;
 const t = useTranslations(lang);
@@ -30,10 +30,9 @@ const list = (v) => [].concat(tr(v, lang) ?? []);
   </div>
 </div>
 <style>
-  /* 項目は途中で改行しない。入りきらないときは列ごと次の行へ回す */
-  /* 概要の文章の幅より少し広くても3列のまま並ぶよう、概要エリア全体の幅（最大670px）まで広げてよいことにする */
-  .credits { display: flex; flex-wrap: wrap; gap: 24px 40px; margin-top: 48px; width: max-content; max-width: min(670px, 100vw - 2 * clamp(var(--pad), 10.4vw, 200px)); }
-  .credits__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }
+  /* 3つのまとまりを1列に縦に積む。文字の大きさ、色、間隔は Future Nostalgia の作品情報と同じ */
+  .credits { display: flex; flex-direction: column; gap: 32px; margin-top: 48px; }
+  .credits__col { display: flex; flex-direction: column; gap: 10px; }
   .credits__col:first-child { gap: 20px; }
   /* 作品名と種類のあいだを1行あける */
   .credits__title { margin-bottom: 1.3em; }
