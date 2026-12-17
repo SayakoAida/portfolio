@@ -125,8 +125,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .intro__rest { color: var(--black-50); }
   .stack { display: flex; flex-direction: column; gap: 50px; }
   .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
-  /* What I Can Do：写真は置かず、文字だけ。6項目を横幅いっぱいに3列2段で左ぞろえ。線は使わない */
-  .services { display: block; }
+  /* What I Can Do：写真は置かず、文字だけ。6項目を横幅いっぱいに3列2段で、それぞれ中央ぞろえ。線は使わない（見出しはほかと同じ左ぞろえ） */
+  .services { display: block; text-align: center; }
   .services__right { display: flex; flex-direction: column; gap: 60px; }
   .services__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 40px; }
   .services__line { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; color: var(--black); }
