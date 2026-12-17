@@ -256,7 +256,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
     </section>
 
     {/* ===== 次のステップ（写真と並べる） ===== */}
-    <section class="tr-motion th-steps">
+    <section class="tr-motion th-steps ri-steps">
       <div class="tr-stage th-steps__grid">
         <div class="th-steps__photo" data-reveal style="--dur: 0.8s">
           <img src={img(data.nextSteps.image.src, 1600)} alt={data.nextSteps.image.alt} loading="lazy" />
@@ -427,6 +427,19 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .ri-screens { margin-top: clamp(60px, 6.8vw, 130px); }
   .ri-screens figure + figure { margin-top: clamp(40px, 4vw, 80px); }
   .th-steps .tr-block__list .tr-item + .tr-item { border-top-color: rgba(34, 34, 34, 0.35); }
+
+  /* 10 Next Steps：写真は画面の左端まで。右の文章の位置は今のまま */
+  @media (min-width: 810px) {
+    .ri-steps { container-type: inline-size; }
+    .ri-steps .th-steps__grid {
+      --stage: min(1280px, 100cqw - var(--side) * 2);
+      --edge: calc((100cqw - var(--stage)) / 2);
+      width: auto;
+      margin-inline: 0 var(--edge);
+      grid-template-columns: calc(var(--edge) + var(--stage) * 0.38) 1fr;
+      column-gap: calc(var(--stage) * 0.08);
+    }
+  }
 
   /* 触れるプロトタイプ：左に説明、右にスマホの枠 */
   .ri-try { display: grid; grid-template-columns: 1fr 390px; column-gap: 8%; align-items: center; margin-top: clamp(90px, 8vw, 150px); }
