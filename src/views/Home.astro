@@ -7,7 +7,7 @@ import Testimonial from "../components/Testimonial.astro";
 import { useTranslations, localizePath, pageHref, img, tr } from "../i18n/ui.js";
 import { featuredProjects, uxProjects, getProject, projectHref } from "../data/projects.js";
 import { testimonials } from "../data/testimonials.js";
-import { services, servicesCaption, servicesImage } from "../data/services.js";
+import { services, servicesCaption } from "../data/services.js";
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -72,9 +72,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     <div class="container stack">
       <h2 class="h3">{t("home.services")} {count(services.length)}</h2>
       <div class="services" data-reveal>
-        <figure class="services__photo">
-          <img src={img(servicesImage, 800)} alt="" width="800" height="1000" loading="lazy" />
-        </figure>
         <div class="services__right">
           <div class="services__grid">
             {services.map((item) => (
@@ -128,13 +125,10 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
   .intro__rest { color: var(--black-50); }
   .stack { display: flex; flex-direction: column; gap: 50px; }
   .grid-featured { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
-  /* What I Can Do：左半分に写真、右半分に6項目を2列3段で左ぞろえ。線は使わない */
-  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 90px; align-items: center; }
-  .services__photo { margin: 0; }
-  /* 写真の高さは、下の自己紹介の横長の写真（.story__image）と同じ500px。幅は左半分いっぱいで、はみ出す分は切り取る */
-  .services__photo img { display: block; width: 100%; height: 500px; object-fit: cover; }
+  /* What I Can Do：写真は置かず、文字だけ。6項目を横幅いっぱいに3列2段で左ぞろえ。線は使わない */
+  .services { display: block; }
   .services__right { display: flex; flex-direction: column; gap: 60px; }
-  .services__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px 40px; }
+  .services__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 40px; }
   .services__line { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; color: var(--black); }
   .services__line em { font-style: italic; }
   .services__detail { margin-top: 10px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--black-60); white-space: pre-line; }
@@ -155,7 +149,6 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     /* 縦に並ぶときは、カードを横幅いっぱいにせず中央に置き、カードの間に40pxのすき間をあける */
     .testimonials { flex-direction: column; align-items: center; gap: 40px; }
     .testimonials > :global(.testi) { width: 80%; max-width: 960px; }
-    .services { column-gap: 40px; }
     .services__line { font-size: 32px; }
     .intro__text { width: 75%; }
     .quote { width: 60%; }
@@ -170,11 +163,8 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     .intro__text, .quote { width: 100%; }
     .grid-featured { grid-template-columns: 1fr; }
     .services__line { font-size: 26px; }
-    /* スマホ：写真を上に横幅いっぱいで置き、その下に6項目を2列で並べる */
-    .services { grid-template-columns: 1fr; row-gap: 40px; }
-    .services__grid { gap: 32px 20px; }
-    /* スマホでは自己紹介の横長の写真と同じ300px */
-    .services__photo img { height: 300px; }
+    /* スマホ：6項目を2列で並べる */
+    .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
     .grid-featured > div { grid-column: auto !important; }
     .stack--testi { gap: 20px; }
     /* スマホは幅が狭いので、カードは横幅いっぱいのまま、すき間は24px */
