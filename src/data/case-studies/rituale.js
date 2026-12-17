@@ -30,7 +30,7 @@ export default {
         "num": "01",
         "body": {
           "en": "Rituale is a concept app designed to help you build sustainable routines without burnout. It follows an intent-over-outcome model, where any effort counts and growth is treated as a forgiving process.\n\nThis case study is about the visual foundation behind it. I built a design system from scratch: the colour palette, the type scale, and the interactive components, structured so the interface stays consistent as it grows.",
-          "ja": "Rituale は、燃え尽きることなく続けられる習慣づくりを助けるコンセプトアプリです。結果より意図を大切にする考え方にもとづき、どんな小さな努力も数に入れ、成長をやさしく見守るものとして扱います。\n\nこのケーススタディは、その裏にあるビジュアルの土台についてのものです。カラーパレット、文字の大きさの段階、操作できるコンポーネントまで、デザインシステムを一から作り、画面が増えても見た目の一貫性が保たれるように組み立てました。"
+          "ja": "Ritualeは、無理なく続けられる習慣づくりをサポートするコンセプトアプリです。成果よりも日々の取り組みを大切にし、小さな努力も前向きに捉えながら、自分のペースで成長できることを目指しています。\n\nこのケーススタディでは、アプリ全体のビジュアルを支えるデザインの基盤づくりに焦点を当てています。カラーパレット、文字サイズのルール、操作に応じて変化するコンポーネントまで、デザインシステムをゼロから構築しました。画面や機能が増えても、統一感のあるビジュアルを保てるようにしています。"
         },
         "meta": {
           "en": [
@@ -45,10 +45,13 @@ export default {
       {
         "label": "Goal",
         "num": "02",
-        "heading": "A foundation that scales without breaking",
+        "heading": {
+          "en": "A foundation that scales without breaking",
+          "ja": "拡張しても一貫性を保てるデザインの基盤をつくる"
+        },
         "body": {
           "en": "Build a foundation that prevents visual inconsistency, reduces handoff friction, and makes future mobile screens easier to design and build. I studied existing design systems and adapted their rules for this project",
-          "ja": "見た目のばらつきを防ぎ、開発への受け渡しの手間を減らし、これからのモバイル画面をデザインしやすく、作りやすくする土台を作ること。既存のデザインシステムを研究し、そのルールをこのプロジェクトに合わせて取り入れました。"
+          "ja": "ビジュアルのばらつきを防ぎ、デザインから実装への引き継ぎをスムーズにすることで、今後のモバイル画面も効率よく制作できる基盤をつくることを目指しました。\n\nそのために、既存のデザインシステムを調査し、それぞれのルールや考え方を参考にしながら、このプロジェクトに合う形に取り入れました。"
         }
       }
     ]
