@@ -268,11 +268,11 @@ export default {
     "items": [
       {
         "title": {
-          "en": "Extend"
+          "en": "Build"
         },
         "body": {
-          "en": "Add more component states as the screen set grows.",
-          "ja": "画面が増えるのに合わせて、コンポーネントの状態を増やす。"
+          "en": "Carry the design system's tokens into code and turn the prototype into a working app.",
+          "ja": "デザインシステムのトークンをそのままコードに移し、プロトタイプを実際に使えるアプリにする。"
         }
       },
       {
