@@ -215,9 +215,22 @@ export default {
       },
       "image": "/images/rituale/10-flow.webp"
     },
+    "screens": {
+      "title": "Every screen in one place",
+      "num": "08",
+      "text": {
+        "en": "Every screen and state in the prototype, in light and dark. From onboarding to settings, sheets, and dialogs, they share the same tokens and components.",
+        "ja": "プロトタイプのすべての画面と状態を、ライトとダークで並べました。オンボーディングから設定、シート、ダイアログまで、同じトークンとコンポーネントでそろえています。"
+      },
+      "images": [
+        { "src": "/images/rituale/12-screens-core.webp", "alt": "Rituale core flow screens" },
+        { "src": "/images/rituale/13-screens-settings.webp", "alt": "Rituale settings, sheets and dialogs" },
+        { "src": "/images/rituale/14-screens-light-dark.webp", "alt": "Rituale screens in light and dark mode" }
+      ]
+    },
     "tryIt": {
       "title": "Try the prototype",
-      "num": "08",
+      "num": "09",
       "text": {
         "en": "The working prototype is built with the same tokens and components. Try it right here, or open it from the link below.",
         "ja": "このプロトタイプも、同じトークンとコンポーネントで作っています。この画面で操作するか、下記のリンクからお試しください。"
@@ -270,7 +283,7 @@ export default {
       "alt": "Rituale app screens"
     },
     "title": "Next Steps",
-    "num": "09",
+    "num": "10",
     "items": [
       {
         "title": {
