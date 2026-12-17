@@ -39,7 +39,7 @@ export const ui = {
     "footer.phone": "Phone",
     "footer.made": "@Toronto/Made in Japan",
 
-    "case.contribution": "Contribution",
+    "case.contribution": "Role",
     "case.team": "Team",
     "case.tools": "Tools",
 
