@@ -19,7 +19,10 @@ export function phrases(text, lang) {
       /^\s+$/.test(segment) ||
       NO_BEFORE.test(segment) ||
       NO_AFTER.test(prev) ||
-      (HIRA.test(segment) && !ENDS_CLAUSE.test(prev)) ||
+      (HIRA.test(segment) && !ENDS_CLAUSE.test(prev) && !(segment.length >= 3 && prev.length >= 4 && /[がをにはでとのもへ]$/.test(prev))) ||
+      (/^[\u4e00-\u9fff]$/.test(prev) && /^[\u4e00-\u9fff]/.test(segment)) ||
+      (/[0-9]か$/.test(prev) && /^[月所]/.test(segment)) ||
+      (/^[\u4e00-\u9fff][\u3041-\u309f]*$/.test(segment) && /[\u4e00-\u9fff]$/.test(prev)) ||
       (/^[的者性化感用中]$/.test(segment) && CJK.test(prev.slice(-1)) && !ENDS_CLAUSE.test(prev)) ||
       (/(^|[、。\s])[各全約第毎]$/.test(prev)) ||
       (KATA.test(segment) && KATA.test(prev.slice(-1))) ||
