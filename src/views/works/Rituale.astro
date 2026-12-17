@@ -205,6 +205,20 @@ const { principles, system, components, concept, prototype, reflection } = data;
             <img src={img(prototype.flow.image, 2400)} alt="The full Rituale flow" loading="lazy" />
           </button>
         </figure>
+        {/* 全画面の一覧。ライトとダークを並べたグリッド */}
+        <div class="tr-split ri-split">
+          <p class="tr-split__title" data-reveal>{prototype.screens.title}<span class="tr-num">{prototype.screens.num}</span></p>
+          <p class="tr-body" data-words>{pick(prototype.screens.text)}</p>
+        </div>
+        <div class="ri-screens">
+          {prototype.screens.images.map((im) => (
+            <figure>
+              <button type="button" class="th-shot" data-zoom={img(im.src, 3600)} aria-label="Enlarge image" data-reveal style="--dur: 0.8s">
+                <img src={img(im.src, 2400)} alt={im.alt} loading="lazy" />
+              </button>
+            </figure>
+          ))}
+        </div>
         {/* 触れるプロトタイプ。public/prototypes/rituale/ の HTML をそのまま埋め込む */}
         <div class="ri-try">
           <div class="tr-block ri-try__block">
@@ -410,6 +424,8 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .tr-area .th-pair:first-child { margin-top: 0; }
   .tr figure.th-final { margin-top: clamp(60px, 6.8vw, 130px); }
   .ri-split { margin-top: clamp(60px, 6.8vw, 130px); }
+  .ri-screens { margin-top: clamp(60px, 6.8vw, 130px); }
+  .ri-screens figure + figure { margin-top: clamp(40px, 4vw, 80px); }
   .th-steps .tr-block__list .tr-item + .tr-item { border-top-color: rgba(34, 34, 34, 0.35); }
 
   /* 触れるプロトタイプ：左に説明、右にスマホの枠 */
