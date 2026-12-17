@@ -20,7 +20,7 @@
 --gold:#AC9861;--gold1:#EDEBE6;--gold3:#DDD6C4;--gold5:#C5B894;
 --gr1:#EEEEE7;--gr3:#DEDFC8;--gr5:#CBCEA3;--gr7:#8A931E;--gr9:#7B7E4C;--dk:#2C3929;
 --body:#C5DBBC;--mind:#DBCFF0;--nourish:#EFCEB6;--connect:#F8C9CF;--rest:#BED9E5;--all:#CEC6B0;--rough:#D2DEE6;--okay:#C8D2B8;--great:#D3C6DE;--amazing:#DDB0B8;--bodybar:#8EA884;--mindbar:#A89AC1;--nourishbar:#BD9A7D;--connectbar:#C9929A;--restbar:#7BA7BA;--track:#F3EFE9;--mi-rough:#48758D;--mi-okay:#667454;--mi-great:#796989;--mi-amazing:#91636B;--chkon:#2C3929;--chkoff:#7E7E7B;--hero:#2C3929;--sage:#DEDFC8;--onsage:#1A1A1A;
---shadow:0 1px 3px #1C1F191A;--fs:1;
+--shadow:none;--fs:1;
 --serif:"Instrument Serif",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -97,7 +97,7 @@ input,textarea{font:inherit;color:inherit}
 .day{display:flex;flex-direction:column;align-items:center;font:400 calc(20px*var(--fs))/26px var(--serif);color:var(--ink2);width:40px}
 .day b{font-weight:400;width:32px;height:32px;margin-top:2px;display:grid;place-items:center;border-radius:16px}
 .day.sel{color:var(--ink)}.day.sel b{background:var(--sel);color:var(--onsel)}
-.day .dot{width:4px;height:4px;border-radius:50%;background:var(--ink3);margin-top:-4px;opacity:0;position:relative}.day .dot.on{opacity:1}
+.day .dot{width:4px;height:4px;border-radius:50%;background:var(--ink3);margin-top:2px;opacity:0;position:relative}.day .dot.on{opacity:1}
 .hero{position:relative;height:180px;border-radius:8px;overflow:hidden;background:var(--c300);margin-top:16px}
 .hero img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s}
 .hero .tag{position:absolute;left:10px;top:10px;background:#fdfaf5d9;border-radius:30px;padding:0 10px;font:400 calc(10px*var(--fs))/22px var(--sans);letter-spacing:1px;text-transform:uppercase}
@@ -115,10 +115,10 @@ input,textarea{font:inherit;color:inherit}
 .empty img{width:56px;opacity:.9;margin-bottom:8px}
 
 /* nav */
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--c100);border-radius:36px 36px 0 0;box-shadow:0 -2px 10px #1C1F190A;padding:12px 48px 24px;display:flex;justify-content:space-between;align-items:center}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--c100);border-radius:36px 36px 0 0;padding:12px 48px 24px;display:flex;justify-content:space-between;align-items:center}
 .nav .hg{display:block}.nav button{height:40px;min-width:40px;padding:4px 8px;border-radius:42px;display:grid;place-items:center;font-size:24px;color:var(--ink2)}
 .nav button.on{background:var(--sel);color:var(--onsel)}
-.nav .add{width:44px;height:44px;border-radius:50%;background:var(--dk);color:#F3EFE9;box-shadow:0 2px 6px #1c1f1933}
+.nav .add{width:44px;height:44px;border-radius:50%;background:var(--dk);color:#F3EFE9}
 .nav .add.on{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--ink2)}
 .timer-bg .nav{background:var(--c100)}
 
@@ -173,7 +173,7 @@ input,textarea{font:inherit;color:inherit}
 .toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:60;background:var(--dk);color:#F3EFE9;padding:10px 16px;border-radius:30px;font:300 13px/1.3 var(--sans);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;animation:toast 2.6s forwards;pointer-events:none;display:flex;gap:8px;align-items:center}
 .toast img{width:18px;height:18px}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);z-index:41;background:var(--c100);border-radius:16px;padding:24px;box-shadow:0 20px 50px #0003;animation:fadein .2s}
+.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);z-index:41;background:var(--c100);border-radius:16px;padding:24px;animation:fadein .2s}
 .dialog .row2{display:flex;gap:10px;margin-top:20px}
 .dialog .btn{height:40px;font-size:16px}
 
@@ -209,7 +209,7 @@ input,textarea{font:inherit;color:inherit}
 .title-in{font:300 calc(15px*var(--fs))/1.4 var(--sans);border:0;outline:0;background:transparent;width:100%;padding:0;border-bottom:1px dashed transparent}
 .title-in:focus{border-color:var(--c300)}
 .card{background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:20px 18px}
-.slider{position:relative;margin:18px 10px 0;height:24px}
+.slider{position:relative;margin:18px 31px 0;height:24px}
 .slider .track{position:absolute;left:0;right:0;top:10px;height:3px;border-radius:2px;background:var(--g100)}
 .slider .fill{position:absolute;left:0;top:10px;height:3px;border-radius:2px;background:var(--mi-amazing);transition:width .2s}
 .slider .knob{position:absolute;top:3px;width:17px;height:17px;border-radius:50%;background:var(--mi-amazing);transform:translateX(-50%);transition:left .2s;box-shadow:0 0 0 3px var(--card)}
@@ -314,8 +314,20 @@ input,textarea{font:inherit;color:inherit}
 .tg{width:44px;height:26px;border-radius:13px;background:var(--c300);position:relative;flex:none;transition:background .2s}
 .tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:left .2s}
 .tg.on{background:var(--dk)}.tg.on::after{left:21px}
-.field{display:flex;flex-direction:column;gap:6px;margin-top:16px}
-.field input,.field textarea{border:1px solid var(--c300);border-radius:6px;background:var(--card);padding:10px 12px;font:300 16px/1.4 var(--sans);outline:0}
+.field{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.field .cap{color:var(--ink2);line-height:20px}
+.field input,.field textarea{border:0;border-radius:4px;background:var(--c200);box-shadow:inset 0 2px 2px #0000000f;padding:12px;height:44px;font:300 calc(14px*var(--fs))/20px var(--sans);color:var(--ink);outline:0}
+.avatar2{display:grid;place-items:center;border-radius:50%;background:var(--sage);overflow:hidden;flex:none}
+.avatar2.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pics{display:flex;gap:8px;flex-wrap:wrap}
+.pics button{position:relative;width:42px;height:42px;border-radius:7px;background:var(--c200);display:grid;place-items:center;flex:none;overflow:hidden;color:var(--ink)}
+.pics button::before{content:"";position:absolute;inset:-1px}
+.pics button.on::after{content:"";position:absolute;inset:0;border-radius:7px;box-shadow:inset 0 0 0 1.3125px var(--gold);pointer-events:none}
+.pics .photo.on::after{box-shadow:inset 0 0 0 1.75px var(--gold)}
+.pics .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pics .cam{border:0.875px dashed var(--gold)}
+.pics .ico{width:35px;height:35px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
 .prohero{background:var(--hero);margin:-44px -24px 0;padding:60px 24px 28px;color:#F3EFE9;text-align:center;position:relative;isolation:isolate;overflow:hidden}
 .prohero h1{margin:0;font:400 calc(48px*var(--fs))/48px var(--serif);color:#F3EFE9}
 .prohero p{margin:4px 0 0;font:300 calc(18px*var(--fs))/26px var(--sans);color:#DEDFC8}
@@ -331,13 +343,13 @@ input,textarea{font:inherit;color:inherit}
 .plans .on .rd{box-shadow:inset 0 0 0 6px var(--gold);background:var(--card)}
 .plans .pn{display:block;font:400 calc(20px*var(--fs))/26px var(--serif);color:var(--ink)}
 .plans .pp{display:block;margin-top:2px;font:300 calc(12px*var(--fs))/18px var(--sans);letter-spacing:.24px;color:var(--ink2)}
-.btn.prob{height:48px;color:#F3EFE9;background:var(--hero);box-shadow:0 1px 3px #1C1F1926}
+.btn.prob{height:48px;color:#F3EFE9;background:var(--hero)}
 .pnote{margin:12px 0 0;text-align:center;font:300 calc(12px*var(--fs))/18px var(--sans);letter-spacing:.24px;color:var(--ink2)}
 .pbadge{display:inline-block;margin-top:16px;background:var(--gold);color:#fff;border-radius:20px;padding:2px 10px;font:400 calc(10px*var(--fs))/20px var(--sans);letter-spacing:1px;text-transform:uppercase}
 .arch{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left}
 
 /* dark */
-.phone.dark{color:var(--ink);--c100:#2C3929;--c200:#35442F;--c300:#4A5943;--g100:#41503B;--ink:#F3EFE9;--ink2:#D6D2C4;--ink3:#ADB09A;--card:#384735;--gold1:#3a3a30;--gold3:#5d5640;--gold5:#857a55;--gr1:#3A4136;--gr3:#4C553F;--shadow:0 1px 3px #0004}
+.phone.dark{color:var(--ink);--c100:#2C3929;--c200:#35442F;--c300:#4A5943;--g100:#41503B;--ink:#F3EFE9;--ink2:#D6D2C4;--ink3:#ADB09A;--card:#384735;--gold1:#3a3a30;--gold3:#5d5640;--gold5:#857a55;--gr1:#3A4136;--gr3:#4C553F;--shadow:none}
 .phone.dark .chip,.phone.dark .cats button.on,.phone.dark .h4c{color:#1A1A1A}
 .phone.dark .opt.on .radio i{color:#fff}
 .phone.dark .opt.on .radio,.phone.dark .circ.on,.phone.dark .tg.on{background-color:var(--gr7);border-color:var(--gr7)}
@@ -345,7 +357,7 @@ input,textarea{font:inherit;color:inherit}
 .phone.dark .plus{background:var(--gr7)}
 .phone.dark .hero .tag{background:#2c3929d9}
 .phone.dark .face{color:#1A1A1A}
-.phone.dark .ta,.phone.dark .notebox{background:#2C3929;box-shadow:inset 0 2px 2px #00000033}
+.phone.dark .ta,.phone.dark .notebox,.phone.dark .field input{background:#2C3929;box-shadow:inset 0 2px 2px #00000033}
 .phone.dark .reflect i{box-shadow:0 1px 2px #00000073}
 .phone.dark{--sel:#93A07F}
 @media (max-width:520px),(max-height:760px){.screen{padding-top:12px}.screen.tm{padding-top:0}.tm .head{padding-top:12px}.prohero{margin-top:-12px;padding-top:48px}.prohero .x{top:12px}.tm .wrapx{min-height:calc(100% - 68px)}}
@@ -374,6 +386,16 @@ const SUGG=[
  {name:'Write three lines',note:'Three honest lines before bed. No editing, no rereading.',cat:'mind',time:'21:30'},
  {name:'Eat one green thing',note:'One plate, one green. Small, repeatable, enough.',cat:'nourish',time:'12:30'},
  {name:'Read ten pages',note:'Ten pages a day is a book a month.',cat:'rest',time:'21:00',levels:['Not yet','2 pages','5 pages','10 pages']}];
+const PIC=['profileHolder','encouragement','streak','achievement','completion'];
+const CAM='<svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linejoin="round" aria-hidden="true"><path d="M3.125 6.1875H6.625L8.375 4H13.625L15.375 6.1875H18.875V16.6875H3.125V6.1875Z"/><circle cx="11" cy="11" r="1.96875"/></svg>';
+function avatar(z){if(S.pic==='photo'&&S.photo)return '<span class="avatar2 photo" style="width:'+z+'px;height:'+z+'px"><img src="'+S.photo+'" alt="Your photo"></span>';
+  const i=typeof S.pic==='number'?S.pic:0;const src=i===0?IMG.logo:'assets/pat_'+PIC[i]+'.svg';const k=Math.round(z*0.733);
+  return '<span class="avatar2" style="width:'+z+'px;height:'+z+'px"><img src="'+src+'" alt="" style="width:'+k+'px;height:'+k+'px"></span>'}
+function readPhoto(file){if(!file||!/^image\//.test(file.type)){toast('Choose an image file');return}
+  const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const Z=240,c=document.createElement('canvas');c.width=c.height=Z;const m=Math.min(im.width,im.height);
+    c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Z,Z);S.photo=c.toDataURL('image/jpeg',0.85);S.pic='photo';save();render();toast('Photo added')};
+    im.onerror=()=>toast('That image could not be read');im.src=fr.result};fr.readAsDataURL(file)}
+function CV(d,z){z=z||24;const r={r:0,d:90,l:180,u:270}[d];return '<svg class="gl cv" width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(r?' style="transform:rotate('+r+'deg)"':'')+'><path d="M9 5L16 12L9 19"/></svg>'}
 const GROWQ=['What is one small thing you\'d like to try tomorrow? Picture it in three details.'];
 const SPARKS=['What was a small moment today that made you smile? Describe it in three details.','What did your body ask for today, and did you listen?','Name one thing you did slowly today. How did it feel?','Who made your day a little lighter? What did they do?','What would you like to carry into tomorrow, and what can you leave here?'];
 const FLOWQ={Structured:'Plenty of structure today. Where did it help you, and where did it hold you back?',Fluid:'Less structure, more flow. How did this impact your energy?',Dynamic:'A lot of movement today. What gave you energy, and what drained it?',Restorative:'A softer day. What did rest give back to you?'};
@@ -460,18 +482,18 @@ function ritualCard(r,k,opts={}){
 const SCREENS={
 splash(){return '<div class="splash" data-act="go" data-v="ob1">'+sbar(true)+'<h1>Rituale</h1><img src="'+IMG.logo+'" alt=""><p>Build habits with intention, not pressure.</p><small>Tap to begin</small></div>'},
 ob1(){const set=STARTERS[S.obSet];
-  return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="splash" aria-label="Back"><i class="ph ph-caret-left"></i></button>'+dashes(0)+'</div>'+
+  return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="splash" aria-label="Back">'+CV('l')+'</button>'+dashes(0)+'</div>'+
   '<h1 class="h2 ob-title">Choose your<br>first ritual</h1><p class="body" style="margin:0">Start with one. A single daily practice holds more power than five untouched ones. You can always add more when it feels right.</p>'+
   '<div style="display:flex;justify-content:flex-end;margin:8px 0 0"><button class="tact" data-act="shuffle"><i class="ph ph-arrows-clockwise"></i>More ideas</button></div>'+
   '<div class="list">'+set.map((r,i)=>'<button class="rc opt'+(S.obPick===i?' on':'')+'" style="--cat:var(--'+r.cat+')" data-act="obpick" data-v="'+i+'"><div class="row"><div class="tx"><div class="t">'+esc(r.name)+'</div><div class="d">'+esc(r.note)+'</div></div><span class="radio"><i class="ph-bold ph-check"></i></span></div><div class="tags"><span class="chip" style="--cat:var(--'+r.cat+')">'+r.cat+'</span></div></button>').join('')+'</div>'+
   '<div class="foot"><button class="btn" data-act="go" data-v="ob2">Next</button></div></div>'},
 ob2(){const t=S.remind.t;const [h]=t.split(':').map(Number);
-  return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="ob1" aria-label="Back"><i class="ph ph-caret-left"></i></button>'+dashes(1)+'</div>'+
+  return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="ob1" aria-label="Back">'+CV('l')+'</button>'+dashes(1)+'</div>'+
   '<h1 class="h2 ob-title">When should I<br>remind you?</h1><p class="body" style="margin:0">Pick a time that feels like yours. Early morning, before the day asks anything. Or evening, when the day finally lets go.</p>'+
   '<div style="opacity:'+(S.remind.none?.35:1)+';pointer-events:'+(S.remind.none?'none':'auto')+'">'+wheel('ob',t)+'<div class="ampm"><button class="'+(h<12?'on':'')+'" data-act="ampm" data-v="AM" data-w="ob">AM</button><button class="'+(h>=12?'on':'')+'" data-act="ampm" data-v="PM" data-w="ob">PM</button></div></div>'+
   '<button class="noremind" data-act="noremind" style="width:100%">I don\'t need a reminder <span class="circ'+(S.remind.none?' on':'')+'"></span></button>'+
   '<div class="foot" style="margin-top:40px"><button class="btn" data-act="go" data-v="ob3">Next</button></div></div>'},
-ob3(){return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="ob2" aria-label="Back"><i class="ph ph-caret-left"></i></button>'+dashes(2)+'</div>'+
+ob3(){return '<div class="screen nonav fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="ob2" aria-label="Back">'+CV('l')+'</button>'+dashes(2)+'</div>'+
   '<h1 class="h2 ob-title">Select your<br>plant to grow</h1><p class="body" style="margin:0">Every ritual needs a seed. Choose the one you want to watch grow.</p>'+
   '<div class="plants">'+IMG.f.map((src,i)=>'<button class="'+(S.plant===i?'on':'')+'" data-act="plant" data-v="'+i+'" aria-label="'+PLANTS[i]+'"><img src="'+src+'" alt=""><span>'+PLANTS[i]+'</span></button>').join('')+'</div>'+
   '<div class="foot" style="margin-top:32px"><button class="btn" data-act="finishOb">Start Your Rituale</button></div></div>'},
@@ -589,9 +611,9 @@ timer(){const T=S.timer,run=ui.tEnd&&!ui.tPaused,rem=timeLeft();
   '</div><div class="tstats"><div class="card"><div class="cap">Total time</div><div class="n">'+Math.round(T.total)+' <small>min</small></div></div><div class="card"><div class="cap">This week</div><div class="n">'+thisWeek+' / 7 <small>times</small></div></div></div></div></div>'+nav('timer')},
 
 settings(){const sub=ui.settingsSub;if(sub)return SUB[sub]();
-  const row=(act,ic,t,s,extra='',cls='')=>'<button class="srow" data-act="'+act+'"><span class="ic '+cls+'"><i class="ph ph-'+ic+'"></i></span><span class="tx"><b>'+t+'</b><span>'+s+'</span></span>'+extra+'<i class="ph ph-caret-right"></i></button>';
+  const row=(act,ic,t,s,extra='',cls='')=>'<button class="srow" data-act="'+act+'"><span class="ic '+cls+'"><i class="ph ph-'+ic+'"></i></span><span class="tx"><b>'+t+'</b><span>'+s+'</span></span>'+extra+''+CV('r')+'</button>';
   return '<div class="screen fade">'+sbar()+'<div class="topbar"><button class="icon-btn" data-act="go" data-v="home" aria-label="Close"><svg class="gl" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0.75 0.75L11.25 11.25M11.25 0.75L0.75 11.25"/></svg></button></div>'+
-  '<button class="srow" data-act="sub" data-v="profile" style="padding:12px 12px"><span class="ic avatar"><img src="'+IMG.logo+'" alt=""></span><span class="tx"><b style="font-size:calc(18px*var(--fs))">'+esc(S.name)+'</b><span style="font-size:calc(14px*var(--fs))">Edit Profile &amp; Account</span></span><i class="ph ph-caret-right"></i></button>'+
+  '<button class="srow" data-act="sub" data-v="profile" style="padding:12px 12px">'+avatar(60)+'<span class="tx"><b style="font-size:calc(18px*var(--fs))">'+esc(S.name)+'</b><span style="font-size:calc(14px*var(--fs))">Edit Profile &amp; Account</span></span>'+CV('r')+'</button>'+
   '<div class="cap slabel">Account</div>'+row('sub" data-v="notif','bell','Notification','Reminders &amp; Alerts')+row('sub" data-v="appearance','moon','Appearance','Dark Mode, Font Size')+
   '<div class="cap slabel">Your content</div>'+row('sub" data-v="archive','archive-box','Archive','Past Journals &amp; Rituals')+
   '<div class="cap slabel">App experience</div>'+row('sub" data-v="pro','clover','Rituale Pro',S.pro?'Active, thank you':'Unlock All Features','<span class="badge" style="background:#DDD6C4;color:#1A1A1A">Pro</span>','pro')+
@@ -600,30 +622,33 @@ settings(){const sub=ui.settingsSub;if(sub)return SUB[sub]();
 };
 
 const SUB={
-profile(){return subHead('Profile')+'<div style="text-align:center;margin:12px 0 8px"><span class="srow" style="display:inline-grid;width:auto;box-shadow:none;background:none;padding:0"><span class="ic avatar" style="width:88px!important;height:88px!important"><img src="'+IMG.logo+'" alt="" style="width:60px;height:60px"></span></span></div>'+
+profile(){return subHead('Profile')+'<div style="display:flex;justify-content:center;margin:8px 0 0">'+avatar(88)+'</div>'+
   '<label class="field"><span class="cap">Name</span><input value="'+esc(S.name)+'" data-in="pname" autocomplete="off"></label>'+
-  '<label class="field"><span class="cap">Your intention</span><textarea rows="3" data-in="pwhy">'+esc(S.why)+'</textarea></label>'+
-  '<label class="field"><span class="cap">Plant</span></label><div class="plants" style="grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px">'+IMG.f.map((s,i)=>'<button style="width:auto;height:auto;aspect-ratio:1" class="'+(S.plant===i?'on':'')+'" data-act="plant2" data-v="'+i+'" aria-label="'+PLANTS[i]+'"><img src="'+s+'" alt=""></button>').join('')+'</div>'+
-  '<button class="btn" style="margin-top:28px" data-act="saveProfile">Save</button></div>'+nav('')},
+  '<label class="field"><span class="cap">Your intention</span><input value="'+esc(S.why)+'" data-in="pwhy" autocomplete="off"></label>'+
+  '<div class="field"><span class="cap" style="color:var(--ink)">Profile image</span><div class="pics">'+
+  (S.photo?'<button class="photo'+(S.pic==='photo'?' on':'')+'" data-act="pickPhoto" aria-label="'+(S.pic==='photo'?'Change your photo':'Use your photo')+'" aria-pressed="'+(S.pic==='photo')+'"><img src="'+S.photo+'" alt=""></button>':'<button class="cam" data-act="pickPhoto" aria-label="Choose a photo">'+CAM+'</button>')+
+  PIC.map((p,i)=>'<button class="'+(S.pic===i||(S.pic==null&&i===0)?'on':'')+'" data-act="pic" data-v="'+i+'" aria-label="Plant drawing '+(i+1)+'" aria-pressed="'+(S.pic===i||(S.pic==null&&i===0))+'"><span class="ico" style="--m:url(assets/pat_'+p+'.svg)"></span></button>').join('')+
+  '</div><input type="file" id="photoIn" accept="image/*" hidden></div>'+
+  '<button class="btn" style="margin-top:32px" data-act="saveProfile">Save</button></div>'+nav('')},
 notif(){const N=S.notif;const r=(k,t,s)=>'<div class="srow" style="cursor:default"><span class="tx"><b>'+t+'</b><span>'+s+'</span></span><button class="tg'+(N[k]?' on':'')+'" data-act="ntoggle" data-v="'+k+'" aria-label="'+t+'"></button></div>';
   return subHead('Notification')+'<div class="cap slabel">Reminders</div>'+r('rituals','Ritual reminders','A gentle note at each ritual time')+
-  '<button class="srow" data-act="sheet" data-v="ntime"><span class="tx"><b>Daily check in</b><span>Your main reminder time</span></span><span class="h4">'+fmt12(N.time)+'</span><i class="ph ph-caret-right"></i></button>'+
+  '<button class="srow" data-act="sheet" data-v="ntime"><span class="tx"><b>Daily check in</b><span>Your main reminder time</span></span><span class="h4">'+fmt12(N.time)+'</span>'+CV('r')+'</button>'+
   '<div class="cap slabel">Alerts</div>'+r('nudge','Gentle nudge','If a ritual is still open in the evening')+r('journal','Evening journal','A prompt to write before bed')+r('weekly','Weekly insights','Your week in rituals, every Sunday')+
   '</div>'+nav('')},
 appearance(){return subHead('Appearance')+'<div class="srow" style="cursor:default"><span class="ic"><i class="ph ph-moon"></i></span><span class="tx"><b>Dark mode</b><span>Easier on the eyes at night</span></span><button class="tg'+(S.dark?' on':'')+'" data-act="dark" aria-label="Dark mode"></button></div>'+
   '<div class="cap slabel">Font size</div><div class="card"><div class="seg" style="margin:0;display:flex">'+[[.92,'Small'],[1,'Default'],[1.12,'Large']].map(([v,l])=>'<button style="flex:1;width:auto" class="'+(S.fs==v?'on':'')+'" data-act="fs" data-v="'+v+'">'+l+'</button>').join('')+'</div>'+
   '<p class="body" style="margin:16px 0 0">Build habits with intention, not pressure.</p><p class="h4" style="margin-top:6px">Preview text</p></div></div>'+nav('')},
 archive(){const ks=Object.keys(S.journal).filter(k=>k<=TODAY()&&(S.journal[k].spark||S.journal[k].free||S.journal[k].mood!=null)).sort().reverse().slice(0,30);
-  return subHead('Archive')+'<div class="cap slabel">Past journals</div>'+(ks.length?ks.map(k=>{const j=S.journal[k],d=parse(k);return '<button class="srow arch" data-act="openJournal" data-v="'+k+'">'+(j.mood!=null?'<span class="face m'+j.mood+'">'+MOODS[j.mood][1]+'</span>':'<span class="face" style="background:var(--c200)"></span>')+'<span class="tx"><b>'+WDL[d.getDay()]+', '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+(j.flow?' · '+j.flow:'')+'</b><span>'+esc((j.spark||j.free||'No written entry').slice(0,80))+'</span></span><i class="ph ph-caret-right"></i></button>'}).join(''):'<p class="body muted">No entries yet.</p>')+
+  return subHead('Archive')+'<div class="cap slabel">Past journals</div>'+(ks.length?ks.map(k=>{const j=S.journal[k],d=parse(k);return '<button class="srow arch" data-act="openJournal" data-v="'+k+'">'+(j.mood!=null?'<span class="face m'+j.mood+'">'+MOODS[j.mood][1]+'</span>':'<span class="face" style="background:var(--c200)"></span>')+'<span class="tx"><b>'+WDL[d.getDay()]+', '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+(j.flow?' · '+j.flow:'')+'</b><span>'+esc((j.spark||j.free||'No written entry').slice(0,80))+'</span></span>'+CV('r')+'</button>'}).join(''):'<p class="body muted">No entries yet.</p>')+
   '<div class="cap slabel">Archived rituals</div>'+(S.archived.length?S.archived.map(r=>'<div class="srow" style="cursor:default"><span class="tx"><b>'+esc(r.name)+'</b><span>'+r.cat.toUpperCase()+' · '+fmt12(r.time)+'</span></span><button class="pill" data-act="restore" data-v="'+r.id+'">Restore</button></div>').join(''):'<p class="body muted">Rituals you delete will rest here.</p>')+'</div>'+nav('')},
-pro(){const pl=ui.plan||'y';return '<div class="screen nonav fade" data-s="pro">'+sbar(true)+'<div class="prohero">'+pattern('green')+'<button class="icon-btn x" data-act="sub" data-v="" aria-label="Back"><i class="ph ph-caret-left"></i></button><h1>Rituale Pro</h1><p>Grow a whole garden. Go deeper with every ritual.</p><span class="pbadge">Membership</span></div>'+
+pro(){const pl=ui.plan||'y';return '<div class="screen nonav fade" data-s="pro">'+sbar(true)+'<div class="prohero">'+pattern('green')+'<button class="icon-btn x" data-act="sub" data-v="" aria-label="Back">'+CV('l')+'</button><h1>Rituale Pro</h1><p>Grow a whole garden. Go deeper with every ritual.</p><span class="pbadge">Membership</span></div>'+
   '<div class="feats">'+[['plant','Unlimited rituals and a plant collection','Grow every flower, not just one.'],['sparkle','AI achievement levels','Levels that adapt as you get stronger.'],['chart-bar','Full insights history','Every month, every mood, side by side.'],['notebook','Journal export and prompts','Over 200 daily sparks.'],['palette','Seasonal themes','Spring, summer, autumn and winter palettes.']].map(([i,t,s])=>'<div class="feat"><span class="tile"><i class="ph-light ph-'+i+'"></i></span><div><div class="ft">'+t+'</div><div class="fs">'+s+'</div></div></div>').join('')+'</div>'+
   '<div class="plans" role="radiogroup" aria-label="Plan">'+[['m','Monthly','$4.99 / month'],['y','Yearly','$34.99 / year, save 40%']].map(([v,t,p])=>'<button class="'+(pl===v?'on':'')+'" role="radio" aria-checked="'+(pl===v)+'" data-act="plan" data-v="'+v+'"><span class="rd"></span><span><span class="pn">'+t+'</span><span class="pp">'+p+'</span></span></button>').join('')+'</div>'+
   '<button class="btn prob" data-act="goPro">'+(S.pro?'Pro is active':'Start 7 day free trial')+'</button><p class="pnote">Cancel anytime.</p></div>'}
 };
 const BP=[["streak",-30,10,170,-18],["achievement",250,-20,150,14],["encouragement",140,180,140,8],["completion",-20,330,160,22],["profileHolder",240,300,170,-12],["streak",120,470,150,30],["achievement",-40,600,150,-25],["encouragement",260,560,160,10],["completion",150,700,140,-8]];
 function pattern(tone){const g=tone==='green';return '<div class="tpat'+(g?' green':'')+'" aria-hidden="true">'+(g?[-60]:[0,742]).map(off=>BP.map(([f,x,y,w,r],i)=>'<span class="bpw" style="left:'+(x/3.9).toFixed(2)+'%;top:'+(y+off)+'px;width:'+w+'px;height:'+w+'px;transform:rotate('+(-r)+'deg)"><span class="bp" style="--m:url(assets/pat_'+f+'.svg);--a:'+Math.max(4,10-w/40).toFixed(2)+'deg;--d:'+(4.5+(i*53%7)*0.5)+'s;--dl:-'+(i*1.3+Math.max(0,off)/250).toFixed(1)+'s"></span></span>').join('')).join('')+'</div>'}
-function subHead(t){return '<div class="screen fade">'+sbar()+'<div class="topbar"><div style="display:flex;align-items:center;gap:20px"><button class="icon-btn" data-act="sub" data-v="" aria-label="Back"><i class="ph ph-caret-left"></i></button><span class="h4" style="font-size:calc(22px*var(--fs))">'+t+'</span></div></div>'}
+function subHead(t){return '<div class="screen fade">'+sbar()+'<div class="topbar"><div style="display:flex;align-items:center;gap:20px"><button class="icon-btn" data-act="sub" data-v="" aria-label="Back">'+CV('l')+'</button><span class="h4" style="font-size:calc(22px*var(--fs))">'+t+'</span></div></div>'}
 function dashes(i){return '<div class="dashes">'+[0,1,2].map(j=>'<span class="'+(j===i?'on':'')+'"></span>').join('')+'</div>'}
 function heatCell(k,n){const f=k>TODAY();const r=dayRate(k);const c=f?'fut':r===0?'h0':r<.34?'h1':r<.67?'h2c':r<.99?'h3c':'h4c';return '<span class="'+c+(k===TODAY()?' td':'')+'">'+n+'</span>'}
 function streaks(){let cur=0,best=0,run=0;const s=S.sampleFrom?parse(S.sampleFrom):addD(new Date(),-60);for(let d=new Date(s);key(d)<=TODAY();d=addD(d,1)){const any=dayRits(d).some(r=>isDone(key(d),r));if(any){run++;best=Math.max(best,run)}else if(key(d)!==TODAY())run=0}cur=run;return {cur,best}}
@@ -662,9 +687,9 @@ function jdateSheet(){const wd=WD.map(w=>'<div class="wd">'+w+'</div>').join('')
     lbl='<span class="per">'+MONTHS[m-1]+' '+y+'</span>';atEnd=y>now.getFullYear()||(y===now.getFullYear()&&m-1>=now.getMonth());
     days=[...Array(f.getDay())].map(()=>null).concat([...Array(n)].map((_,i)=>new Date(y,m-1,i+1)));while(days.length%7)days.push(null)}
   else{const st=parse(ui.jrange||jrangeFor(ui.jdate||TODAY())),en=addD(st,13);
-    lbl='<button class="per" data-act="jmonthOpen" aria-label="Pick from a month"><i class="ph ph-calendar-blank"></i>'+SH(st)+' '+st.getDate()+' to '+(en.getMonth()!==st.getMonth()?SH(en)+' ':'')+en.getDate()+'<i class="ph ph-caret-down"></i></button>';
+    lbl='<button class="per" data-act="jmonthOpen" aria-label="Pick from a month"><i class="ph ph-calendar-blank"></i>'+SH(st)+' '+st.getDate()+' to '+(en.getMonth()!==st.getMonth()?SH(en)+' ':'')+en.getDate()+''+CV('d',16)+'</button>';
     atEnd=key(st)>=JLAST();days=[...Array(14)].map((_,i)=>addD(st,i))}
-  return '<div class="h4">Pick a day</div><div class="dnav">'+lbl+'<div class="arr"><button data-act="jnav" data-v="-1" aria-label="Previous'+(ui.jmonth?' month':' two weeks')+'"><i class="ph ph-caret-left"></i></button><button data-act="jnav" data-v="1"'+(atEnd?' disabled':'')+' aria-label="Next'+(ui.jmonth?' month':' two weeks')+'"><i class="ph ph-caret-right"></i></button></div></div>'+
+  return '<div class="h4">Pick a day</div><div class="dnav">'+lbl+'<div class="arr"><button data-act="jnav" data-v="-1" aria-label="Previous'+(ui.jmonth?' month':' two weeks')+'">'+CV('l',20)+'</button><button data-act="jnav" data-v="1"'+(atEnd?' disabled':'')+' aria-label="Next'+(ui.jmonth?' month':' two weeks')+'">'+CV('r')+'</button></div></div>'+
   '<div class="dgrid" data-swipe="jnav">'+wd+days.map(dcell).join('')+'</div>'}
 function sheetHTML(){const sh=ui.sheet;if(!sh)return '';
   if(sh==='confirm')return '<div class="scrim" data-act="close"></div><div class="dialog" role="dialog"><div class="h4">'+ui.confirm.t+'</div><p class="body muted" style="margin:8px 0 0">'+ui.confirm.s+'</p><div class="row2"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="confirmYes">'+ui.confirm.b+'</button></div></div>';
@@ -678,7 +703,7 @@ function sheetHTML(){const sh=ui.sheet;if(!sh)return '';
   else if(sh==='note')h='<div class="h4">Note<button data-act="close">Done</button></div><textarea class="ta" rows="4" data-in="mnote" placeholder="Why does this ritual matter to you?">'+esc(tgt.note)+'</textarea>';
   else if(sh==='levels'){const name=(ui.screen==='manage'?tgt.name:ui.draft.name)||'this ritual';const lv=ui.lvEdit;
     h='<div class="h4">Achievement Levels<button data-act="saveLevels">Done</button></div><div class="ai cap"><i class="ph ph-sparkle" style="font-size:16px"></i>AI suggested for “'+esc(name)+'”</div><p class="body" style="margin:0 0 4px">Not every day looks the same. Add levels to track how much you actually did.</p>'+
-    lv.map((l,i)=>'<div class="lrow"><label class="lv"><span class="cap" style="color:var(--mi-'+['rough','okay','great','amazing'][Math.min(i,3)]+')">Level '+(i+1)+'</span><input value="'+esc(l)+'" data-in="lv" data-i="'+i+'" aria-label="Level '+(i+1)+'"></label><button class="icon-btn" style="margin:-10px -10px -10px 0;font-size:20px" data-act="lvdel" data-v="'+i+'" aria-label="Remove level"><i class="ph ph-x"></i></button></div>').join('')+
+    lv.map((l,i)=>'<div class="lrow"><label class="lv"><span class="cap" style="color:var(--mi-'+['rough','okay','great','amazing'][Math.min(i,3)]+')">Level '+(i+1)+'</span><input value="'+esc(l)+'" data-in="lv" data-i="'+i+'" aria-label="Level '+(i+1)+'"></label><button class="icon-btn" style="margin:-10px -10px -10px 0;font-size:20px" data-act="lvdel" data-v="'+i+'" aria-label="Remove level"><svg class="gl" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0.75 0.75L11.25 11.25M11.25 0.75L0.75 11.25"/></svg></button></div>').join('')+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><button class="body" data-act="lvadd">+ Add your own</button><button class="tact" data-act="lvre"><i class="ph ph-arrows-clockwise"></i>More ideas</button></div>'}
   else if(sh==='jdate')h=jdateSheet();
   return '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog"><button class="handle" data-act="close" aria-label="Close"></button>'+h+'</div>'}
@@ -766,6 +791,8 @@ sub(el){ui.settingsSub=el.dataset.v||null;ui.screen='settings';render()},
 ntoggle(el){const k=el.dataset.v;S.notif[k]=!S.notif[k];save();render()},
 dark(){S.dark=!S.dark;save();render()},
 fs(el){S.fs=+el.dataset.v;save();render()},
+pic(el){S.pic=+el.dataset.v;save();render()},
+pickPhoto(){if(S.photo&&S.pic!=='photo'){S.pic='photo';save();render();return}const f=document.getElementById('photoIn');if(f){f.value='';f.click()}},
 saveProfile(){save();ui.settingsSub=null;render();toast('Profile saved')},
 restore(el){const i=S.archived.findIndex(r=>r.id===el.dataset.v);S.rituals.push(S.archived[i]);S.archived.splice(i,1);save();render();toast('Restored to your rituals',IMG.sp)},
 plan(el){ui.plan=el.dataset.v;render()},
@@ -776,6 +803,7 @@ function guessCat(n){return /walk|run|stretch|yoga|gym|move/i.test(n)?'body':/wa
 document.addEventListener('click',e=>{if(Date.now()-swallow<350)return;const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=A[el.dataset.act];if(f){e.preventDefault();f(el,e)}});
 let swX=null,swallow=0;document.addEventListener('pointerdown',e=>{swX=e.target.closest&&e.target.closest('[data-swipe]')?e.clientX:null});document.addEventListener('pointerup',e=>{if(swX==null)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)>40){const g=document.querySelector('[data-swipe]');if(g){A[g.dataset.swipe]({dataset:{v:dx<0?'1':'-1'}});swallow=Date.now()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='nname'){e.preventDefault();A.addRitual()}else if(e.target.matches('[role=button][data-act]')){e.target.click()}}if(e.key==='Escape'&&ui.sheet){A.close()}});
+document.addEventListener('change',e=>{if(e.target.id==='photoIn')readPhoto(e.target.files&&e.target.files[0])});
 document.addEventListener('input',e=>{const el=e.target,k=el.dataset.in;if(!k)return;const v=el.value;
   if(k==='dname'){ui.draft.name=v;const b=document.querySelector('.plus');if(b)b.disabled=!v.trim()}
   else if(k==='dnoteText')ui.draft.note=v;
