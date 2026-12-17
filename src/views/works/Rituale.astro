@@ -52,7 +52,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
               <span>{b.label}</span>
               <span class="tr-num">{b.num}</span>
             </div>
-            {b.heading && <p class="th-item__title ri-heading" data-reveal>{b.heading}</p>}
+            {b.heading && <p class="th-item__title ri-heading" data-reveal>{tr(b.heading, lang)}</p>}
             {paras(b.body).map((p) => <p class="tr-body ri-para" data-words>{p}</p>)}
             {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
           </div>
