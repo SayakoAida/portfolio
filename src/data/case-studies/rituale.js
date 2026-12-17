@@ -128,8 +128,8 @@ export default {
         "title": "Micro interactions",
         "num": "03",
         "body": {
-          "en": "Each state gives clear feedback. The pressed state shrinks by 5% to feel like a physical press.",
-          "ja": "どの状態でも、はっきりとした反応を返します。押したときは5%小さくなり、実際にボタンを押したような感触を出しています。"
+          "en": "Each state gives clear feedback. Hover lightens the button and pressed deepens it, so the change shows at a glance.",
+          "ja": "どの状態でも、はっきりとした反応を返します。ホバーで色が明るくなり、押すと深い色になるので、変化がひと目で分かります。"
         },
         "image": "/images/rituale/04-buttons.webp"
       },
@@ -137,8 +137,8 @@ export default {
         "title": "Colour",
         "num": "04",
         "body": {
-          "en": "The same hue maps to related roles, like fillSelected and lineSelected, so active states feel unified. They stay separate semantic tokens, so any one can change later without affecting the rest.",
-          "ja": "fillSelected と lineSelected のように、関連する役割には同じ色相を割り当て、選択中の状態に統一感を持たせました。それぞれは別の意味のトークンとして分けてあるので、あとからひとつだけ変えても、ほかには影響しません。"
+          "en": "Each colour is named by its role, like textPrimary or strokeStrong, and checked against the contrast it needs: 4.5:1 for text, 3:1 for borders and icons. Decorative lines and fills are exempt.",
+          "ja": "色は textPrimary や strokeStrong のように役割で名前をつけ、必要なコントラストを確認しています。文字は4.5:1、枠線やアイコンは3:1です。装飾の線や塗りは対象外です。"
         },
         "image": "/images/rituale/05-colour.webp"
       },
@@ -155,8 +155,8 @@ export default {
         "title": "Foundations",
         "num": "06",
         "body": {
-          "en": "Spacing, elevation, and border radius all follow a 4px scale, so layout stays predictable.",
-          "ja": "余白、重なりの高さ、角の丸みは、すべて4pxの単位にそろえ、レイアウトを予測しやすくしました。"
+          "en": "Spacing and border radius follow a 4px scale, so layout stays predictable. Shadows appear in only three places: text fields, the Reflect and Grow knob, and the toggle switch knob.",
+          "ja": "余白と角の丸みは4pxの単位にそろえ、レイアウトを予測しやすくしました。影は入力欄、Reflect と Grow のつまみ、切り替えスイッチのつまみの3か所だけに使っています。"
         },
         "image": "/images/rituale/07-foundations.webp"
       }
