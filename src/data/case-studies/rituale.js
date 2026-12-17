@@ -40,7 +40,7 @@ export default {
           "type": ["Personal Project"],
           "year": "2026 (3 weeks)",
           "location": "Toronto, Canada",
-          "contribution": ["Concept", "Design System", "UI Design"],
+          "contribution": ["Concept", "Design System", "UI Design", "Prototyping", "Accessibility"],
           "team": ["Solo designer"],
           "tools": ["Figma", "Claude", "Gemini"]
         }
