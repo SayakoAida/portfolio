@@ -26,6 +26,7 @@ const list = (v) => [].concat(tr(v, lang) ?? []);
   .credits__head { display: flex; flex-direction: column; }
   /* 作品名と種類のあいだは少しだけあける */
   .credits__title { margin-bottom: 4px; }
-  .credits__lines { display: flex; flex-direction: column; gap: 4px; }
-  .credits__line { line-height: 1.5; }
+  .credits__lines { display: flex; flex-direction: column; gap: 2px; }
+  .credits__line { line-height: 18px; }
+  .credits__line span { line-height: inherit; }
 </style>
