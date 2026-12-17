@@ -322,10 +322,8 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .tr-intro__wordmark { font-size: clamp(20px, 1.77vw, 34px); line-height: 1.15; color: #111; }
   .tr-intro__wordmark .is-sub { color: var(--grey); }
   .tr-intro__blocks { width: min(1520px, 100% - clamp(var(--pad), 10.4vw, 200px) * 2); margin: clamp(80px, 11.1vw, 214px) auto 0; }
-  .tr-intro__block { width: 36.85%; }
-  .tr-intro__block + .tr-intro__block { margin-top: 60px; }
-  .tr-intro__block.is-1 { margin-left: 31.58%; }
-  .tr-intro__block.is-2 { margin-left: 63.15%; }
+  .tr-intro__blocks { display: flex; justify-content: space-between; align-items: flex-start; gap: 6%; }
+  .tr-intro__block { flex: 1 1 0; min-width: 0; }
   .tr-intro__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--grey); margin-bottom: 14px; }
   .tr-intro__meta { margin-top: 1.6em; }
 
@@ -425,9 +423,8 @@ const { principles, system, components, concept, prototype, reflection } = data;
   @media (max-width: 1100px) {
     .ri-try { grid-template-columns: 1fr 340px; column-gap: 6%; }
     .ri-phone { width: 340px; }
-    .tr-intro__block { width: 70%; }
-    .tr-intro__block.is-1 { margin-left: 15%; }
-    .tr-intro__block.is-2 { margin-left: 30%; }
+    .tr-intro__blocks { flex-direction: column; gap: 60px; }
+    .tr-intro__block { flex: none; width: 100%; }
   }
 
   /* ---------- スマホ ---------- */
@@ -435,8 +432,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
     .tr-body { font-size: 15px; }
     .tr :global(.dbr) { display: none; }
     .tr-intro__brand { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
-    .tr-intro__block, .tr-intro__block.is-1, .tr-intro__block.is-2 { width: 100%; margin-left: 0; }
-    .tr-intro__block + .tr-intro__block { margin-top: 48px; }
+    .tr-intro__blocks { gap: 48px; }
     .tr-issues__group { grid-template-columns: 1fr; row-gap: 20px; padding: 36px 0; }
     .tr-issues__list li { grid-template-columns: 28px 1fr; }
     .tr-issues__text { font-size: 15px; }
