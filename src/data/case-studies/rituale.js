@@ -203,6 +203,38 @@ export default {
       },
       "image": "p92FEuRsrq8EDSiANDdNiP9Os.webp"
     },
+    "tryIt": {
+      "title": "Try the prototype",
+      "num": "08",
+      "text": {
+        "en": "The working prototype runs on the same tokens and components. Tap through it here, or open it on your phone.",
+        "ja": "動くプロトタイプも、同じトークンとコンポーネントでできています。ここでそのまま操作するか、スマートフォンで開いて試せます。"
+      },
+      "hints": [
+        {
+          "en": "Check off a ritual and watch the plant grow.",
+          "ja": "習慣にチェックを入れて、植物が育つのを見る。"
+        },
+        {
+          "en": "Set how much you did. A partial effort still counts.",
+          "ja": "どれだけできたかを選ぶ。少しだけでも記録に残ります。"
+        },
+        {
+          "en": "Write in the journal and switch between Reflect and Grow.",
+          "ja": "ジャーナルを書いて、Reflect と Grow を切り替える。"
+        },
+        {
+          "en": "Start the timer, or turn on dark mode in Settings.",
+          "ja": "タイマーを始める。設定からダークモードにもできます。"
+        }
+      ],
+      "note": {
+        "en": "Anything you enter stays in this browser only.",
+        "ja": "入力した内容は、このブラウザの中だけに残ります。"
+      },
+      "open": "Open the prototype",
+      "src": "/prototypes/rituale/"
+    },
     "link": {
       "label": "View Design System",
       "url": "https://www.figma.com/design/foDZov53yCOBUUeR9Iq3mO/Rituale?node-id=1-1854&p=f"
@@ -222,7 +254,7 @@ export default {
       "alt": "Rituale app screens"
     },
     "title": "Next Steps",
-    "num": "08",
+    "num": "09",
     "items": [
       {
         "title": {
