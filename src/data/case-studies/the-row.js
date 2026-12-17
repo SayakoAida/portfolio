@@ -57,7 +57,7 @@ export default {
           type: ["Personal Project"],
           year: "2026",
           location: "Toronto, Canada",
-          contribution: ["Heuristic Evaluation", "UI Design", "Accessibility"],
+          contribution: ["Heuristic Evaluation", "UI Design", "Prototyping", "Accessibility"],
           team: ["Solo designer"],
           tools: ["Figma", "Claude"],
         },
