@@ -36,8 +36,8 @@ export default {
         label: "Problem",
         num: "02",
         body: {
-          en: "I found the site while looking for a spa for a special occasion, and it was hard to navigate. Following the friction back from the booking screen, the real problem sat earlier than the booking itself: understanding and comparing the offerings, ticket pricing, or their locations was not easy.",
-          ja: "特別な日に利用するスパを探してThermea Spa Villageのサイトを訪れましたが、施設ごとの違いやサービス内容を把握しにくく、どこから情報を見ればよいのか迷いました。\n\n予約画面からサイト全体を見直していくと、問題は予約の操作性だけではないことがわかりました。サービスの内容や料金、施設の場所といった、予約を決める前に知りたい情報が整理されておらず、施設同士を比較することも簡単ではありませんでした。",
+          en: "I visited the Thermea Spa Village website while looking for a spa for a special occasion. It was hard to tell how the locations and services differed, and I wasn't sure where to start. Working backward from the booking screen, I realized the problem went beyond booking usability. The details people need before they commit, such as services, pricing, and location, were not clearly organized, and comparing locations was difficult.",
+          ja: "特別な日に利用するスパを探してThermea Spa Villageのサイトを訪れましたが、施設ごとの違いやサービス内容がつかみにくく、どこから見ればよいのか迷いました。サイト全体を見直すと、問題は予約の操作性だけではありませんでした。サービス内容、料金、場所など、予約前に知りたい情報が整理されておらず、施設同士の比較も難しい状態でした。",
         },
       },
       {
