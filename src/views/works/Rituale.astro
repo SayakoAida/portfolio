@@ -4,6 +4,7 @@
 // 文章を変えたいときは src/data/case-studies/rituale.js を編集します。
 // 画像はクリックすると大きく表示できます（評価の図や画面の比較は細かいため）。
 import Base from "../../layouts/Base.astro";
+import Credits from "../../components/case/Credits.astro";
 import Phrases from "../../components/case/Phrases.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import ZoomDialog from "../../components/case/ZoomDialog.astro";
@@ -55,7 +56,7 @@ const { principles, system, components, concept, prototype, reflection } = data;
             </div>
             {b.heading && <p class="th-item__title ri-heading" data-reveal>{tr(b.heading, lang)}</p>}
             {paras(b.body).map((p) => <p class="tr-body ri-para" data-words>{p}</p>)}
-            {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
+            {b.credits && <Credits title={data.title} credits={b.credits} lang={lang} />}
           </div>
         ))}
       </div>
@@ -326,7 +327,6 @@ const { principles, system, components, concept, prototype, reflection } = data;
   .tr-intro__blocks { display: flex; justify-content: space-between; align-items: flex-start; gap: 6%; }
   .tr-intro__block { flex: 1 1 0; min-width: 0; }
   .tr-intro__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--grey); margin-bottom: 14px; }
-  .tr-intro__meta { margin-top: 1.6em; }
 
   /* ---------- 白い紹介セクション ---------- */
   .tr-lead-sec { background: #f8f7f5; padding: clamp(90px, 9.4vw, 180px) var(--pad); text-align: center; display: flex; flex-direction: column; align-items: center; }

@@ -4,6 +4,7 @@
 // 文章を変えたいときは src/data/case-studies/thermea.js を編集します。
 // 画像はクリックすると大きく表示できます（評価の図や画面の比較は細かいため）。
 import Base from "../../layouts/Base.astro";
+import Credits from "../../components/case/Credits.astro";
 import Phrases from "../../components/case/Phrases.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import ZoomDialog from "../../components/case/ZoomDialog.astro";
@@ -57,7 +58,7 @@ const [evaluation, priority, overview, booking, reflection] = leads;
             </div>
             {b.heading && <p class="tr-intro__heading" data-reveal>{pick(b.heading)}</p>}
             <p class="tr-body" data-words>{pick(b.body)}</p>
-            {b.meta && <p class="tr-body tr-intro__meta" data-reveal>{pick(b.meta).map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>}
+            {b.credits && <Credits title={data.title} credits={b.credits} lang={lang} />}
           </div>
         ))}
       </div>
@@ -392,7 +393,6 @@ const [evaluation, priority, overview, booking, reflection] = leads;
   .tr-intro__block.is-1 { margin-left: 31.58%; }
   .tr-intro__block.is-2 { margin-left: 63.15%; }
   .tr-intro__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--grey); margin-bottom: 14px; }
-  .tr-intro__meta { margin-top: 1.6em; }
 
   /* ---------- 白い紹介セクション ---------- */
   .tr-lead-sec { background: #f8f7f5; padding: clamp(90px, 9.4vw, 180px) var(--pad); text-align: center; display: flex; flex-direction: column; align-items: center; }

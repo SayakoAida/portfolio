@@ -32,8 +32,13 @@ export default {
           en: "This is a website redesign concept for Thermea Spa Village, a spa brand with three locations across Canada. While looking for a spa myself, I found it hard to compare locations, which led me to focus on how information is presented before the booking screen. I added a new Global Overview page and restructured the site so visitors can move easily from choosing a location to booking.",
           ja: "カナダに3施設を展開するスパブランド、Thermea Spa Villageのサイト改善案です。自分でスパを探した際に施設の比較に苦労した経験から、予約画面の前段階にある情報の見せ方に着目しました。Global Overviewページを新設し、施設選びから予約まで迷わず進める構成に見直しています。",
         },
-        meta: {
-          en: ["Type: Personal Project", "Year: 2025 to 2026 (7 weeks)", "Location: Toronto, Canada", "Role: Heuristic Evaluation, Site Mapping, Prototyping", "Team: Solo designer", "Tools: Claude, Gemini"],
+        credits: {
+          type: ["Personal Project"],
+          year: "2025 to 2026 (7 weeks)",
+          location: "Toronto, Canada",
+          contribution: ["Heuristic Evaluation", "Site Mapping", "Prototyping"],
+          team: ["Solo designer"],
+          tools: ["Claude", "Gemini"],
         },
       },
       {

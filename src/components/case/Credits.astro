@@ -1,0 +1,43 @@
+---
+// UXケーススタディの概要にある作品情報。
+// グラフィックのケーススタディ（Info.astro）の作品情報と同じ文字の大きさ、色、間隔で、3列に並べます。
+// 1列目：作品名、種類、年と場所。2列目：Contribution。3列目：Team と Tools。
+import { useTranslations, tr } from "../../i18n/ui.js";
+const { title, credits, lang } = Astro.props;
+const t = useTranslations(lang);
+const list = (v) => [].concat(tr(v, lang) ?? []);
+---
+<div class="credits" data-reveal>
+  <div class="credits__col">
+    <div>
+      <p class="body-bold credits__title">{title}</p>
+      {list(credits.type).map((l) => <p class="body-small">{l}</p>)}
+    </div>
+    <div class="credits__small">
+      <p class="body-small">{tr(credits.year, lang)}</p>
+      <p class="body-small">{tr(credits.location, lang)}</p>
+    </div>
+  </div>
+  <div class="credits__col">
+    <p class="body-bold">{t("case.contribution")}</p>
+    <div class="body-small">{list(credits.contribution).map((l) => <p>{l}</p>)}</div>
+  </div>
+  <div class="credits__col">
+    <p class="body-bold">{t("case.team")}</p>
+    <div class="body-small">{list(credits.team).map((l) => <p>{l}</p>)}</div>
+    {credits.tools && <p class="body-bold credits__sub">{t("case.tools")}</p>}
+    {credits.tools && <div class="body-small">{list(credits.tools).map((l) => <p>{l}</p>)}</div>}
+  </div>
+</div>
+<style>
+  /* 項目は途中で改行しない。入りきらないときは列ごと次の行へ回す */
+  /* 概要の文章の幅より少し広くても3列のまま並ぶよう、概要エリア全体の幅（最大670px）まで広げてよいことにする */
+  .credits { display: flex; flex-wrap: wrap; gap: 24px 40px; margin-top: 48px; width: max-content; max-width: min(670px, 100vw - 2 * clamp(var(--pad), 10.4vw, 200px)); }
+  .credits__col { display: flex; flex-direction: column; gap: 10px; white-space: nowrap; }
+  .credits__col:first-child { gap: 20px; }
+  /* 作品名と種類のあいだを1行あける */
+  .credits__title { margin-bottom: 1.3em; }
+  .credits__small { display: flex; flex-direction: column; }
+  /* Tools の見出しは、Team の項目から1行あける */
+  .credits__sub { margin-top: 1.3em; }
+</style>
