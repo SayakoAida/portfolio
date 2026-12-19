@@ -6,8 +6,8 @@ export default {
   "slug": "rituale",
   "path": "/works/rituale-concept",
   "title": "Rituale",
-  "hero": "IuzpYpKwX8Uh6Zdz4KRh7GS3mqk.webp",
-  "heroMobile": "O3TLV0FgdWX152whmwYNqkfjyUI.webp",
+  "hero": "/images/rituale/hero.webp",
+  "heroMobile": "/images/rituale/hero-mobile.webp",
   "heroText": {
     "left": [
       "SELF-INITIATED PROJECT",
