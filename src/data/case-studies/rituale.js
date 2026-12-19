@@ -211,7 +211,7 @@ export default {
       "num": "07",
       "text": {
         "en": "From onboarding to the daily home screen, timer, journal, and adding a habit, every screen is built on the same foundation.",
-        "ja": "オンボーディングから毎日のホーム画面、タイマー、ジャーナル、習慣の追加まで、すべての画面が同じ土台の上に成り立っています。"
+        "ja": "オンボーディングから、日々のホーム画面、タイマー、ジャーナル、習慣の追加まで、すべての画面で共通のデザインシステムを採用しています。"
       },
       "image": "/images/rituale/10-flow.webp"
     },
