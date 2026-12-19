@@ -220,7 +220,7 @@ export default {
       "num": "08",
       "text": {
         "en": "Every screen and state in the prototype, in light and dark. From onboarding to settings, sheets, and dialogs, they share the same tokens and components.",
-        "ja": "プロトタイプのすべての画面と状態を、ライトとダークで並べました。オンボーディングから設定、シート、ダイアログまで、同じトークンとコンポーネントでそろえています。"
+        "ja": "プロトタイプの全画面と各状態を、ライトモードとダークモードで並べています。オンボーディングから設定画面、シート、ダイアログまで、共通のトークンとコンポーネントを使い、一貫性を持たせました。"
       },
       "images": [
         { "src": "/images/rituale/12-screens-core.webp", "alt": "Rituale core flow screens" },
