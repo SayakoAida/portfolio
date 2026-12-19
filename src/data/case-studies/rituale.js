@@ -199,11 +199,11 @@ export default {
     "title": "From tokens to a working interface",
     "lead": {
       "en": "The system in use: screens built from the tokens and components above.",
-      "ja": "実際に使ったシステムです。上のトークンとコンポーネントで画面を作りました。"
+      "ja": "実際の画面にも、このデザインシステムを使用しています。"
     },
     "why": {
       "en": "textDisabled on past dates, fillSelected on today, brandPrimary on the checkmark, moodInk on the growth bar, tagBody on the category tag. Every element traces to a named token, so the system is what the interface is made of.",
-      "ja": "過去の日付には textDisabled、今日には fillSelected、チェックマークには brandPrimary、成長のバーには moodInk、カテゴリーのタグには tagBody を使っています。どの要素も名前のついたトークンにさかのぼれるので、システムそのものが画面を形づくっています。"
+      "ja": "過去の日付には textDisabled、今日の日付には fillSelected、チェックマークには brandPrimary、成長を示すバーには moodInk、カテゴリータグには tagBody を適用しました。それぞれの要素が名前のついたトークンに基づいているため、デザインシステム全体のルールが、一貫した画面づくりにつながっています。"
     },
     "image": "/images/rituale/09-home-annotated.webp",
     "flow": {
