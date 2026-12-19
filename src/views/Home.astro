@@ -61,7 +61,7 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
       <div class="grid-featured" data-reveal>
         {uxProjects.map((p, i) => (
           <div style={`grid-column: span ${uxSpans[i] ?? 4}`}>
-            <ProjectCard project={p} index={i} lang={lang} tag="UX Concept" />
+            <ProjectCard project={p} index={i} lang={lang} tag={p.uxTag ?? "UX Concept"} />
           </div>
         ))}
       </div>
