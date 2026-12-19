@@ -22,11 +22,11 @@ export const ui = {
     "home.testimonials": "Testimonials",
     "home.quote": "From Tokyo to Toronto, curiosity moved me, and it still does",
     "home.story": [
-      "While working at a design studio in Tokyo, I became interested in creative scenes overseas, particularly the intersection of fashion, music, art, and graphic design, as well as bold art direction. Wanting to broaden my perspective, I spent a year saving money before moving abroad.",
-      "After a short study program in London, I moved to Toronto. Working with people from diverse backgrounds deepened my understanding of different cultures and broadened my perspective on design.",
-      "I had always been drawn to bringing a brand's identity and story to life through visual design. In Toronto, my interests expanded to include design that solves problems, streamlines processes, and improves how organizations and services operate.",
-      "Living abroad gave me a new perspective on Japanese culture and design.",
-      "Today, I believe meaningful design begins with understanding people and their circumstances. Through empathy, observation, and openness to different perspectives, I aim to create thoughtful and meaningful design.",
+      "While working at a design studio in Tokyo, I grew curious about creative scenes overseas, especially where fashion, music, art and graphic design meet, and the bold art direction that comes out of them. So I spent a year saving up and moved abroad.",
+      "After a short study program in London, I settled in Toronto. Working alongside people from so many backgrounds changed how I think about culture, and about who design is really for.",
+      "I've always loved bringing a brand's story to life through visuals. In Toronto, I also grew drawn to a different kind of design: the kind that makes things easier for the people who use them.",
+      "Living abroad has also given me a fresh view of Japanese culture and design.",
+      "For me, good design starts with understanding people and the situations they're in. I stay curious, look closely, and keep an open mind.",
     ],
 
     "common.backToTop": "Back to Top",
