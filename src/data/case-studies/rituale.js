@@ -176,11 +176,11 @@ export default {
     "title": "Progress you tend, not a streak you break",
     "lead": {
       "en": "Rituale is built on three pillars: Stillness, Intention, and Continuity.\nTogether, they support a gentle system for growth that lasts.",
-      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（続けること）の3つを柱にしています。\nこの3つが支え合い、無理なく続けられる、やさしい成長の仕組みをつくっています。"
+      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（継続）の3つを大切にしています。\nこの3つが互いに支え合うことで、無理なく、自分のペースで成長を続けられる仕組みを目指しました。"
     },
     "why": {
       "en": "To put intention before outcome, I designed a tracking feature where every effort, however small, helps a digital garden grow. Progress is not a streak that can break. It is something you tend over time.",
-      "ja": "大切にしたのは、結果よりも意図です。その考えを形にするため、どんな小さな取り組みもデジタルの庭を育てる力になる記録機能をデザインしました。ここでの進み具合は、一日休めば途切れてしまう連続記録ではなく、手をかけながら育てていくものです。"
+      "ja": "大切にしたのは、結果ではなく、取り組もうとする気持ちです。その考えをもとに、どんなに小さな一歩もデジタルの庭に積み重なり、少しずつ育っていく記録の仕組みを取り入れました。一日休んだからといって、それまでの積み重ねが途切れることはありません。日々の小さな取り組みを、庭を育てるように重ねていくことを大切にしています。"
     },
     "images": [
       "/images/rituale/01-hero.webp",
