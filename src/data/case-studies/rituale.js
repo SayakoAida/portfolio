@@ -76,29 +76,32 @@ export default {
       "items": [
         {
           "title": {
-            "en": "Token Structure"
+            "en": "Token Structure",
+            "ja": "トークンの構成（Token Structure）"
           },
           "body": {
             "en": "A colour system that stays predictable for developers and is easy to scale as the app grows. Naming tokens by what they do, not what they look like, is what lets the system grow without breaking.",
-            "ja": "開発者にとって予測しやすく、アプリが大きくなっても広げやすいカラーシステム。見た目ではなく役割でトークンに名前をつけることで、システムが崩れずに育っていけます。"
+            "ja": "開発者にとって分かりやすく、アプリの成長に合わせて拡張しやすいカラーシステムを目指しました。見た目ではなく、それぞれの役割に基づいてトークンに名前をつけることで、一貫性を保ちながら柔軟に対応できる仕組みにしています。"
           }
         },
         {
           "title": {
-            "en": "Colour Harmony"
+            "en": "Colour Harmony",
+            "ja": "色の調和（Colour Harmony）"
           },
           "body": {
             "en": "Hues are managed through HSBA values to keep a consistent visual rhythm, so people can recognize habit categories and moods through subtle colour shifts.",
-            "ja": "色相を HSBA の値で管理して、見た目のリズムをそろえました。わずかな色の違いで、習慣のカテゴリーや気分を見分けられるようにしています。"
+            "ja": "HSBAの値を使って色相を管理し、全体の色のバランスを整えました。色のわずかな違いによって、習慣のカテゴリーや気分を直感的に見分けられるようにしています。"
           }
         },
         {
           "title": {
-            "en": "Functional Accessibility"
+            "en": "Functional Accessibility",
+            "ja": "機能としてのアクセシビリティ（Functional Accessibility）"
           },
           "body": {
             "en": "The system meets WCAG 2.1 Level AA. The aim was an interface that is as inclusive as it is aesthetic, with high contrast clarity for every user.",
-            "ja": "システムは WCAG 2.1 のレベル AA を満たしています。美しさと同じくらい誰にとっても使いやすく、どのユーザーにもはっきり見えるコントラストのある画面を目指しました。"
+            "ja": "WCAG 2.1のレベルAAに準拠しています。見た目の美しさだけでなく、誰にとっても使いやすいことを大切にし、文字や要素がはっきり見えるコントラストを確保しました。"
           }
         }
       ]
