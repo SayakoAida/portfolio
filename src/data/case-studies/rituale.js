@@ -176,11 +176,11 @@ export default {
     "title": "Progress you tend, not a streak you break",
     "lead": {
       "en": "Rituale is built on three pillars: Stillness, Intention, and Continuity.\nTogether, they support a gentle system for growth that lasts.",
-      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（続けること）の3つを柱にしています。\nこの3つが支え合い、無理なく続けられる、やさしい成長の仕組みをつくっています。"
+      "ja": "Rituale は、Stillness（静けさ）、Intention（意図）、Continuity（継続）の3つを大切にしています。\nこの3つが互いに支え合うことで、無理なく、自分のペースで成長を続けられる仕組みを目指しました。"
     },
     "why": {
       "en": "To put intention before outcome, I designed a tracking feature where every effort, however small, helps a digital garden grow. Progress is not a streak that can break. It is something you tend over time.",
-      "ja": "大切にしたのは、結果よりも意図です。その考えを形にするため、どんな小さな取り組みもデジタルの庭を育てる力になる記録機能をデザインしました。ここでの進み具合は、一日休めば途切れてしまう連続記録ではなく、手をかけながら育てていくものです。"
+      "ja": "大切にしたのは、結果ではなく、取り組もうとする気持ちです。その考えをもとに、どんなに小さな一歩もデジタルの庭に積み重なり、少しずつ育っていく記録の仕組みを取り入れました。一日休んだからといって、それまでの積み重ねが途切れることはありません。日々の小さな取り組みを、庭を育てるように重ねていくことを大切にしています。"
     },
     "images": [
       "/images/rituale/01-hero.webp",
@@ -199,11 +199,11 @@ export default {
     "title": "From tokens to a working interface",
     "lead": {
       "en": "The system in use: screens built from the tokens and components above.",
-      "ja": "実際に使ったシステムです。上のトークンとコンポーネントで画面を作りました。"
+      "ja": "実際の画面にも、このデザインシステムを使用しています。"
     },
     "why": {
       "en": "textDisabled on past dates, fillSelected on today, brandPrimary on the checkmark, moodInk on the growth bar, tagBody on the category tag. Every element traces to a named token, so the system is what the interface is made of.",
-      "ja": "過去の日付には textDisabled、今日には fillSelected、チェックマークには brandPrimary、成長のバーには moodInk、カテゴリーのタグには tagBody を使っています。どの要素も名前のついたトークンにさかのぼれるので、システムそのものが画面を形づくっています。"
+      "ja": "過去の日付には textDisabled、今日の日付には fillSelected、チェックマークには brandPrimary、成長を示すバーには moodInk、カテゴリータグには tagBody を適用しました。それぞれの要素が名前のついたトークンに基づいているため、デザインシステム全体のルールが、一貫した画面づくりにつながっています。"
     },
     "image": "/images/rituale/09-home-annotated.webp",
     "flow": {
