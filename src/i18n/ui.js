@@ -7,7 +7,7 @@ export const ui = {
   en: {
     "nav.works": "Works",
     "nav.about": "About",
-    "nav.personal": "Personal Website",
+    "nav.personal": "Nemyu",
     "nav.contact": "Get in touch",
 
     "hero.label": "Featured Project",
