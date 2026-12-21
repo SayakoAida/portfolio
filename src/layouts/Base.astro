@@ -9,9 +9,9 @@ import { localizePath, withBase } from "../i18n/ui.js";
 
 const { lang = "en", path = "/", title, description = "", showCta = false, ctaTitle } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
-// 仮アドレス（github.io/portfolio）で公開しているあいだは、検索結果に出さない。
-// astro.config.mjs の base を "/" に変えると、自動で外れます。
-const noindex = import.meta.env.BASE_URL.replace(/\/$/, "") !== "";
+// このサイトは検索結果に出さず、URL を共有された人だけが見る形にしています（2026年12月21日）。
+// sayakoaida.com に切り替えたあとも外れません。検索に出したくなったら false にしてください。
+const noindex = true;
 const font = (f) => withBase(`/fonts/${f}`);
 ---
 <!doctype html>
@@ -22,7 +22,7 @@ const font = (f) => withBase(`/fonts/${f}`);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     {/* SNS やメッセージでリンクを送ったときに出るカードの画像と文字（画像は public/og-image.jpg、1200 x 630） */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sayako Aida" />

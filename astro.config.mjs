@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 // sayakoaida.com に切り替えるときは、下の2行を
 //   site: "https://sayakoaida.com",
 //   base: "/",
-// に書き換えてください。
+// に書き換えてください。検索に出ない設定（noindex）は切り替え後もそのまま残ります。
 export default defineConfig({
   site: "https://sayakoaida.github.io",
   base: "/portfolio",
