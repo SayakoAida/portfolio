@@ -2,10 +2,10 @@
 // トップの大きな画像。1枚目が全面に出ていて、カーソルを乗せると上にスライドし、
 // 下に隠れている2枚目が少しズームアウトしながら出てきます（Framer の Hero Project と同じ動き）。
 import { useTranslations, img } from "../i18n/ui.js";
-const { lang, front, back, frontMobile, title, date = "", href } = Astro.props;
+const { lang, front, back, frontMobile, title, date = "", href, labelsBottom = false } = Astro.props;
 const t = useTranslations(lang);
 ---
-<a class="hero" data-no-blur href={href} data-reveal="zoom" style="--dur: 0.8s">
+<a class:list={["hero", labelsBottom && "hero--bottom"]} data-no-blur href={href} data-reveal="zoom" style="--dur: 0.8s">
   <img class="hero__back" src={img(back, 2400)} alt="" />
   {frontMobile ? (
     <picture class="hero__pic">
@@ -39,5 +39,9 @@ const t = useTranslations(lang);
   .hero__view { text-transform: none; font-size: 0.85rem; font-weight: 350; letter-spacing: 0.02em; line-height: 1; padding-left: 24px; cursor: pointer; }
   .hero__view span { border-bottom: 1px solid transparent; transition: border-color 0.3s; }
   .hero__view:hover span { border-color: currentColor; }
+  /* 明るい写真のとき（editions.js の labelsBottom）：文字を下に置き、下側だけ暗くして読みやすくする */
+  .hero--bottom { align-items: flex-end; }
+  .hero--bottom::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.55) 30%, transparent); pointer-events: none; }
+  .hero--bottom .hero__labels { z-index: 1; margin-bottom: 40px; }
   @media (max-width: 809px) { .hero__labels { padding: 0 10px; } .hero__labels span:nth-child(3) { display: none; } }
 </style>

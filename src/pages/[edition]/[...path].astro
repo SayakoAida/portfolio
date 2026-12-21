@@ -1,0 +1,39 @@
+---
+// UX用（/ux/）とグラフィック用（/graphic/）の全ページを、英語と日本語でまとめて作ります。
+// 内容の違いは src/data/editions.js で管理しています。作品を足したときは自動で両方の版に入ります。
+import Home from "../../views/Home.astro";
+import Works from "../../views/Works.astro";
+import About from "../../views/About.astro";
+import Contact from "../../views/Contact.astro";
+import CaseStudy from "../../views/works/CaseStudy.astro";
+import FashionConnect from "../../views/works/FashionConnect.astro";
+import Rituale from "../../views/works/Rituale.astro";
+import TheRow from "../../views/works/TheRow.astro";
+import Thermea from "../../views/works/Thermea.astro";
+import { editions } from "../../data/editions.js";
+import { projects } from "../../data/projects.js";
+
+export function getStaticPaths() {
+  const pages = ["/", "/works", "/about", "/contact", ...projects.filter((p) => p.ready).map((p) => p.path)];
+  return Object.keys(editions).flatMap((edition) =>
+    ["en", "ja"].flatMap((lang) =>
+      pages.map((page) => ({
+        params: { edition, path: `${lang === "ja" ? "ja" : ""}${page}`.replace(/^\/|\/$/g, "") || undefined },
+        props: { lang, page },
+      }))
+    )
+  );
+}
+
+const { lang, page } = Astro.props;
+const views = {
+  "/": Home, "/works": Works, "/about": About, "/contact": Contact,
+  "/works/fashion-connect": FashionConnect, "/works/rituale-concept": Rituale,
+  "/works/the-row": TheRow, "/works/thermea-spa": Thermea,
+};
+const cases = Object.values(import.meta.glob("../../data/case-studies/*.js", { eager: true })).map((m) => m.default);
+const View = views[page] ?? CaseStudy;
+const data = views[page] ? undefined : cases.find((c) => c.path === page);
+if (!views[page] && !data) throw new Error(`ケーススタディのデータが見つかりません: ${page}`);
+---
+<View lang={lang} data={data} />

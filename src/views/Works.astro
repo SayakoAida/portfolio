@@ -4,14 +4,20 @@
 // Framer の設定値：上に分類の切り替え（Index: ALL ...）、その下に 3列のカード（幅200px、画像の高さ300px、すき間40px）
 import Base from "../layouts/Base.astro";
 import { useTranslations, img, tr } from "../i18n/ui.js";
-import { worksIndex, categories, projectHref } from "../data/projects.js";
+import { categories as allCategories, projectHref, editionProjects } from "../data/projects.js";
+import { editions, editionOf } from "../data/editions.js";
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const edition = editionOf(Astro.url);
+const e = editions[edition] ?? {};
+const t = useTranslations(lang, edition);
+const { works } = editionProjects(edition);
+// UX用の版では「UX CASE STUDY」の分類を先頭に出す
+const categories = [...allCategories].sort((a, b) => (b.slug === e.categoryFirst) - (a.slug === e.categoryFirst));
 // 作品名はカードの幅で折り返す（日本語版では英語の単語の間がつながる設定になっているので、作品名だけふつうの空白にもどす）
 const title = (p) => String(tr(p.title, lang)).replace(/\u00a0/g, " ");
 ---
-<Base lang={lang} path="/works" title="Works | Sayako Aida" description="Selected works by Sayako Aida, graphic designer.">
+<Base lang={lang} path="/works" title="Works | Sayako Aida" description={e.worksDescription ?? "Selected works by Sayako Aida, graphic designer."}>
   <section class="works">
     <div class="works__inner">
       <nav class="index" aria-label="Filter works">
@@ -21,8 +27,8 @@ const title = (p) => String(tr(p.title, lang)).replace(/\u00a0/g, " ");
       </nav>
 
       <div class="works__grid">
-        {worksIndex.map((p) => (
-          <a class="work roll-host" href={projectHref(p, lang)} data-cats={p.cats.join(" ")}>
+        {works.map((p) => (
+          <a class="work roll-host" href={projectHref(p, lang, edition)} data-cats={p.cats.join(" ")}>
             <div class="work__inner" data-reveal style="--dur: 1s">
               <div class="work__img"><img src={img(p.thumb ?? p.hero, 800)} alt={tr(p.title, lang)} loading="lazy" /></div>
               <div class="work__text">

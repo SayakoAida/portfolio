@@ -1,6 +1,8 @@
 // サイト全体で使う短い文言（ナビ、ボタン、見出しなど）
 // 英語と日本語を同じキーで並べています。文言を変えたいときはここを編集します。
 
+import { editions } from "../data/editions.js";
+
 export const languages = { en: "EN", ja: "JA" };
 
 export const ui = {
@@ -104,8 +106,10 @@ export function tr(value, lang) {
   return value;
 }
 
-export function useTranslations(lang) {
-  return (key) => ui[lang]?.[key] ?? ui.en[key];
+// edition（"ux" か "graphic"）を渡すと、その版の文章（src/data/editions.js の text）を優先する
+export function useTranslations(lang, edition = "") {
+  const own = editions[edition]?.text ?? {};
+  return (key) => own[lang]?.[key] ?? ui[lang]?.[key] ?? own.en?.[key] ?? ui.en[key];
 }
 
 // サイトの置き場所（astro.config.mjs の base）を先頭に付ける
@@ -115,9 +119,11 @@ export function withBase(path) {
 }
 
 // 言語ごとのURLを作る。path は言語に関係ない共通のパス（例: "/works/fashion-connect"）
-export function localizePath(path, lang) {
-  if (lang === "ja") return withBase(path === "/" ? "/ja/" : `/ja${path}`);
-  return withBase(path);
+// edition を渡すと、その版の中のURLになる（例: "/ux/works/the-row"、"/ux/ja/works"）
+export function localizePath(path, lang, edition = "") {
+  const prefix = edition ? `/${edition}` : "";
+  if (lang === "ja") return withBase(prefix + (path === "/" ? "/ja/" : `/ja${path}`));
+  return withBase(prefix + path);
 }
 
 // このサイトにすでにあるページ。ここにないページ（Works、About、Contact など）は、
@@ -128,8 +134,8 @@ const builtPages = [
   "/works/fanink-marina-rave", "/works/nobis", "/works/onigiri-co", "/works/vvm", "/works/thermea-spa", "/works/rituale-concept",
   "/works/hackergal", "/works/vogue-fno-2016", "/works/vogue-fno-2015", "/works/fanink-future-nostalgia", "/works/fanink-facewear", "/works/fanink-psg-capsule", "/works/auth0-illustration",
 ];
-export function pageHref(path, lang) {
-  return builtPages.includes(path) ? localizePath(path, lang) : `https://sayakoaida.com${path}`;
+export function pageHref(path, lang, edition = "") {
+  return builtPages.includes(path) ? localizePath(path, lang, edition) : `https://sayakoaida.com${path}`;
 }
 
 // Framer に置いてある画像を読み込むためのURL

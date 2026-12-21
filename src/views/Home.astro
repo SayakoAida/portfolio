@@ -5,32 +5,44 @@ import HeroProject from "../components/HeroProject.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Testimonial from "../components/Testimonial.astro";
 import { useTranslations, localizePath, pageHref, img, tr } from "../i18n/ui.js";
-import { featuredProjects, uxProjects, getProject, projectHref } from "../data/projects.js";
+import { getProject, projectHref, editionProjects } from "../data/projects.js";
 import { testimonials } from "../data/testimonials.js";
-import { services, servicesCaption, servicesSummary } from "../data/services.js";
+import { services as baseServices, servicesCaption, servicesSummary } from "../data/services.js";
+import { editions, editionOf } from "../data/editions.js";
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const hero = getProject("fashion-connect");
-const spans = [4, 3, 3, 4];
+const edition = editionOf(Astro.url);
+const e = editions[edition] ?? {};
+const t = useTranslations(lang, edition);
+const heroImages = e.hero ?? { slug: "fashion-connect", front: "BSPCHMs7d6kTvTcn0jqgyoKPy4.webp", back: "uzYy9yflRZCBAXxmRJYM7heHPY.webp", frontMobile: "CTYu5eHgO9jDv8WbGcYesBnxsT0.webp" };
+const hero = getProject(heroImages.slug);
+const spans = [4, 3, 3, 4, 4, 3];
 // Digital Works（UX のコンセプト作品）も Featured と同じ並び。3つ目は横幅いっぱいの1枚にする
 const uxSpans = [4, 3, 7];
+const { featured, digital } = editionProjects(edition);
+const groups = [
+  { title: t("home.featured"), items: featured, spans },
+  { title: t("home.ux"), items: digital, spans: uxSpans, tagged: true },
+];
+if (e.digitalFirst) groups.reverse();
+const services = e.services ? e.services.map((name) => ({ line: [[name, false]] })) : baseServices;
 const count = (n) => `(${String(n).padStart(2, "0")})`;
 ---
 <Base
   lang={lang}
   path="/"
-  title="Sayako Aida | Graphic Designer"
+  title={e.pageTitle ?? "Sayako Aida | Graphic Designer"}
   description={t("home.intro.lead")}
   showCta
 >
   <HeroProject
     lang={lang}
-    front="BSPCHMs7d6kTvTcn0jqgyoKPy4.webp"
-    back="uzYy9yflRZCBAXxmRJYM7heHPY.webp"
-    frontMobile="CTYu5eHgO9jDv8WbGcYesBnxsT0.webp"
+    labelsBottom={heroImages.labelsBottom}
+    front={heroImages.front}
+    back={heroImages.back}
+    frontMobile={heroImages.frontMobile}
     title={tr(hero.title, lang)}
-    href={projectHref(hero, lang)}
+    href={projectHref(hero, lang, edition)}
   />
 
   <section class="section intro">
@@ -42,43 +54,33 @@ const count = (n) => `(${String(n).padStart(2, "0")})`;
     </div>
   </section>
 
-  <section class="section">
-    <div class="container stack">
-      <h2 class="h3">{t("home.featured")} {count(featuredProjects.length)}</h2>
-      <div class="grid-featured" data-reveal>
-        {featuredProjects.map((p, i) => (
-          <div style={`grid-column: span ${spans[i] ?? 4}`}>
-            <ProjectCard project={p} index={i} lang={lang} />
-          </div>
-        ))}
+  {/* UX用の版では、UX の作品をクライアントワークより先に出す */}
+  {groups.map((g) => (
+    <section class="section">
+      <div class="container stack">
+        <h2 class="h3">{g.title} {count(g.items.length)}</h2>
+        <div class="grid-featured" data-reveal>
+          {g.items.map((p, i) => (
+            <div style={`grid-column: span ${g.spans[i] ?? 4}`}>
+              <ProjectCard project={p} index={i} lang={lang} tag={g.tagged ? p.uxTag ?? "UX Concept" : undefined} />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container stack">
-      <h2 class="h3">{t("home.ux")} {count(uxProjects.length)}</h2>
-      <div class="grid-featured" data-reveal>
-        {uxProjects.map((p, i) => (
-          <div style={`grid-column: span ${uxSpans[i] ?? 4}`}>
-            <ProjectCard project={p} index={i} lang={lang} tag={p.uxTag ?? "UX Concept"} />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <section class="section">
     <div class="container stack">
       <h2 class="h3">{t("home.services")} {count(services.length)}</h2>
       <div class="services" data-reveal>
-        <p class="services__caption">{servicesCaption}</p>
+        <p class="services__caption">{e.servicesCaption ?? servicesCaption}</p>
         <ul class="services__list">
           {services.map((item) => (
             <li class="services__line">{item.line.map(([text, italic], j) => (<>{j > 0 && " "}{italic ? <em>{text}</em> : text}</>))}</li>
           ))}
         </ul>
-        <p class="services__summary">{tr(servicesSummary, lang)}</p>
+        <p class="services__summary">{tr(e.servicesSummary ?? servicesSummary, lang)}</p>
       </div>
     </div>
   </section>

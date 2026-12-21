@@ -1,19 +1,28 @@
 ---
 import { useTranslations, img, tr } from "../../i18n/ui.js";
-import { getProject, projectHref } from "../../data/projects.js";
+import { getProject, projectHref, editionProjects } from "../../data/projects.js";
+import { editionOf } from "../../data/editions.js";
 const { previous, next, lang } = Astro.props;
 const t = useTranslations(lang);
-const prev = getProject(previous);
-const nxt = getProject(next);
+const edition = editionOf(Astro.url);
+let prev = getProject(previous);
+let nxt = getProject(next);
+// UX用とグラフィック用の版では、その版の作品一覧の順番で前後の作品を出す
+if (edition) {
+  const list = editionProjects(edition).works;
+  const at = list.findIndex((p) => Astro.url.pathname.replace(/\/$/, "").endsWith(p.path));
+  prev = list.at(at - 1);
+  nxt = list[(at + 1) % list.length];
+}
 ---
 <section class="other">
   <p class="body">{t("common.otherProject")}</p>
   <div class="other__items">
-    <a class="other__item" href={projectHref(prev, lang)}>
+    <a class="other__item" href={projectHref(prev, lang, edition)}>
       <img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" />
       <span class="other__name h5">{"‹\u00a0" + tr(prev.title, lang)}</span>
     </a>
-    <a class="other__item other__item--next" href={projectHref(nxt, lang)}>
+    <a class="other__item other__item--next" href={projectHref(nxt, lang, edition)}>
       <img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" />
       <span class="other__name h5">{tr(nxt.title, lang) + "\u00a0›"}</span>
     </a>

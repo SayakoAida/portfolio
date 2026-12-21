@@ -4,9 +4,10 @@
 // Framer の設定値：左に自己紹介と主なクライアント、右に写真（幅65%、高さ650px）。その下に一文の見出しと CTA
 import Base from "../layouts/Base.astro";
 import { useTranslations, img } from "../i18n/ui.js";
+import { editionOf } from "../data/editions.js";
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const t = useTranslations(lang, editionOf(Astro.url));
 ---
 <Base lang={lang} path="/about" title="About | Sayako Aida" description={t("about.body")[0]} showCta ctaTitle={t("about.cta")}>
   <section class="about">

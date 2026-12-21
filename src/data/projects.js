@@ -42,10 +42,24 @@ export const featuredProjects = projects.filter((p) => p.featured && !p.ux).sort
 export const uxProjects = projects.filter((p) => p.ux).sort(byOrder).slice(0, 3);
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 
+// 版（UX用、グラフィック用）ごとの作品の並び。edition が空なら元のサイトの並び
+import { editions } from "./editions.js";
+const pick = (slugs) => slugs.map((s) => {
+  const p = getProject(s);
+  if (!p) throw new Error(`editions.js の作品名が projects.js にありません: ${s}`);
+  return p;
+});
+export function editionProjects(edition = "") {
+  const e = editions[edition];
+  if (!e) return { featured: featuredProjects, digital: uxProjects, works: worksIndex };
+  const first = pick(e.works);
+  return { featured: pick(e.featured), digital: pick(e.digital), works: [...first, ...worksIndex.filter((p) => !first.includes(p))] };
+}
+
 import { localizePath } from "../i18n/ui.js";
 
 // 作品ページへのリンク先を返す
-export function projectHref(project, lang) {
+export function projectHref(project, lang, edition = "") {
   if (!project.ready) return `https://sayakoaida.com${project.path}`;
-  return localizePath(project.path, lang);
+  return localizePath(project.path, lang, edition);
 }

@@ -1,24 +1,26 @@
 ---
 import { localizePath, pageHref, img } from "../i18n/ui.js";
+import { editionOf } from "../data/editions.js";
 const { lang, path } = Astro.props;
+const edition = editionOf(Astro.url);
 ---
 <header class="nav">
-  <a class="nav__logo" href={localizePath("/", lang)}>
+  <a class="nav__logo" href={localizePath("/", lang, edition)}>
     <img src={img("NCWILcnMRMSimEkstIBdm3IlkG0.png", 200)} alt="" width="24" />
     <span class="nav__name">Sayako Aida</span>
   </a>
   <div class="nav__right">
     <nav class="nav__links">
-      <a href={pageHref("/works", lang)} class="roll-host"><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
-      <a href={pageHref("/about", lang)} class="roll-host"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+      <a href={pageHref("/works", lang, edition)} class="roll-host"><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+      <a href={pageHref("/about", lang, edition)} class="roll-host"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
       <a href="https://nemyu.pages.dev/" target="_blank" rel="noopener nofollow" class="roll-host"><span class="roll"><span>Nemyu</span><span aria-hidden="true">Nemyu</span></span></a>
     </nav>
     <div class="nav__lang" aria-label="Language">
-      <a href={localizePath(path, "en")} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+      <a href={localizePath(path, "en", edition)} aria-current={lang === "en" ? "true" : undefined}>EN</a>
       <span>/</span>
-      <a href={localizePath(path, "ja")} aria-current={lang === "ja" ? "true" : undefined}>JA</a>
+      <a href={localizePath(path, "ja", edition)} aria-current={lang === "ja" ? "true" : undefined}>JA</a>
     </div>
-    <a class="nav__cta roll-host" href={pageHref("/contact", lang)}><span class="roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></a>
+    <a class="nav__cta roll-host" href={pageHref("/contact", lang, edition)}><span class="roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></a>
   </div>
 </header>
 

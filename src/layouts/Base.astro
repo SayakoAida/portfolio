@@ -6,8 +6,11 @@ import Navbar from "../components/Navbar.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
 import { localizePath, withBase } from "../i18n/ui.js";
+import { editions, editionOf } from "../data/editions.js";
 
 const { lang = "en", path = "/", title, description = "", showCta = false, ctaTitle } = Astro.props;
+const edition = editionOf(Astro.url);
+const og = editions[edition];
 const abs = (p) => new URL(p, Astro.site).href;
 // このサイトは検索結果に出さず、URL を共有された人だけが見る形にしています（2026年12月21日）。
 // sayakoaida.com に切り替えたあとも外れません。検索に出したくなったら false にしてください。
@@ -28,11 +31,11 @@ const font = (f) => withBase(`/fonts/${f}`);
     <meta property="og:site_name" content="Sayako Aida" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:url" content={abs(localizePath(path, lang))} />
-    <meta property="og:image" content={abs(withBase("/og-image.jpg"))} />
+    <meta property="og:url" content={abs(localizePath(path, lang, edition))} />
+    <meta property="og:image" content={abs(withBase(og?.ogImage ?? "/og-image.jpg"))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sayako Aida, Graphic & Brand Designer" />
+    <meta property="og:image:alt" content={og?.ogAlt ?? "Sayako Aida, Graphic & Brand Designer"} />
     <meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_CA"} />
     <meta name="twitter:card" content="summary_large_image" />
     {/* ファビコン：元の Framer サイトのロゴマーク。ライトモードは黒、ダークモードは白。ホーム画面用は生成りの背景に黒 */}
@@ -40,9 +43,9 @@ const font = (f) => withBase(`/fonts/${f}`);
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-light-32.png")} media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-dark-32.png")} media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
-    <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en"))} />
-    <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja"))} />
-    <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en"))} />
+    <link rel="alternate" hreflang="en" href={abs(localizePath(path, "en", edition))} />
+    <link rel="alternate" hreflang="ja" href={abs(localizePath(path, "ja", edition))} />
+    <link rel="alternate" hreflang="x-default" href={abs(localizePath(path, "en", edition))} />
     {/* フォント：見出しの Romie と本文の PP Neue Montreal は public/fonts/ のファイル（どちらもライセンス購入済み）。日本語の文字だけ Google Fonts の Noto */}
     <style set:html={`
       @font-face { font-family: "PP Neue Montreal"; src: url("${font("PPNeueMontreal-Light.woff2")}") format("woff2"); font-weight: 100 340; font-style: normal; font-display: swap; }
