@@ -20,6 +20,17 @@ const font = (f) => withBase(`/fonts/${f}`);
 <!doctype html>
 <html lang={lang}>
   <head>
+    {/* Google タグ（Tag Manager GTM-KQPFGHHJ）。どの版と言語のページかを site_edition と site_lang として一緒に送ります */}
+    <script is:inline define:vars={{ siteEdition: edition || "main", siteLang: lang }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ site_edition: siteEdition, site_lang: siteLang });
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQPFGHHJ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
