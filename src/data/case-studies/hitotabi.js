@@ -1,7 +1,7 @@
 // Hitotabi ケーススタディの文章と画像（Figma「Aviation UX Case Study」の英語版と日本語版から）
 // ・大きな見出しとラベルは、The Row のページと同じく両方の言語で英語のままです
 // ・画像は public/images/hitotabi/ にあり、名前の先頭（en、ja）で言語が分かれています
-// ・紹介動画は public/videos/ に hitotabi-film-en.mp4 と hitotabi-film-ja.mp4 を置くと、自動でページに出ます
+// ・紹介動画は public/videos/ に hitotabi-loop-en.mp4 と hitotabi-loop-ja.mp4 を置くと、自動でページに出ます
 // 文章の中の「\n」は、パソコンの画面で改行する位置です（スマホでは自然に折り返します）。
 
 export default {
@@ -60,7 +60,7 @@ export default {
     { id: "learnings", title: "Learnings", side: "Learnings" },
   ],
 
-  film: { label: "Film", alt: { en: "Hitotabi launch film", ja: "Hitotabiの紹介動画" } },
+  film: { label: "Film", play: { en: "Play", ja: "再生" }, pause: { en: "Pause", ja: "停止" }, sound: { en: "Sound on", ja: "音を出す" }, mute: { en: "Sound off", ja: "音を消す" }, alt: { en: "Hitotabi launch film", ja: "Hitotabiの紹介動画" } },
 
   problem: {
     eyebrow: "01  /  Problem",

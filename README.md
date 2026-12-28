@@ -43,6 +43,8 @@ Framer の今のサイトを元に、Home と Fashion Connect を英語と日本
 | 英語 | public/videos/hitotabi-film-en.mp4 |
 | 日本語 | public/videos/hitotabi-film-ja.mp4 |
 
+`hitotabi` のページで自動で流すのは、軽くした `hitotabi-loop-en.mp4` と `hitotabi-loop-ja.mp4` です。上の表の元の動画は `hitotabi-full` で使います。
+
 GitHub に置けるのは1つ100MBまでです。Web用に書き出したものを使ってください。
 触れるモックアップは `public/prototypes/hitotabi/`、文章は `src/data/case-studies/hitotabi.js` です。
 
