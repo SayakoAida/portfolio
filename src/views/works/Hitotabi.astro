@@ -105,8 +105,8 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
         <ol>{index.map((c, k) => <li data-reveal style={`--delay:${(0.05 + (k % 4) * 0.08).toFixed(2)}s`}><a href={`#${c.id}`}><span>{`0${k + 1}`}</span>{c.title}</a></li>)}</ol>
       </div>
     </nav>
-    {/* 広い画面では、左の横にいつも出る */}
-    <nav class="hi-side" aria-label="Sections"><ol>{index.map((c, k) => <li><a href={`#${c.id}`}><span>{`0${k + 1}`}</span>{c.side}</a></li>)}</ol></nav>
+    {/* 広い画面では、左の横にいつも出る。ふだんは線だけで、マウスを近づけると名前が出る */}
+    <nav class="hi-side" aria-label="Sections"><ol>{index.map((c, k) => <li><a href={`#${c.id}`}><i aria-hidden="true"></i><span>{c.side}</span></a></li>)}</ol></nav>
 
     {/* ===== 紹介動画（ファイルを置くと出る） ===== */}
     {hasFilm && (
@@ -660,9 +660,14 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-side { display: none; }
   @media (min-width: 1280px) and (min-height: 560px) {
     .hi-side { display: block; position: fixed; left: 18px; top: 50%; z-index: 5; transform: translateY(-50%); pointer-events: none; }
-    .hi-side a { display: flex; gap: 6px; padding: 5px 0; font: 400 11px/1.4 var(--sans); color: var(--plum); text-decoration: none; opacity: 0.55; pointer-events: auto; transition: opacity 0.25s, color 0.25s; }
-    .hi-side a:hover, .hi-side a[aria-current] { opacity: 1; }
-    .hi-side a[aria-current] { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .hi-side ol { pointer-events: auto; }
+    .hi-side a { display: flex; align-items: center; gap: 8px; height: 20px; font: 400 11px/1 var(--sans); color: var(--plum); text-decoration: none; transition: opacity 0.25s; }
+    .hi-side i { flex: none; width: 10px; height: 1px; background: currentColor; opacity: 0.35; transition: width 0.35s var(--ease-appear), opacity 0.25s; }
+    .hi-side a[aria-current] i { width: 20px; opacity: 1; }
+    .hi-side span { opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.35s var(--ease-appear); }
+    .hi-side ol:is(:hover, :focus-within) span { opacity: 0.6; transform: none; }
+    .hi-side ol a:is(:hover, :focus-visible, [aria-current]) i { opacity: 1; }
+    .hi-side ol:is(:hover, :focus-within) a:is(:hover, :focus-visible, [aria-current]) span { opacity: 1; }
     .hi-side a.is-light { color: #f4f3ef; }
     .hi-side a.is-off { opacity: 0; pointer-events: none; }
     .hi-side a.is-off:focus-visible { opacity: 1; background: var(--linen); color: var(--plum); }
@@ -727,12 +732,13 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   :global(html[lang="ja"]) .hi-gaps__to { font: 400 clamp(17px, 1.45vw, 20px)/1.65 var(--sans); }
   .hi-gaps__to span { display: table; margin-bottom: 12px; padding: 4px 12px; border-radius: 99px; background: var(--blue); font: 400 12px/1.5 var(--sans); }
   .hi-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-  .hi-voices figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 330px; padding: 30px 28px; }
+  .hi-voices figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 330px; background: #fff; }
   /* 色は、下の付箋の色分けと同じ（黄：デスクリサーチ、紫：インタビュー） */
-  .hi-voices .is-desk { background: var(--ochre); } .hi-voices .is-talk { background: var(--lav); }
+  .hi-voices .is-desk figcaption { background: var(--ochre); } .hi-voices .is-talk figcaption { background: var(--lav); }
+  .hi-voices blockquote { padding: 30px 28px 0; }
   .hi-voices blockquote { font: 400 clamp(21px, 1.85vw, 27px)/1.28 var(--forum); }
   :global(html[lang="ja"]) .hi-voices blockquote { font: 300 clamp(17px, 1.45vw, 20px)/1.75 var(--sans); }
-  .hi-voices figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; }
+  .hi-voices figcaption { display: flex; flex-direction: column; gap: 4px; padding: 18px 28px 20px; font-size: 14px; line-height: 1.5; }
   .hi-wall { margin-top: 56px; }
   .hi-wall__legend { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13px; margin-bottom: 22px; }
   .hi-wall__legend span { display: inline-flex; align-items: center; gap: 8px; }
