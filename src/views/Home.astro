@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const edition = editionOf(Astro.url);
 const e = editions[edition] ?? {};
 const t = useTranslations(lang, edition);
-const heroImages = e.hero ?? { slug: "hitotabi", front: "/images/hitotabi/home-front.webp", back: "/images/hitotabi/home-back.webp", frontMobile: "/images/hitotabi/home-mobile.webp", labelsBottom: true };
+const heroImages = e.hero ?? { slug: "fashion-connect", front: "BSPCHMs7d6kTvTcn0jqgyoKPy4.webp", back: "uzYy9yflRZCBAXxmRJYM7heHPY.webp", frontMobile: "CTYu5eHgO9jDv8WbGcYesBnxsT0.webp" };
 const hero = getProject(heroImages.slug);
 const spans = [4, 3, 3, 4, 4, 3];
 // Digital Works（UX のコンセプト作品）も Featured と同じ並び。3つのときは、3つ目を横幅いっぱいの1枚にする
