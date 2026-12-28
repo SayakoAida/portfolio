@@ -89,8 +89,20 @@ const photo = String(n.f?.[0] ?? "").slice(4, 8);
 const next = { d, ctx, quiet: inner };
 const zoomable = /^Interview notes/.test(name);
 let li = 0;
+
+// 目次（Index）：各章の見出しをそのまま使い、押すとその章へ移動する
+const isIndex = name === "Index" && ch === "intro";
+const headOf = (x) => x.k === "t" ? (d.st[x.t[0][0]][2] >= 100 ? x.t.map((v) => v[1]).join("").replace(/\s*[\n\u2028]\s*/g, " ") : "") : (x.ch ?? []).map(headOf).find(Boolean) ?? "";
+const chapters = isIndex ? Object.keys(d.ch).filter((c) => c !== "intro").map((id) => ({ id, title: headOf(d.ch[id]) })) : [];
 ---
-{n.k === "t" ? (
+{isIndex ? (
+  <nav class="fg-n fg-toc" aria-label="Index">
+    <p class="fg-toc__label" data-reveal>Index</p>
+    <ol>
+      {chapters.map((c, i) => <li data-reveal style={`--delay:${(0.1 + (i % 3) * 0.12).toFixed(2)}s`}><a href={`#${c.id}`}><span>{String(i + 1).padStart(2, "0")}</span>{c.title}</a></li>)}
+    </ol>
+  </nav>
+) : n.k === "t" ? (
   title ? (
     <Fragment>{ch === "intro" ? (
       <h2 class={`${c} fg-title`} style={style} data-reveal="none" aria-label={plain.replace(/\n/g, " ")}>{text.map(([s, x]) => <span class={`fg-t${s}`} aria-hidden="true">{x.split(/([ \n])/).map((w) => w === "\n" ? <br /> : w === " " ? " " : <b>{[...w].map((l) => <i style={`--i:${li++}`}>{l}</i>)}</b>)}</span>)}</h2>

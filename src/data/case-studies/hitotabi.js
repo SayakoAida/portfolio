@@ -19,8 +19,8 @@ export default {
       {
         label: "Overview", num: "01",
         body: {
-          en: "Hitotabi is an app that makes it easier for one person to book flights for the whole group, even when everyone leaves from a different city. Each traveller adds their own details, wheelchair assistance and meal requests from an invite link, then the organizer picks the flights and books them all at once. Pay for everyone, split it in half, or pay by group.",
-          ja: "グループ旅行の際、幹事が全員分の飛行機を手配しやすくするアプリです。出発地がちがっても、各自が招待リンクから自分の情報と、車椅子や食事の希望を入れ、幹事が便を選んで一度に予約します。支払いは、全額でも、半分でも、グループごとでも選べます。",
+          en: "Hitotabi is an app that books flights for a whole group trip in one place. Each traveller adds their departure city, wheelchair and meal needs from an invite link, then the organizer picks the flights and books them all at once. Pay in full, split it in half, or pay by group.",
+          ja: "グループ旅行の航空券をまとめて手配できるアプリです。各自が招待リンクから出発地や車椅子・食事の希望を入力し、幹事が便を選んで一括予約。支払い方法も、全額・半額・グループ別から選べます。",
         },
         credits: {
           type: ["Concept Project"],

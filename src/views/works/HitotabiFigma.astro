@@ -107,9 +107,9 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       </section>
     )}
 
-    {["c1", "c2"].map((c) => <section class="fg" style={`background:${bg(c)}`}><FigmaNode {...chapter(c)} /></section>)}
+    {["c1", "c2"].map((c) => <section class="fg" id={c} style={`background:${bg(c)}`}><FigmaNode {...chapter(c)} /></section>)}
 
-    <section class="fg" style={`background:${bg("c3")}`}>
+    <section class="fg" id="c3" style={`background:${bg("c3")}`}>
       <FigmaNode {...chapter("c3")}>
         <div slot="wall" class="fg-wall" data-zoom tabindex="0" role="button" aria-label={lang === "ja" ? "付箋を大きく見る" : "Enlarge the notes"}>
           <div class="fg-wall__in">
@@ -132,7 +132,7 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       </div>
     </section>
 
-    <section class="fg" style={`background:${bg("c4")}`}>
+    <section class="fg" id="c4" style={`background:${bg("c4")}`}>
       <FigmaNode {...chapter("c4")}>
         <div slot="graph" class="fg-graph" data-reveal><div><svg class="hi-graph" viewBox="0 34 1126 226" aria-hidden="true">
               <defs>
@@ -151,9 +151,9 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       </FigmaNode>
     </section>
 
-    <section class="fg" style={`background:${bg("c5")}`}><FigmaNode {...chapter("c5")} /></section>
+    <section class="fg" id="c5" style={`background:${bg("c5")}`}><FigmaNode {...chapter("c5")} /></section>
 
-    <section class="fg" style={`background:${bg("c6")}`}>
+    <section class="fg" id="c6" style={`background:${bg("c6")}`}>
       <FigmaNode {...chapter("c6")}>
         <div slot="wire" class="fg-wire" tabindex="0" role="region" aria-label="Wireframes" data-reveal>
           <div class="hi-wire">
@@ -174,7 +174,7 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       <div class="hi-device is-laptop"><img src={scr("d06")} alt="Trip on a laptop" width="1296" height="810" loading="lazy" /></div>
     </section>
 
-    <section class="fg" style={`background:${bg("c7")}`}><FigmaNode {...chapter("c7")} /></section>
+    <section class="fg" id="c7" style={`background:${bg("c7")}`}><FigmaNode {...chapter("c7")} /></section>
 
     {/* ===== 斜めに並べた画面 ===== */}
     <section class="hi-tilt" aria-hidden="true">
@@ -192,7 +192,7 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       <div class="fg-try__phone" data-reveal><iframe src={withBase(`${ui.tryIt.src}?embed&lang=${lang}`)} title="Hitotabi interactive prototype" loading="lazy" width="375" height="812"></iframe></div>
     </section>
 
-    {["c8", "c9"].map((c) => <section class="fg" style={`background:${bg(c)}`}><FigmaNode {...chapter(c)} /></section>)}
+    {["c8", "c9"].map((c) => <section class="fg" id={c} style={`background:${bg(c)}`}><FigmaNode {...chapter(c)} /></section>)}
 
     <dialog class="hi-doc" data-lenis-prevent aria-label="Diagram"><button type="button" class="hi-doc__close" aria-label={lang === "ja" ? "閉じる" : "Close"}>×</button><img alt="" /><div class="fg-zoomed"></div></dialog>
   </div>
