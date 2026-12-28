@@ -69,7 +69,7 @@ const st = n.k === "t" ? d.st[n.t[0][0]] : null;
 const size = st?.[2] ?? 0;
 const text = n.k === "t" ? n.t.map(([s, c]) => [s, c.replace(/\u2028/g, "\n")]) : [];
 const title = n.k === "t" && size >= 120 && ch !== "c7" || (n.k === "t" && size === 120);
-const link = n.k === "t" && size === 16 && st[7] && { c3: "dc", c4: "dj", c8: "db" }[ch];
+const link = n.k === "t" && size === 16 && st[7] && { c3: "dc", c4: "journey", c8: "db" }[ch];
 const plain = text.map((x) => x[1]).join("");
 const words = !inner && n.k === "t" && !title && !link && (size >= 40 || (n.w >= 500 && size >= 16));
 const pop = n.k === "t" && size === 64 && /^0\d$/.test(plain);
