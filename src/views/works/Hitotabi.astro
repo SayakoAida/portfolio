@@ -9,6 +9,8 @@ import Phrases from "../../components/case/Phrases.astro";
 import OtherProjects from "../../components/case/OtherProjects.astro";
 import { useTranslations, tr, withBase } from "../../i18n/ui.js";
 import data from "../../data/case-studies/hitotabi.js";
+import figEn from "../../data/case-studies/hitotabi-figma/en.json";
+import figJa from "../../data/case-studies/hitotabi-figma/ja.json";
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -52,12 +54,18 @@ const WIRES = [
   return { d, x0: p[0], y0: p[1], x, y, a: (Math.atan2(y - py, x - px) * 180) / Math.PI, head: k !== 11, dot: k !== 10 };
 });
 
+// 付箋57枚の中身と、画面の部品のアイコン（Figma から書き出したもの）
+const fig = lang === "ja" ? figJa : figEn;
+const KIND = { "#e6d190": 0, "#d1cde6": 1, "#bdd3e2": 2 };
+const icon = { ok: fig.sv[0], go: fig.sv[2], chair: fig.sv[3], meal: fig.sv[5], wait: fig.sv[6], todo: fig.sv[8] };
+const part = ui.principles.parts;
+
 const DESK = [["d01", "d08", "d00"], ["d05", "d07", "d09"], ["d00", "d10", "d07a"]];
 const sum = (v) => v.reduce((a, b) => a + b, 0);
 ---
 <Base lang={lang} path={data.path} title={`${data.title} | Sayako Aida`} description={pick(intro.blocks[0].body)}>
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Noto+Sans+JP:wght@300;400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Noto+Sans+JP:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet" />
   </Fragment>
 
   <div class="hi">
@@ -160,13 +168,21 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
           </table>
         </div>
         <p class="hi-note" data-reveal>{pick(research.matrix.note)}</p>
+        <ol class="hi-gaps">
+          {research.matrix.gaps.map((g, k) => (
+            <li data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
+              <h3 class="hi-gaps__title">{pick(g.title)}</h3>
+              <p class="hi-gaps__to"><span>{pick(research.matrix.opportunity)}</span>{pick(g.to)}</p>
+            </li>
+          ))}
+        </ol>
 
         <div class="hi-split is-next">
           <p class="hi-split__title" data-reveal>{research.voices.title}<span class="hi-num">{research.voices.num}</span></p>
         </div>
         <div class="hi-voices">
           {research.voices.items.map((v, k) => (
-            <figure data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
+            <figure class={v.source.startsWith("Desk") ? "is-desk" : "is-talk"} data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
               <blockquote>{pick(v.quote)}</blockquote>
               <figcaption><span class="hi-label">{v.source}</span><span>{pick(v.tag)}</span></figcaption>
             </figure>
@@ -180,13 +196,14 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
         <div class="hi-wall">
           <p class="hi-wall__legend">{pick(research.notes.kinds).map((k, i) => <span><i class={`is-${i}`}></i>{k}</span>)}</p>
           {research.notes.groups.map((g) => (
-            <div class={`hi-wall__row${g.chosen ? " is-chosen" : ""}`} data-reveal>
-              <p>{pick(g.label)}</p>
+            <div class="hi-wall__row" data-reveal>
+              <p>{pick(g.label)}{g.chosen && <small>{pick(research.notes.chosen)}</small>}</p>
               <div class="hi-wall__notes" aria-hidden="true">{g.v.flatMap((n, kind) => Array(n).fill(kind)).map((kind, k) => <i class={`is-${kind}`} style={`--k:${k}`}></i>)}</div>
               <b data-count={sum(g.v)}>{sum(g.v)}</b>
             </div>
           ))}
         </div>
+        <button type="button" class="hi-link" data-notes data-reveal>{pick(research.notes.link)}<span aria-hidden="true"> →</span></button>
 
         <div class="hi-split is-next">
           <p class="hi-split__title" data-reveal>{research.extra.title}<span class="hi-num">{research.extra.num}</span></p>
@@ -337,7 +354,31 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
     <section class="hi-sec is-sky is-tight">
       <div class="hi-stage">
-        <p class="hi-head" data-reveal><span>{ui.logo.title}</span><span class="hi-num">{ui.logo.num}</span></p>
+        <p class="hi-head" data-reveal><span>{ui.principles.title}</span><span class="hi-num">{ui.principles.num}</span></p>
+        <ol class="hi-rules">
+          {ui.principles.items.map((r, k) => (
+            <li data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
+              <p class="hi-note">{`0${k + 1}`}<span>{r.label}</span></p>
+              <h3 class="hi-h3">{pick(r.title)}</h3>
+              <div class="hi-part" aria-hidden="true">
+                {k === 0 && <>
+                  {part.groups.map(([code, name], i) => <div class={`hi-part__card ${i ? "is-blue" : "is-ochre"}`}><b>{code}</b><p>{pick(name)}<small>{pick(part.people)}</small></p><em><Fragment set:html={icon.ok} />{pick(part.confirmed)}</em></div>)}
+                  <div class="hi-part__card is-plum"><p><small>{pick(part.total)}</small><b>¥878,000</b></p><em>{pick(part.pay)}<Fragment set:html={icon.go} /></em></div>
+                  {part.payers.map(([who, what, yen]) => <div class="hi-part__pay"><p>{who}<small>{pick(what)}</small></p><b>{yen}</b></div>)}
+                </>}
+                {k === 1 && <>
+                  <div class="hi-part__card is-blue"><Fragment set:html={icon.chair} /><p>{pick(part.chair)[0]}<small>{pick(part.chair)[1]}</small></p><em><Fragment set:html={icon.ok} />{pick(part.confirmed)}</em></div>
+                  <div class="hi-part__card is-ochre"><Fragment set:html={icon.meal} /><p>{pick(part.meal)[0]}<small>{pick(part.meal)[1]}</small></p><em><Fragment set:html={icon.wait} />{pick(part.requested)}</em></div>
+                </>}
+                {k === 2 && <>
+                  <div class="hi-part__card is-blue"><p><small>NAKAMURA</small><b>MISAKI</b></p><em><Fragment set:html={icon.ok} />{pick(part.done)}</em></div>
+                  <div class="hi-part__card is-lav"><p><small>NAKAMURA</small><b>RYO</b></p><em><Fragment set:html={icon.todo} />{pick(part.todo)}</em></div>
+                </>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="hi-head is-logo" data-reveal><span>{ui.logo.title}</span><span class="hi-num">{ui.logo.num}</span></p>
         <div class="hi-logo">
           <div class="is-main" data-reveal><span>Hitotabi</span></div>
           <div class="is-word" data-reveal style="--delay: 0.2s"><img src={pic("rabbit.png")} alt="" width="518" height="331" /><span>Hitotabi</span></div>
@@ -409,6 +450,20 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
 
     {/* 細かい図を大きく開く窓。縦に長いので、中でスクロールできる */}
     <dialog class="hi-doc" data-lenis-prevent aria-label="Diagram"><button type="button" class="hi-doc__close" aria-label={lang === "ja" ? "閉じる" : "Close"}>×</button><img alt="" /></dialog>
+
+    {/* 付箋57枚の中身を開く窓 */}
+    <dialog class="hi-doc hi-notes" data-lenis-prevent aria-label={pick(research.notes.link)}>
+      <button type="button" class="hi-doc__close" aria-label={lang === "ja" ? "閉じる" : "Close"}>×</button>
+      <div class="hi-notes__in">
+        {fig.wall.map((g) => (
+          <section>
+            <h3 class="hi-h3">{g.title}</h3>
+            <p class="hi-note">{g.sub}</p>
+            <ul>{g.notes.map(([c, [kind, text]]) => <li class={`is-${KIND[c]}`}><small>{kind}</small>{text}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </dialog>
   </div>
 
   <OtherProjects previous={data.previous} next={data.next} lang={lang} />
@@ -467,16 +522,22 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     doc.scrollTop = 0;
   }));
   doc?.addEventListener("click", (e) => { if (!(e.target instanceof HTMLImageElement)) doc.close(); });
+
+  // 付箋の中身を開く、閉じる（外側か × を押すと閉じる）
+  const notes = document.querySelector<HTMLDialogElement>(".hi-notes");
+  document.querySelector("[data-notes]")?.addEventListener("click", () => { notes?.showModal(); if (notes) notes.scrollTop = 0; });
+  notes?.addEventListener("click", (e) => { if (e.target === notes || (e.target as HTMLElement).closest(".hi-doc__close")) notes.close(); });
 </script>
 
 <style>
   /* ---------- 共通 ---------- */
   .hi {
-    --sans: "PP Neue Montreal Text", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
-    --forum: "Forum", "Noto Sans JP", serif;
+    --sans: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    --forum: "Forum", "Zen Kaku Gothic New", serif;
     --plum: #301728; --soft: #63495b; --linen: #f4f3ef; --sky: #dee9f0; --blue: #bdd3e2; --ochre: #e6d190; --lav: #d1cde6;
     --line: rgb(48 23 40 / 0.22);
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --font-text: var(--sans); --font-body: var(--sans); --font-body-alt: var(--sans);
     font-family: var(--sans); color: var(--plum);
   }
   :global(:where(.hi p, .hi h1, .hi h2, .hi h3, .hi blockquote, .hi figure, .hi dl, .hi dd)) { margin: 0; }
@@ -591,8 +652,17 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   :global(.js) .hi-dot { transform: scale(0); transition: transform 0.45s var(--spring) calc(0.4s + var(--k) * 0.07s); }
   :global(.js) .is-in .hi-dot { transform: none; }
   .hi-matrix + *, .hi-scroll + .hi-note { margin-top: 20px; max-width: 760px; }
+  .hi-gaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: 56px; }
+  .hi-scroll ~ .hi-gaps { max-width: none; }
+  .hi-gaps li { padding-top: 20px; border-top: 1px solid var(--plum); }
+  .hi-gaps__title { margin: 0; font-weight: 300; font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .hi-gaps__to { margin-top: 14px !important; font: 400 clamp(21px, 1.85vw, 27px)/1.28 var(--forum); }
+  :global(html[lang="ja"]) .hi-gaps__to { font: 400 clamp(17px, 1.45vw, 20px)/1.65 var(--sans); }
+  .hi-gaps__to span { display: table; margin-bottom: 12px; padding: 4px 12px; border-radius: 99px; background: var(--blue); font: 400 12px/1.5 var(--sans); }
   .hi-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-  .hi-voices figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 330px; padding: 30px 28px; background: #fff; }
+  .hi-voices figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 330px; padding: 30px 28px; }
+  /* 色は、下の付箋の色分けと同じ（黄：デスクリサーチ、紫：インタビュー） */
+  .hi-voices .is-desk { background: var(--ochre); } .hi-voices .is-talk { background: var(--lav); }
   .hi-voices blockquote { font: 400 clamp(21px, 1.85vw, 27px)/1.28 var(--forum); }
   :global(html[lang="ja"]) .hi-voices blockquote { font: 300 clamp(17px, 1.45vw, 20px)/1.75 var(--sans); }
   .hi-voices figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; }
@@ -601,12 +671,11 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-wall__legend span { display: inline-flex; align-items: center; gap: 8px; }
   .hi-wall i { display: block; width: 14px; height: 14px; background: var(--ochre); }
   .hi-wall i.is-1 { background: #fff; } .hi-wall i.is-2 { background: #b9b2dc; }
-  .hi-wall__row { display: grid; grid-template-columns: 300px 1fr 60px; column-gap: 24px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; color: var(--soft); }
+  .hi-wall__row { display: grid; grid-template-columns: 340px 1fr 60px; column-gap: 24px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
   .hi-wall__row:last-child { border-bottom: 1px solid var(--line); }
-  .hi-wall__row.is-chosen { color: var(--plum); }
   .hi-wall__notes { display: flex; gap: 6px; }
   .hi-wall__notes i { flex: 0 1 44px; width: auto; height: auto; aspect-ratio: 1; }
-  .hi-wall__row:not(.is-chosen) .hi-wall__notes { opacity: 0.5; }
+  .hi-wall__row small { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 99px; background: var(--plum); color: #fff; font-size: 11px; line-height: 1.6; white-space: nowrap; }
   :global(.js) .hi-wall__notes i { opacity: 0; transform: translateY(-14px) rotate(-7deg); transition: opacity 0.3s calc(0.25s + var(--k) * 0.055s), transform 0.5s var(--spring) calc(0.25s + var(--k) * 0.055s); }
   :global(.js) .is-in .hi-wall__notes i { opacity: 1; transform: none; }
   .hi-wall__row b { font: 400 30px/1 var(--forum); text-align: right; }
@@ -711,6 +780,23 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .is-laptop::after { content: ""; position: absolute; left: -7.800%; right: -7.800%; top: 100%; height: 1.600cqw; border-radius: 0 0 3cqw 3cqw; background: linear-gradient(#ded6dc, #aaa1a8); box-shadow: 0 2cqw 3cqw rgb(48 23 40 / 0.18); }
 
   /* ---------- 06 UI ---------- */
+  .hi-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+  .hi-rules > li { display: flex; flex-direction: column; padding: 28px 24px 24px; background: #fff; }
+  .hi-rules > li > .hi-note span { margin-left: 12px; }
+  .hi-rules .hi-h3 { margin: 10px 0 36px; text-wrap: balance; }
+  :global(html[lang="ja"]) .hi-rules .hi-h3 { word-break: auto-phrase; }
+  .hi-part { display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.4 "Zen Kaku Gothic New", sans-serif; }
+  .hi-part small { display: block; font-size: 12px; line-height: 1.5; opacity: 0.85; }
+  .hi-part b { font: 400 29px/1.1 var(--forum); }
+  .hi-part em { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-style: normal; font-size: 12px; white-space: nowrap; }
+  .hi-part :global(svg) { flex: none; }
+  .hi-part__card { display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 11px 14px; border-radius: 17px; }
+  .hi-part__card.is-ochre { background: var(--ochre); } .hi-part__card.is-blue { background: var(--blue); } .hi-part__card.is-lav { background: var(--lav); }
+  .hi-part__card.is-plum { background: var(--plum); color: #eeece6; }
+  .hi-part__card.is-plum em { gap: 10px; }
+  .hi-part__pay { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px 0; }
+  .hi-part__pay b { font-size: 20px; }
+  .hi-head.is-logo { margin-top: clamp(90px, 9vw, 150px); }
   .hi-logo { display: grid; grid-template-columns: 2.050fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; margin-top: 22px; }
   .hi-logo > div { display: flex; align-items: center; justify-content: center; font: 400 clamp(34px, 3.900vw, 56px)/1 var(--forum); }
   .hi-logo .is-main { grid-row: span 2; min-height: clamp(260px, 33vw, 480px); background: var(--plum); color: #eeece6; font-size: clamp(56px, 7vw, 104px); }
@@ -775,6 +861,12 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-doc { width: min(1300px, 94vw); max-width: none; max-height: 92vh; padding: 0; border: 0; background: var(--linen); overflow: auto; overscroll-behavior: contain; }
   .hi-doc::backdrop { background: rgb(48 23 40 / 0.72); }
   .hi-doc img { width: 100%; min-width: 900px; height: auto; max-width: none; }
+  .hi-notes__in { display: grid; gap: 56px; padding: clamp(28px, 4vw, 56px); }
+  .hi-notes section { min-width: 0; }
+  .hi-notes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+  .hi-notes li { box-sizing: border-box; min-height: 140px; padding: 14px; background: var(--ochre); font-weight: 300; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  .hi-notes li.is-1 { background: #fff; } .hi-notes li.is-2 { background: var(--lav); }
+  .hi-notes small { display: block; margin-bottom: 6px; font-size: 11px; color: var(--soft); }
   .hi-doc__close { position: sticky; top: 12px; left: calc(100% - 56px); z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: -44px; border: 0; border-radius: 50%; background: var(--plum); color: #fff; font: 300 24px/1 var(--sans); cursor: pointer; }
 
   /* ---------- 動きを減らす設定の人には、最初から全部見せる ---------- */
@@ -785,6 +877,13 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     :global(.js) .hi :is(.hi-graph__band, .hi-wire circle, .hi-wire polygon) { opacity: 1; }
   }
 
+  /* ---------- 縦に長めの画面：表紙の左右の文字がスマホの絵に重なるので、上に並べる ---------- */
+  @media (min-width: 810px) and (max-aspect-ratio: 27/20) {
+    .hi-hero__side { top: 104px; }
+    .hi-hero__phones { padding-top: max(19vh, 180px); }
+    .hi-hero__phones .hi-phone { height: min(58vh, 80vw); }
+  }
+
   /* ---------- タブレット ---------- */
   @media (max-width: 1100px) {
     .hi-intro__block { width: 70%; }
@@ -793,6 +892,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-steps { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
     .hi-try .hi-stage { grid-template-columns: 1fr 397px; }
     .hi-wall__row { grid-template-columns: 220px 1fr 44px; }
+    .hi-rules { grid-template-columns: 1fr; }
+    .hi-rules .hi-h3 { margin-bottom: 24px; }
+    .hi-part { width: 100%; max-width: 420px; }
   }
 
   /* ---------- スマホ ---------- */
@@ -808,7 +910,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-intro__block, .hi-intro__block.is-1, .hi-intro__block.is-2 { width: 100%; margin-left: 0; }
     .hi-problems li { grid-template-columns: 56px 1fr auto; column-gap: 12px; padding: 28px 0; }
     .hi-problems__n { font-size: 34px; }
-    .hi-why, .hi-split, .hi-voices, .hi-stats, .hi-people, .hi-moments, .hi-pivots, .hi-fonts, .hi-learn, .hi-blue .hi-stage, .hi-try .hi-stage { grid-template-columns: 1fr; }
+    .hi-why, .hi-split, .hi-gaps, .hi-voices, .hi-stats, .hi-people, .hi-moments, .hi-pivots, .hi-fonts, .hi-learn, .hi-blue .hi-stage, .hi-try .hi-stage { grid-template-columns: 1fr; }
     .hi-split { row-gap: 18px; }
     .hi-stats { row-gap: 48px; }
     .hi-voices figure { min-height: 0; }

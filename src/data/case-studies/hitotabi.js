@@ -112,6 +112,13 @@ export default {
         ja: "塗り：対応、薄い紫：一部対応、線のみ：非対応。色のついた行：どの競合もできていないこと。2026年12月に各サービスで確認。Hitotabiの列は設計の目標です。",
       },
       link: { en: "See how I chose them", ja: "5社の選び方を見る" },
+      // 比較表からの結論
+      opportunity: { en: "Opportunity", ja: "機会" },
+      gaps: [
+        { title: { en: "Travellers from different cities", ja: "出発地のちがうメンバー" }, to: { en: "Put everyone in one trip", ja: "全員をひとつの旅程にまとめる" } },
+        { title: { en: "Booking for everyone, alone", ja: "一人で予約するのは大変" }, to: { en: "Invite links and a status view", ja: "招待リンクと、全員の状況が見える画面" } },
+        { title: { en: "Assistance inside the booking", ja: "予約の中でのサポート" }, to: { en: "Request in the flow, show the status", ja: "予約の流れの中で依頼でき、その状況が見える" } },
+      ],
     },
     voices: {
       title: "Desk research and interviews", num: "2.2",
@@ -127,6 +134,8 @@ export default {
         en: "I sorted the notes into five groups (five notes fit none of them) and chose the problems found in all three methods. I left out unclear totals, because four of the five services already show the full total.",
         ja: "付箋を5つのグループに分け（5枚は未分類）、3つの手法すべてで見つかった課題を選びました。合計金額のわかりにくさは、5社中4社がすでに合計を表示しているため外しました。",
       },
+      chosen: { en: "Chosen", ja: "選んだ課題" },
+      link: { en: "See all 57 notes", ja: "付箋57枚を見る" }, // 中身は hitotabi-figma/ の en.json と ja.json の wall
       kinds: { en: ["Desk research", "Competitors", "Interviews"], ja: ["デスクリサーチ", "競合分析", "インタビュー"] },
       // [デスクリサーチ, 競合分析, インタビュー] の枚数
       groups: [
@@ -223,9 +232,28 @@ export default {
   ui: {
     eyebrow: "06  /  User interface",
     title: "UI design",
-    logo: { title: "Logo", num: "6.1" },
+    // デザインの原則。絵は画面の部品を組んだもの（Hitotabi.astro）
+    principles: {
+      title: "Design principles", num: "6.1",
+      items: [
+        { label: "Simplicity", title: { en: "One booking, your way to pay", ja: "予約はひとつ、払い方は自由" } },
+        { label: "Inclusion", title: { en: "See where each request stands", ja: "頼んだことの状況が見える" } },
+        { label: "Clarity", title: { en: "Show progress, not personal information", ja: "個人情報は見せず、進み具合だけ" } },
+      ],
+      parts: {
+        groups: [["HND", { en: "Tokyo group", ja: "東京グループ" }], ["KIX", { en: "Osaka group", ja: "大阪グループ" }]],
+        people: { en: "3 people", ja: "3人" }, confirmed: { en: "Confirmed", ja: "確定" },
+        total: { en: "Flights and seats", ja: "合計　便と座席" }, pay: { en: "Payment", ja: "支払いへ" },
+        payers: [["KENTA", { en: "Tokyo and half of Osaka", ja: "東京の3人分と、大阪の半分" }, "¥616,000"], ["MISAKI", { en: "Rest of Osaka", ja: "大阪の残り" }, "¥262,000"]],
+        chair: { en: ["Wheelchair, ISAO", "From the airport to the seat"], ja: ["ISAOさんの車椅子", "空港から座席まで"] },
+        meal: { en: ["Meal for RYO", "No peanuts, sesame"], ja: ["RYOさんの対応食", "ピーナッツ、ごまを除く"] },
+        requested: { en: "Requested", ja: "申請中" }, done: { en: "Done", ja: "完了" }, todo: { en: "To do", ja: "未入力" },
+        contact: { en: "Contact", ja: "代表" },
+      },
+    },
+    logo: { title: "Logo", num: "6.2" },
     type: {
-      title: "Colors and typography", num: "6.2",
+      title: "Colors and typography", num: "6.3",
       forum: { en: "Large names and numbers", ja: "大きな名前と数字" }, zen: { en: "Reading text and buttons", ja: "読む文字とボタン" },
       sizes: [
         { k: "Title", px: 84, s: { en: "Osaka", ja: "Osaka" }, f: "forum" },
@@ -236,7 +264,7 @@ export default {
       swatches: [["Linen", "#EEECE6"], ["Plum", "#301728"], ["Ochre", "#E6D190"], ["Sky", "#BDD3E2"], ["Lavender", "#D1CDE6"], ["Yellow", "#FBFA78"]],
     },
     tryIt: {
-      title: "Try it.", num: "6.3",
+      title: "Try it.", num: "6.4",
       text: { en: "Press the screen to try the booking flow. Start as the organizer, or as a group that was invited.", ja: "画面を押して、予約の流れを試せます。幹事としても、招待されたグループとしても始められます。" },
       hint: { en: "Not sure where to press? Tap an empty area and the buttons light up. Flights, prices and names are samples.", ja: "どこを押せるか迷ったら、画面の空いているところを押してください。押せる場所が光ります。便名、金額、人の名前は見本です。" },
       src: "/prototypes/hitotabi/index.html",
