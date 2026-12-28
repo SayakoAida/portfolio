@@ -134,6 +134,8 @@ button.se::after{content:"";position:absolute;inset:-3px -2px}
 .embed body{background:var(--bg)}
 .embed main{display:block;padding:0;margin:0;min-height:0;max-width:none}
 .embed .phone{border-radius:0;box-shadow:none}
+/* ぼかしは枠の丸い角からはみ出して見えるので、埋め込みではグラデーションにする */
+.embed .bl{backdrop-filter:none;background:linear-gradient(#eeece600,#eeece6 55%)}
 </style>
 <script>
 if (new URLSearchParams(location.search).has('embed')) {
