@@ -79,3 +79,9 @@ npm run dev
 - 画像：今は Framer のサーバーから読み込んでいます。Framer を解約する前に画像を public/images/ に保存し、src/i18n/ui.js の `img()` を書き換えてください
 - フォント：見出しと名前は Romie、本文は PP Neue Montreal（どちらも public/fonts/ に同梱、ライセンス購入済み）。日本語の文字だけ Noto
 - 日本語訳：すべてたたき台です。自分の言葉に直してください
+
+## Hitotabi の2つのページ
+
+- `/works/hitotabi`：サイト用に組み直した版（`src/views/works/Hitotabi.astro`）
+- `/works/hitotabi-full`：Figma のレイアウトと文章をそのまま載せた版（`src/views/works/HitotabiFigma.astro`）。文章と大きさは `src/data/case-studies/hitotabi-figma/` の `en.json` と `ja.json`、動きは `src/styles/hitotabi-figma.css` と `src/components/case/FigmaNode.astro`。作品一覧にはまだ載せていないので、URL で開きます。
+- 紹介動画を `public/videos/` に置くと、両方のページに出ます。

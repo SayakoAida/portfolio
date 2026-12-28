@@ -1,0 +1,127 @@
+---
+// Figma のレイヤー1つを、そのままの大きさ、余白、色、文字で HTML にする部品（HitotabiFigma.astro が使う）。
+// 中のレイヤーは自分自身を呼び出して描く。動きは、レイヤーの名前ごとに決めている。
+import { withBase } from "../../i18n/ui.js";
+
+const { n, p, d, ctx, k = 0, quiet = false } = Astro.props;
+const { lang, ch } = ctx;
+const pic = (f) => withBase(`/images/hitotabi/${f}`);
+const scr = (f) => withBase(`/images/hitotabi/${lang}-${f}.webp`);
+const top = !p;
+
+const rgba = (c) => { const [h, a] = c.split("/"); return a ? `rgb(${parseInt(h.slice(1, 3), 16)} ${parseInt(h.slice(3, 5), 16)} ${parseInt(h.slice(5, 7), 16)} / ${a})` : h; };
+const AL = { MIN: "flex-start", MAX: "flex-end", CENTER: "center", BASELINE: "baseline", SPACE_BETWEEN: "space-between" };
+
+/* ---------- 大きさと位置 ---------- */
+const css = {};
+const abs = n.x !== undefined;
+const [sx, sy] = (n.s ?? "II").split("");
+if (!top) {
+  if (abs) { css.position = "absolute"; css.left = `${n.x}px`; css.top = `${n.y}px`; if (!(n.k === "t" && n.ar)) css.width = `${n.w}px`; }
+  else if (p.l === "H" && p.s?.[0] === "U" && sx === "I") { css.flex = "none"; css.width = `${n.w}px`; }
+  else if (p.l === "H") css.flex = sx === "I" ? (n.w < 60 && n.k !== "t" ? `none` : `0 1 ${n.w}px`) : "0 0 auto";
+  else if (sx === "I") css.width = p.s?.[0] !== "U" && n.w >= p.w - (p.p ? p.p[1] + p.p[3] : 0) - 1.5 ? "100%" : `${n.w}px`;
+  if (p.l === "H" && sx === "I" && n.w < 60 && n.k !== "t") css.width = `${n.w}px`;
+  if (n.k !== "t" && sy === "I") css[n.l ? "min-height" : "height"] = `${n.h}px`;
+}
+if (n.l) {
+  css.display = "flex"; css["flex-direction"] = n.l === "H" ? "row" : "column";
+  if (n.g) css.gap = `${n.g}px`;
+  css["justify-content"] = AL[n.pa]; css["align-items"] = AL[n.ca];
+  if (n.p && !top) css.padding = n.p.map((v) => `${v}px`).join(" ");
+  if (n.wr !== undefined) { css["flex-wrap"] = "wrap"; css["row-gap"] = `${n.wr}px`; }
+}
+if (n.f && !String(n.f[0]).startsWith("img:")) css.background = rgba(n.f[0]);
+if (n.st) {
+  const c = rgba(n.st[0]), w = n.st[1];
+  css["box-shadow"] = Array.isArray(w) ? (w[0] ? `inset 0 ${w[0]}px 0 ${c}` : `inset 0 -${w[2]}px 0 ${c}`) : `inset 0 0 0 ${w}px ${c}`;
+}
+if (n.c) css["border-radius"] = Array.isArray(n.c) ? n.c.map((v) => `${v}px`).join(" ") : n.c === "50%" ? "50%" : `${n.c}px`;
+if (n.cl && !n.l) css.overflow = "hidden";
+if (n.o !== undefined) css.opacity = n.o;
+if (n.ch?.some((c) => c.x !== undefined) && !abs) css.position = "relative";
+
+/* ---------- 役割（クラスと動き） ---------- */
+const cls = ["fg-n"];
+const name = n.n;
+let reveal = false, delay = 0.1 + (k % 3) * 0.12;
+const parent = p?.n ?? "";
+if (n.l === "H" && n.w >= 900 && !/^(Section header|Title row|Subhead|Stages|Legend|Stages|Row \/|Header row|Index row|Flow|Swatches|Sizes)/.test(name) && !(name === "Group" && /^(Golden|Next)/.test(parent))) cls.push("fg-stack");
+if (n.k !== "t" && /^(Golden|Scope|How|Emotional|Affinity|Index row|Flow|Swatches|Sizes|Panels|Primary|Wordmark|App icon|Analysis matrix|Section header|Title row|Key stat|Gap|Step|Persona \d|Moment|Preview|Legend|Stages|Row$|Icon$)/.test(name)) cls.push(`fg-${name.split(/[ /]/)[0].toLowerCase()}`);
+if (/^(Image \/|App cards|Cards$)/.test(name)) cls.push("fg-free");
+if (n.c === "50%" && n.w === 12) cls.push("fg-dot");
+if (name === "Arrow" && parent === "Flow") cls.push("fg-arrow");
+if (name === "New feature") cls.push("fg-spark");
+if (/^Image \/|^App cards/.test(name)) reveal = true;
+if (n.x !== undefined && n.k !== "t" && (/^Image \//.test(parent) || parent === "Cards")) { cls.push("fg-slide"); css["--k"] = k; }
+if (/^(Section header|Key stat|Flow|Swatches|Analysis matrix|Scope note|Persona \d|Moment|Card|Gap \d|Context$|Problem$|Primary|Wordmark|App icon|Subhead|Preview|Stages|Legend)/.test(name) && n.k !== "t") reveal = true;
+if (name === "Group" && /^(Ranked|Project facts|Evidence|Index row|Next steps)/.test(parent)) reveal = true;
+if (name === "Text" && /^Pivot/.test(parent)) { reveal = true; css["min-height"] = `${n.h}px`; cls.push("fg-ptext"); }
+if (["Fonts", "Sizes"].includes(parent)) reveal = true;
+if (parent === "Flow" || parent === "Swatches") css["--k"] = k;
+if (/^(Ranked|Next)/.test(parent) || /^(Section|Key|Flow|Swatches|Analysis|Subhead)/.test(name)) delay = 0.1;
+if (quiet) reveal = false;
+const inner = quiet || reveal;
+if (reveal) css["--delay"] = `${delay.toFixed(2)}s`;
+
+/* ---------- 文字 ---------- */
+const st = n.k === "t" ? d.st[n.t[0][0]] : null;
+const size = st?.[2] ?? 0;
+const text = n.k === "t" ? n.t.map(([s, c]) => [s, c.replace(/\u2028/g, "\n")]) : [];
+const title = n.k === "t" && size >= 120 && ch !== "c7" || (n.k === "t" && size === 120);
+const link = n.k === "t" && size === 16 && st[7] && { c3: "dc", c4: "dj", c8: "db" }[ch];
+const plain = text.map((x) => x[1]).join("");
+const words = !inner && n.k === "t" && !title && !link && (size >= 40 || (n.w >= 500 && size >= 16));
+const pop = n.k === "t" && size === 64 && /^0\d$/.test(plain);
+const count = n.k === "t" && size === 64 && /^\d+$/.test(plain) && !pop ? plain : undefined;
+if (n.k === "t") {
+  cls.push("fg-t", n.ar && !/\n/.test(plain) ? "is-line" : "is-para");
+  if (n.a) css["text-align"] = n.a === "R" ? "right" : "center";
+  if (!title && !link && !words && !inner && !reveal) { reveal = true; css["--delay"] = "0.1s"; }
+}
+if (parent === "How might we" && size === 44) css["--stagger"] = "0.04s";
+
+const style = Object.entries(css).map(([a, b]) => `${a}:${b}`).join(";");
+const c = cls.join(" ");
+const flat = style.replace(/(^|;)padding:[^;]*/, "").replace("min-height", "height") + `;flex:none;width:${n.w}px`;
+const R = reveal ? "" : undefined;
+const photo = String(n.f?.[0] ?? "").slice(4, 8);
+const next = { d, ctx, quiet: inner };
+const zoomable = /^Interview notes/.test(name);
+let li = 0;
+---
+{n.k === "t" ? (
+  title ? (
+    <Fragment>{ch === "intro" ? (
+      <h2 class={`${c} fg-title`} style={style} data-reveal="none" aria-label={plain.replace(/\n/g, " ")}>{text.map(([s, x]) => <span class={`fg-t${s}`} aria-hidden="true">{x.split(/([ \n])/).map((w) => w === "\n" ? <br /> : w === " " ? " " : <b>{[...w].map((l) => <i style={`--i:${li++}`}>{l}</i>)}</b>)}</span>)}</h2>
+    ) : (
+      <h2 class={`${c} fg-title fg-t${text[0][0]}`} style={style} data-reveal="none" aria-label={plain.replace(/\n/g, " ")}>{plain.split(/([ \n])/).map((w) => w === "\n" ? <br /> : w === " " ? " " : <b aria-hidden="true">{[...w].map((l) => <i style={`--i:${li++}`}>{l}</i>)}</b>)}</h2>
+    )}</Fragment>
+  ) : link ? (
+    <button type="button" class={`${c} fg-link`} style={style} data-doc={scr(link)} data-reveal>{text.map(([s, x]) => <span class={`fg-t${s}`}>{x}</span>)}</button>
+  ) : (
+    <p class={`${c} fg-t${text[0][0]}${pop ? " fg-pop" : ""}`} style={style} data-reveal={R} data-words={words ? "" : undefined} data-count={count}>{text.length === 1 ? plain : text.map(([s, x]) => <span class={`fg-t${s}`}>{x}</span>)}</p>
+  )
+) : n.k === "s" ? (
+  <span class={c} style={style} data-reveal={R} aria-hidden="true" set:html={d.sv[n.v]} />
+) : n.k === "rabbit" ? (
+  <img class={`${c} fg-rabbit`} style={style} src={pic("rabbit.png")} alt="" width="518" height="331" />
+) : ["graph", "wire", "wall"].includes(n.k) ? (
+  <slot name={n.k} />
+) : name === "Origin diagram" ? (
+  <img class={c} style={`${style};object-fit:cover`} src={pic("beach.webp")} alt={lang === "ja" ? "海辺に置かれた車椅子" : "A wheelchair on a beach"} width="835" height="318" loading="lazy" />
+) : photo === "746d" ? (
+  <img class={c} style={`${style};object-fit:cover;object-position:0 0`} src={pic("voice.webp")} alt={lang === "ja" ? "Trustpilot の口コミの画面" : "A review on Trustpilot"} width="772" height="520" loading="lazy" />
+) : ["d7b9", "d951"].includes(photo) ? (
+  <img class={c} style={flat} src={pic(photo === "d7b9" ? "misaki.webp" : "kenta.webp")} alt="" width="198" height="198" loading="lazy" />
+) : name.startsWith("Preview") ? (
+  <button type="button" class={c} style={`top:${n.y}px;width:${n.w}px`} data-doc={scr("db")} data-reveal aria-label={lang === "ja" ? "全体図を見る" : "See the full diagram"}><img src={scr("db")} alt="" loading="lazy" /></button>
+) : (
+  <div class={c} style={style} data-reveal={R} data-zoom={zoomable ? "" : undefined} tabindex={zoomable ? 0 : undefined} role={zoomable ? "button" : undefined} aria-label={zoomable ? (lang === "ja" ? "インタビューのメモを大きく見る" : "Enlarge the interview notes") : undefined}>
+    {n.ch?.map((x, i) => (
+      <Astro.self n={x} p={n} k={i} {...next}>
+        <slot name="graph" slot="graph" /><slot name="wire" slot="wire" /><slot name="wall" slot="wall" />
+      </Astro.self>
+    ))}
+  </div>
+)}
