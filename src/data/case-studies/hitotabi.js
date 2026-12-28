@@ -48,6 +48,18 @@ export default {
     ],
   },
 
+  // Index：概要の下と、広い画面では左の横にいつも出る。side は横に出す短い名前
+  index: [
+    { id: "problem", title: "Three problems", side: "Problem" },
+    { id: "research", title: "Research", side: "Research" },
+    { id: "personas", title: "Personas and journeys", side: "Personas" },
+    { id: "cases", title: "Golden use cases", side: "Use cases" },
+    { id: "ideation", title: "Ideation", side: "Ideation" },
+    { id: "ui", title: "UI design", side: "UI design" },
+    { id: "blueprint", title: "Service blueprint", side: "Blueprint" },
+    { id: "learnings", title: "Learnings", side: "Learnings" },
+  ],
+
   film: { label: "Film", alt: { en: "Hitotabi launch film", ja: "Hitotabiの紹介動画" } },
 
   problem: {
@@ -154,9 +166,9 @@ export default {
         ja: "手分けして別々に予約するときの手間を、公開されている調査や投稿で確かめました。付箋57枚には数えていません。",
       },
       items: [
-        { big: "54", unit: "%", title: { en: "Settling money paid upfront", ja: "立て替えたお金の精算" }, body: { en: "People who paid for the group worried most about sending payment reminders. For 45%, settling up took more than a day.", ja: "グループ旅行の立て替え役がいちばん気にしていたのは、支払いを催促すること。精算に1日より長くかかる人も45%いました。" }, source: "YouTrip, Singapore, 1,000 people, 2026" },
-        { big: "62.2", unit: "%", title: { en: "Lining up schedules", ja: "日程を合わせる" }, body: { en: "Among trip planners in Japan, this many found scheduling stressful, and 64.9% said the same about the budget.", ja: "旅行を計画する人が、日程の調整をストレスに挙げた割合です。予算の管理は64.9%でした。" }, source: "Klook, Japan, 263 respondents, 2026" },
-        { big: "1", unit: "", title: { en: "Helping relatives book", ja: "慣れていない家族の手伝い" }, body: { en: "Someone booked flights for older parents who are not used to phones, and asked how to check them in too. It is one voice, so it does not show how common this is.", ja: "携帯に不慣れな高齢の両親の航空券を予約し、チェックインも代わりにしたいという質問がありました。個人の声なので、どれだけ多いかはわかりません。" }, source: "Yahoo! Chiebukuro, Japan, 2023" },
+        { big: "54", unit: "%", title: { en: "Settling money paid upfront", ja: "立て替えたお金の精算" }, body: { en: "People who paid for the group worried most about sending payment reminders. For 45%, settling up took more than a day.", ja: "グループ旅行の立て替え役がいちばん気にしていたのは、支払いを催促すること。精算に1日より長くかかる人も45%いました。" }, source: { en: "Survey by YouTrip, a travel payment company. Singapore, 1,000 people, 2026", ja: "旅行用の決済サービス YouTrip の調査。シンガポール、1,000人、2026年" }, url: "https://techcoffeehouse.com/2026/09/20/1-in-3-singaporeans-fight-over-group-travel-costs/" },
+        { big: "62.2", unit: "%", title: { en: "Lining up schedules", ja: "日程を合わせる" }, body: { en: "Among trip planners in Japan, this many found scheduling stressful, and 64.9% said the same about the budget.", ja: "旅行を計画する人が、日程の調整をストレスに挙げた割合です。予算の管理は64.9%でした。" }, source: { en: "Survey by Klook, a travel booking company. 263 respondents in Japan, 2026", ja: "旅行予約サービス Klook の調査。日本の回答者263人、2026年" }, url: "https://prtimes.jp/main/html/rd/p/000000165.000029470.html" },
+        { big: "1", unit: { en: "voice", ja: "件の声" }, title: { en: "Helping relatives book", ja: "慣れていない家族の手伝い" }, body: { en: "Someone booked flights for older parents who are not used to phones, and asked how to check them in too. It is one voice, so it does not show how common this is.", ja: "携帯に不慣れな高齢の両親の航空券を予約し、チェックインも代わりにしたいという質問がありました。個人の声なので、どれだけ多いかはわかりません。" }, source: { en: "One post on Yahoo! Chiebukuro, a Q&A site. Japan, 2023", ja: "Yahoo!知恵袋の投稿1件、2023年" }, url: "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13286543648" },
       ],
     },
   },
@@ -164,7 +176,13 @@ export default {
   personas: {
     eyebrow: "03  /  Personas and journeys",
     title: "Two people, one trip",
-    lead: { en: "Based on the research, I created two personas:\nthe person who is invited and the person who organizes.", ja: "リサーチをもとに、\n招待される人と、まとめる人の2人を設定しました。" },
+    lead: { en: "Three groups travel together, but there are only two roles:\nthe person who organizes and the people who are invited.\nI made one persona for each role.", ja: "旅行するのは3つのグループですが、\n役割は「まとめる人」と「招待される人」の2つです。\nそれぞれ1人ずつ、ペルソナにしました。" },
+    // 3つのグループと2つの役割の関係
+    groups: [
+      { code: "HND", color: "ochre", img: "kenta", name: { en: "Tokyo group", ja: "東京グループ" }, role: { en: "Organizes: Kenta", ja: "まとめる人：健太" } },
+      { code: "KIX", color: "blue", img: "misaki", name: { en: "Osaka group", ja: "大阪グループ" }, role: { en: "Invited: Misaki", ja: "招待される人：美咲" } },
+      { code: "CTS", color: "lav", name: { en: "Sapporo group", ja: "札幌グループ" }, role: { en: "Invited: same role as Misaki", ja: "招待される人：美咲と同じ役割" } },
+    ],
     goals: "Goals", pains: "Pain points",
     people: [
       { img: "misaki", role: "Persona 1  /  Invited member", name: { en: "Misaki Nakamura, 35", ja: "中村 美咲、35歳" }, bio: { en: "Osaka. Flying to the wedding with family. One child has a food allergy.", ja: "大阪在住。家族で結婚式に参加。子どもに食物アレルギーがあります。" }, quote: { en: "“I worry whether my child’s meal request really reaches the airline.”", ja: "「子どもの食事の希望が、ちゃんと航空会社に届いているか心配です。」" }, goals: [{ en: "Enter my family’s details and meal myself, and see them confirmed", ja: "家族の情報と特別食を、自分で入れて確認する" }], pains: [{ en: "Not sure what the organizer needs, or where to request the meal", ja: "幹事に何を渡し、食事をどこで頼めばいいかわからない" }] },

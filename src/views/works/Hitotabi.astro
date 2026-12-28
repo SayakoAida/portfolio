@@ -19,7 +19,7 @@ const lines = (v) => String(pick(v)).split("\n");
 // 言語ごとの画面（en-m06.webp と ja-m06.webp など）と、共通の画像
 const scr = (name) => withBase(`/images/hitotabi/${lang}-${name}.webp`);
 const pic = (file) => withBase(`/images/hitotabi/${file}`);
-const { hero, intro, film, problem, research, personas, cases, ideation, ui, blueprint, learnings } = data;
+const { hero, intro, index, film, problem, research, personas, cases, ideation, ui, blueprint, learnings } = data;
 
 // 紹介動画。public/videos/ にその言語のファイルがあるときだけ出す
 const filmFile = `/videos/hitotabi-film-${lang}.mp4`;
@@ -98,6 +98,16 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
       </div>
     </section>
 
+    {/* ===== Index：概要の下 ===== */}
+    <nav class="hi-index" aria-label="Index">
+      <div class="hi-index__in">
+        <p class="hi-head" data-reveal><span>Index</span></p>
+        <ol>{index.map((c, k) => <li data-reveal style={`--delay:${(0.05 + (k % 4) * 0.08).toFixed(2)}s`}><a href={`#${c.id}`}><span>{`0${k + 1}`}</span>{c.title}</a></li>)}</ol>
+      </div>
+    </nav>
+    {/* 広い画面では、左の横にいつも出る */}
+    <nav class="hi-side" aria-label="Sections"><ol>{index.map((c, k) => <li><a href={`#${c.id}`}><span>{`0${k + 1}`}</span>{c.side}</a></li>)}</ol></nav>
+
     {/* ===== 紹介動画（ファイルを置くと出る） ===== */}
     {hasFilm && (
       <section class="hi-film">
@@ -106,7 +116,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     )}
 
     {/* ===== 01 課題 ===== */}
-    <section class="hi-lead is-linen">
+    <section class="hi-lead is-linen" id="problem" data-chapter>
       <p class="hi-eyebrow">{problem.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{problem.title}</h2>
       <p class="hi-lead__copy">{lines(problem.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
@@ -142,7 +152,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 02 リサーチ ===== */}
-    <section class="hi-lead is-sky">
+    <section class="hi-lead is-sky" id="research" data-chapter>
       <p class="hi-eyebrow">{research.eyebrow}</p>
       <p class="hi-bignum" data-reveal><span data-count={research.count}>{research.count}</span></p>
       <h2 class="hi-title is-after" data-words style="--stagger: 0.05s">{research.title}</h2>
@@ -212,10 +222,10 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
         <div class="hi-stats">
           {research.extra.items.map((s, k) => (
             <div data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
-              <p class="hi-stats__big"><span data-count={s.big}>{s.big}</span>{s.unit}</p>
+              <p class="hi-stats__big"><span data-count={s.big}>{s.big}</span>{s.unit === "%" ? "%" : <small>{pick(s.unit)}</small>}</p>
               <h3 class="hi-stats__title">{pick(s.title)}</h3>
               <p class="hi-text">{pick(s.body)}</p>
-              <p class="hi-note">{s.source}</p>
+              <p class="hi-note"><a href={s.url} target="_blank" rel="noopener">{pick(s.source)}</a></p>
             </div>
           ))}
         </div>
@@ -231,13 +241,22 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 03 ペルソナ ===== */}
-    <section class="hi-lead is-linen">
+    <section class="hi-lead is-linen" id="personas" data-chapter>
       <p class="hi-eyebrow">{personas.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{personas.title}</h2>
       <p class="hi-lead__copy">{lines(personas.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
     </section>
     <section class="hi-sec is-linen is-tight">
       <div class="hi-stage">
+        <ul class="hi-roles">
+          {personas.groups.map((g, k) => (
+            <li class={`is-${g.color}`} data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
+              <b>{g.code}</b>
+              <p>{pick(g.name)}<small>{pick(g.role)}</small></p>
+              {g.img && <img src={pic(`${g.img}.webp`)} alt="" width="198" height="198" loading="lazy" />}
+            </li>
+          ))}
+        </ul>
         <div class="hi-people">
           {personas.people.map((p, k) => (
             <article data-reveal style={`--delay:${0.1 + k * 0.15}s`}>
@@ -283,7 +302,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 04 ゴールデンユースケース ===== */}
-    <section class="hi-lead is-sky">
+    <section class="hi-lead is-sky" id="cases" data-chapter>
       <p class="hi-eyebrow">{cases.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{cases.title}</h2>
       <p class="hi-lead__copy">{lines(cases.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
@@ -310,7 +329,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 05 アイデア ===== */}
-    <section class="hi-lead is-linen">
+    <section class="hi-lead is-linen" id="ideation" data-chapter>
       <p class="hi-eyebrow">{ideation.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{ideation.title}</h2>
       <p class="hi-lead__copy">{lines(ideation.lead).map((l, i) => <>{i > 0 && <br class="dbr" />}<Phrases text={l} lang={lang} /></>)}</p>
@@ -348,7 +367,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 06 UI ===== */}
-    <section class="hi-lead is-sky">
+    <section class="hi-lead is-sky" id="ui" data-chapter>
       <p class="hi-eyebrow">{ui.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{ui.title}</h2>
     </section>
@@ -399,7 +418,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 斜めに並べた画面 ===== */}
-    <section class="hi-tilt" aria-hidden="true">
+    <section class="hi-tilt" data-parallax aria-hidden="true">
       <div class="hi-tilt__plane">
         {DESK.map((col, i) => <div class={`hi-tilt__col is-${i}`}>{col.map((d) => <img src={scr(d)} alt="" width="1296" height="810" loading="lazy" />)}</div>)}
       </div>
@@ -419,7 +438,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 07 全体の仕組み ===== */}
-    <section class="hi-sec is-sky hi-blue">
+    <section class="hi-sec is-sky hi-blue" id="blueprint" data-chapter>
       <div class="hi-stage">
         <div class="hi-blue__text">
           <p class="hi-eyebrow">{blueprint.eyebrow}</p>
@@ -432,7 +451,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 08 学び ===== */}
-    <section class="hi-lead is-linen">
+    <section class="hi-lead is-linen" id="learnings" data-chapter>
       <p class="hi-eyebrow">{learnings.eyebrow}</p>
       <h2 class="hi-title" data-words style="--stagger: 0.05s">{learnings.title}</h2>
     </section>
@@ -511,6 +530,31 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     scroller.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
     window.addEventListener("resize", move);
     move();
+  }
+
+  // 横の Index：今いる章に印を付ける。文字は下の背景に合わせて明るくし、絵や動画の上では隠す
+  const side = document.querySelector<HTMLElement>(".hi-side");
+  if (scroller && side) {
+    const links = [...side.querySelectorAll<HTMLAnchorElement>("a")];
+    const heads = [...document.querySelectorAll<HTMLElement>("[data-chapter]")];
+    const blocks = [...document.querySelectorAll<HTMLElement>(".hi > section, .hi > .hi-index")];
+    let wait = false;
+    const mark = () => {
+      wait = false;
+      const half = window.innerHeight / 2;
+      const now = heads.filter((h) => h.getBoundingClientRect().top < half).pop();
+      const areas = blocks.map((b) => ({ b, r: b.getBoundingClientRect() }));
+      links.forEach((a) => {
+        if (now && a.hash === `#${now.id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        const q = a.getBoundingClientRect(), y = q.top + q.height / 2;
+        const on = areas.find(({ r }) => r.top <= y && r.bottom > y)?.b;
+        a.classList.toggle("is-light", !!on?.matches(".hi-hmw"));
+        a.classList.toggle("is-off", !on || on.matches(".hi-hero, .hi-intro, .hi-index, .hi-film, .hi-two, .hi-row, .hi-tilt"));
+      });
+    };
+    scroller.addEventListener("scroll", () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener("resize", mark);
+    mark();
   }
 
   // 図を開く、閉じる
@@ -601,6 +645,25 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-intro__block.is-2 { margin-left: 63.15%; }
   .hi-intro__block .hi-head { margin-bottom: 14px; }
 
+  /* ---------- Index ---------- */
+  .hi-index { background: var(--linen); padding-bottom: clamp(90px, 9vw, 170px); }
+  .hi-index__in { width: min(1520px, 100% - clamp(var(--pad), 10.4vw, 200px) * 2); margin-inline: auto; }
+  .hi-index ol { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; }
+  .hi-index li { border-top: 1px solid var(--line); }
+  .hi-index a { display: flex; align-items: baseline; gap: 14px; padding: 16px 12px 30px 0; font: 400 clamp(18px, 1.5vw, 22px)/1.3 var(--forum); color: inherit; text-decoration: none; transition: transform 0.4s var(--ease-appear); }
+  .hi-index a span { font: 400 13px/1 var(--sans); color: var(--soft); }
+  .hi-index a:hover { transform: translateX(6px); }
+  .hi-side { display: none; }
+  @media (min-width: 1280px) and (min-height: 560px) {
+    .hi-side { display: block; position: fixed; left: 18px; top: 50%; z-index: 5; transform: translateY(-50%); pointer-events: none; }
+    .hi-side a { display: flex; gap: 6px; padding: 5px 0; font: 400 11px/1.4 var(--sans); color: var(--plum); text-decoration: none; opacity: 0.55; pointer-events: auto; transition: opacity 0.25s, color 0.25s; }
+    .hi-side a:hover, .hi-side a[aria-current] { opacity: 1; }
+    .hi-side a[aria-current] { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .hi-side a.is-light { color: #f4f3ef; }
+    .hi-side a.is-off { opacity: 0; pointer-events: none; }
+    .hi-side a.is-off:focus-visible { opacity: 1; background: var(--linen); color: var(--plum); }
+  }
+
   .hi-film { background: var(--plum); }
   .hi-film video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 100vh; background: var(--plum); }
 
@@ -682,6 +745,8 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: 56px; }
   .hi-stats > div { border-top: 1px solid var(--plum); padding-top: 22px; }
   .hi-stats__big { font: 400 clamp(64px, 7.4vw, 118px)/1 var(--forum); }
+  .hi-stats__big small { margin-left: 10px; font: 400 18px/1 var(--sans); }
+  .hi-stats .hi-note a { color: inherit; text-underline-offset: 3px; }
   .hi-stats__title { margin: 14px 0 8px; font-weight: 400; font-size: 17px; line-height: 1.5; }
   .hi-stats .hi-note { margin-top: 14px; }
 
@@ -693,6 +758,13 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-two .is-b { left: 50.4%; top: 5.500%; transform: rotate(8deg); }
 
   /* ---------- 03 ペルソナ ---------- */
+  .hi-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .hi-roles li { display: flex; align-items: center; gap: 16px; min-height: 92px; box-sizing: border-box; padding: 14px 20px; border-radius: 20px; }
+  .hi-roles .is-ochre { background: var(--ochre); } .hi-roles .is-blue { background: var(--blue); } .hi-roles .is-lav { background: var(--lav); }
+  .hi-roles b { font: 400 34px/1 var(--forum); }
+  .hi-roles p { font-size: 15px; line-height: 1.5; }
+  .hi-roles small { display: block; font-size: 13px; }
+  .hi-roles img { width: 48px; height: 48px; margin-left: auto; border-radius: 50%; }
   .hi-people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .hi-people article { background: #fff; padding: clamp(24px, 2.8vw, 40px); }
   .hi-people header { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: center; }
@@ -828,8 +900,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-tilt { position: relative; aspect-ratio: 1446 / 900; overflow: hidden; background: #aecbe0; }
   .hi-tilt__plane { position: absolute; left: -30%; top: -22%; width: 160%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.800%; transform: rotate(-12deg); }
   .hi-tilt__col { display: flex; flex-direction: column; gap: clamp(8px, 1.800vw, 28px); }
-  .hi-tilt__col.is-1 { transform: translateY(4%); }
-  .hi-tilt__col.is-2 { transform: translateY(6%); }
+  .hi-tilt__col.is-0 { transform: translateY(calc(var(--p, 0) * 7%)); }
+  .hi-tilt__col.is-1 { transform: translateY(calc(4% + var(--p, 0) * -8%)); }
+  .hi-tilt__col.is-2 { transform: translateY(calc(6% + var(--p, 0) * 9%)); }
   .hi-tilt img { width: 100%; height: auto; border-radius: 1.400vw; box-shadow: 0 1.500vw 3vw rgb(48 23 40 / 0.1); }
 
   /* ---------- 触れるモックアップ ---------- */
@@ -890,6 +963,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-intro__block.is-1 { margin-left: 15%; }
     .hi-intro__block.is-2 { margin-left: 30%; }
     .hi-steps { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+    .hi-index ol { grid-template-columns: 1fr 1fr; }
+    .hi-index a { padding-bottom: 18px; }
+    .hi-roles { grid-template-columns: 1fr; }
     .hi-try .hi-stage { grid-template-columns: 1fr 397px; }
     .hi-wall__row { grid-template-columns: 220px 1fr 44px; }
     .hi-rules { grid-template-columns: 1fr; }
@@ -905,12 +981,14 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-hero__side { top: 86px; }
     .is-left { left: var(--pad); } .hi-hero__side.is-right { right: var(--pad); }
     .hi-hero__phones { padding-top: 24vh; }
+    .hi-index ol { grid-template-columns: 1fr; }
+    .hi-index a { padding: 13px 0; }
     .hi-hero__phones .hi-phone { height: auto; width: 43vw; }
     .hi-hero__name { font-size: 27vw; bottom: 0.02em; }
     .hi-intro__block, .hi-intro__block.is-1, .hi-intro__block.is-2 { width: 100%; margin-left: 0; }
     .hi-problems li { grid-template-columns: 56px 1fr auto; column-gap: 12px; padding: 28px 0; }
     .hi-problems__n { font-size: 34px; }
-    .hi-why, .hi-split, .hi-gaps, .hi-voices, .hi-stats, .hi-people, .hi-moments, .hi-pivots, .hi-fonts, .hi-learn, .hi-blue .hi-stage, .hi-try .hi-stage { grid-template-columns: 1fr; }
+    .hi-why, .hi-split, .hi-gaps, .hi-roles, .hi-voices, .hi-stats, .hi-people, .hi-moments, .hi-pivots, .hi-fonts, .hi-learn, .hi-blue .hi-stage, .hi-try .hi-stage { grid-template-columns: 1fr; }
     .hi-split { row-gap: 18px; }
     .hi-stats { row-gap: 48px; }
     .hi-voices figure { min-height: 0; }
