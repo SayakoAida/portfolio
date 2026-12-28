@@ -19,11 +19,11 @@ if (edition) {
   <p class="body">{t("common.otherProject")}</p>
   <div class="other__items">
     <a class="other__item" href={projectHref(prev, lang, edition)}>
-      <img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" />
+      <img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" style={prev.thumbAt ? `object-position: ${prev.thumbAt}` : undefined} />
       <span class="other__name h5">{"‹\u00a0" + tr(prev.title, lang)}</span>
     </a>
     <a class="other__item other__item--next" href={projectHref(nxt, lang, edition)}>
-      <img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" />
+      <img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" style={nxt.thumbAt ? `object-position: ${nxt.thumbAt}` : undefined} />
       <span class="other__name h5">{tr(nxt.title, lang) + "\u00a0›"}</span>
     </a>
   </div>

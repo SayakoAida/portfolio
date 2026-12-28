@@ -206,7 +206,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 2台の画面 ===== */}
-    <section class="hi-two" data-parallax>
+    <section class="hi-two">
       <div class="hi-two__phones">
         <div class="hi-phone is-a"><div><img src={scr("o04")} alt="Meals screen" width="750" height="1624" loading="lazy" /></div></div>
         <div class="hi-phone is-b"><div><img src={scr("o02")} alt="Travellers screen" width="750" height="1624" loading="lazy" /></div></div>
@@ -323,7 +323,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 並べたデバイス ===== */}
-    <section class="hi-row" data-parallax>
+    <section class="hi-row">
       <div class="hi-row__floor"></div>
       <div class="hi-device is-tablet"><img src={scr("d08")} alt="Seats on a tablet" width="1296" height="810" loading="lazy" /></div>
       <div class="hi-phone"><div><img src={scr("m07")} alt="Flights on a phone" width="750" height="1624" loading="lazy" /></div></div>
@@ -358,7 +358,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 斜めに並べた画面 ===== */}
-    <section class="hi-tilt" data-parallax aria-hidden="true">
+    <section class="hi-tilt" aria-hidden="true">
       <div class="hi-tilt__plane">
         {DESK.map((col, i) => <div class={`hi-tilt__col is-${i}`}>{col.map((d) => <img src={scr(d)} alt="" width="1296" height="810" loading="lazy" />)}</div>)}
       </div>
@@ -620,8 +620,8 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-two { background: radial-gradient(120% 100% at 25% 10%, #e8e3da, #d6cfc5 60%, #c9c1b6); overflow: hidden; }
   .hi-two__phones { position: relative; width: min(1446px, 100%); aspect-ratio: 1446 / 964; margin-inline: auto; }
   .hi-two .hi-phone { position: absolute; width: 20.4%; }
-  .hi-two .is-a { left: 28.6%; top: 32%; transform: translateY(calc(var(--p, 0) * -4%)) rotate(-14deg); }
-  .hi-two .is-b { left: 50.4%; top: 5.500%; transform: translateY(calc(var(--p, 0) * -16%)) rotate(8deg); }
+  .hi-two .is-a { left: 28.6%; top: 32%; transform: rotate(-14deg); }
+  .hi-two .is-b { left: 50.4%; top: 5.500%; transform: rotate(8deg); }
 
   /* ---------- 03 ペルソナ ---------- */
   .hi-people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -701,12 +701,12 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-row { position: relative; aspect-ratio: 1446 / 860; overflow: hidden; background: #e4dfd8; }
   .hi-row__floor { position: absolute; inset: 77% 0 0; background: linear-gradient(#d3cdc5, #dcd6ce 45%, #e4dfd8); }
   .hi-row > :not(.hi-row__floor) { position: absolute; bottom: 20%; }
-  .hi-row .hi-phone { left: 39.7%; width: 15.2%; transform: translateX(calc(var(--p, 0) * -4%)); }
+  .hi-row .hi-phone { left: 39.7%; width: 15.2%; }
   .hi-device { container-type: inline-size; }
   .hi-device img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1.9cqw solid #14100f; }
-  .hi-row .is-tablet { left: -17.2%; width: 52.200%; transform: translateX(calc(var(--p, 0) * -3%)); }
+  .hi-row .is-tablet { left: -17.2%; width: 52.200%; }
   .is-tablet img { border-width: 2.300cqw; border-radius: 3.400cqw; box-shadow: 0 2cqw 4cqw rgb(48 23 40 / 0.2); }
-  .hi-row .is-laptop { left: 63.3%; width: 54.300%; bottom: 21%; transform: translateX(calc(var(--p, 0) * -6%)); }
+  .hi-row .is-laptop { left: 63.3%; width: 54.300%; bottom: 21%; }
   .is-laptop img { border-radius: 2.500cqw 2.500cqw 0 0; border-bottom-width: 3cqw; }
   .is-laptop::after { content: ""; position: absolute; left: -7.800%; right: -7.800%; top: 100%; height: 1.600cqw; border-radius: 0 0 3cqw 3cqw; background: linear-gradient(#ded6dc, #aaa1a8); box-shadow: 0 2cqw 3cqw rgb(48 23 40 / 0.18); }
 
@@ -742,9 +742,8 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-tilt { position: relative; aspect-ratio: 1446 / 900; overflow: hidden; background: #aecbe0; }
   .hi-tilt__plane { position: absolute; left: -30%; top: -22%; width: 160%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.800%; transform: rotate(-12deg); }
   .hi-tilt__col { display: flex; flex-direction: column; gap: clamp(8px, 1.800vw, 28px); }
-  .hi-tilt__col.is-0 { transform: translateY(calc(var(--p, 0) * 7%)); }
-  .hi-tilt__col.is-1 { transform: translateY(calc(4% + var(--p, 0) * -8%)); }
-  .hi-tilt__col.is-2 { transform: translateY(calc(6% + var(--p, 0) * 9%)); }
+  .hi-tilt__col.is-1 { transform: translateY(4%); }
+  .hi-tilt__col.is-2 { transform: translateY(6%); }
   .hi-tilt img { width: 100%; height: auto; border-radius: 1.400vw; box-shadow: 0 1.500vw 3vw rgb(48 23 40 / 0.1); }
 
   /* ---------- 触れるモックアップ ---------- */

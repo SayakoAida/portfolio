@@ -30,7 +30,7 @@ const title = (p) => String(tr(p.title, lang)).replace(/\u00a0/g, " ");
         {works.map((p) => (
           <a class="work roll-host" href={projectHref(p, lang, edition)} data-cats={p.cats.join(" ")}>
             <div class="work__inner" data-reveal style="--dur: 1s">
-              <div class="work__img"><img src={img(p.thumb ?? p.hero, 800)} alt={tr(p.title, lang)} loading="lazy" /></div>
+              <div class="work__img"><img src={img(p.thumb ?? p.hero, 800)} alt={tr(p.title, lang)} loading="lazy" style={p.thumbAt ? `object-position: ${p.thumbAt}` : undefined} /></div>
               <div class="work__text">
                 <p class="work__title h5"><span class="roll"><span>{title(p)}</span><span aria-hidden="true">{title(p)}</span></span></p>
                 <p class="work__desc body">{tr(p.desc, lang)}</p>
