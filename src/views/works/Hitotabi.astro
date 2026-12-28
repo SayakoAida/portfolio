@@ -609,14 +609,15 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
 <style>
   /* ---------- 共通 ---------- */
   .hi {
-    --sans: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    --sans: "PP Neue Montreal Text", "Helvetica Neue", Arial, "Zen Kaku Gothic New", sans-serif;
     --forum: "Forum", "Zen Kaku Gothic New", serif;
     --plum: #301728; --soft: #63495b; --linen: #f4f3ef; --sky: #dee9f0; --blue: #bdd3e2; --ochre: #e6d190; --lav: #d1cde6;
     --line: rgb(48 23 40 / 0.22);
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --font-text: var(--sans); --font-body: var(--sans); --font-body-alt: var(--sans);
     font-family: var(--sans); color: var(--plum);
   }
+  /* 本文の書体：英語版は PP Neue Montreal、日本語版は Zen Kaku Gothic New */
+  :global(html[lang="ja"]) .hi { --sans: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; --font-text: var(--sans); --font-body: var(--sans); --font-body-alt: var(--sans); }
   :global(:where(.hi p, .hi h1, .hi h2, .hi h3, .hi blockquote, .hi figure, .hi dl, .hi dd)) { margin: 0; }
   :global(:where(.hi ul, .hi ol)) { list-style: none; margin: 0; padding: 0; }
   .hi > section { overflow-x: clip; }
