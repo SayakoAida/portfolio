@@ -26,7 +26,7 @@ export default {
           type: ["Concept Project"],
           year: "2026",
           location: "Toronto, Canada",
-          contribution: ["UX Research", "UX/UI Design", "Prototyping", "Visual Design", "Film"],
+          contribution: { en: ["UX Research", "UX/UI Design", "Prototyping", "Visual Design", "AI Promo Video"], ja: ["UX Research", "UX/UI Design", "Prototyping", "Visual Design", "AI PV"] },
           team: ["Solo designer", "mentored by Kevin Gao"],
           tools: ["Figma", "Claude"],
         },
@@ -60,7 +60,7 @@ export default {
     { id: "learnings", title: "Learnings", side: "Learnings" },
   ],
 
-  film: { label: "Film", play: { en: "Play", ja: "再生" }, pause: { en: "Pause", ja: "停止" }, sound: { en: "Sound on", ja: "音を出す" }, mute: { en: "Sound off", ja: "音を消す" }, alt: { en: "Hitotabi launch film", ja: "Hitotabiの紹介動画" } },
+  film: { label: { en: "AI promo video", ja: "AI PV" }, play: { en: "Play", ja: "再生" }, pause: { en: "Pause", ja: "停止" }, sound: { en: "Sound on", ja: "音を出す" }, mute: { en: "Sound off", ja: "音を消す" }, alt: { en: "Hitotabi AI promo video", ja: "HitotabiのAI PV" } },
 
   problem: {
     eyebrow: "01  /  Problem",
