@@ -111,7 +111,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     {/* ===== 紹介動画（ファイルを置くと出る） ===== */}
     {hasFilm && (
       <section class="hi-film">
-        <video src={withBase(filmFile)} aria-label={pick(film.alt)} controls playsinline preload="metadata"></video>
+        <video src={withBase(filmFile)} poster={scr("film")} aria-label={pick(film.alt)} controls playsinline preload="metadata"></video>
       </section>
     )}
 
@@ -425,6 +425,10 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     </section>
 
     {/* ===== 触れるモックアップ。public/prototypes/hitotabi/ の HTML を埋め込む ===== */}
+    {/* パソコンでは、作った HTML をそのまま一面で（左に入口、右に画面の一覧）。せまい画面では下の電話だけ */}
+    <section class="hi-app">
+      <iframe src={withBase(`${ui.tryIt.src}?site&lang=${lang}`)} title="Hitotabi interactive prototype" loading="lazy"></iframe>
+    </section>
     <section class="hi-try">
       <div class="hi-stage">
         <div class="hi-try__text">
@@ -549,7 +553,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
         const q = a.getBoundingClientRect(), y = q.top + q.height / 2;
         const on = areas.find(({ r }) => r.top <= y && r.bottom > y)?.b;
         a.classList.toggle("is-light", !!on?.matches(".hi-hmw"));
-        a.classList.toggle("is-off", !on || on.matches(".hi-hero, .hi-intro, .hi-index, .hi-film, .hi-two, .hi-row, .hi-tilt"));
+        a.classList.toggle("is-off", !on || on.matches(".hi-hero, .hi-intro, .hi-index, .hi-film, .hi-two, .hi-row, .hi-tilt, .hi-app"));
       });
     };
     scroller.addEventListener("scroll", () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
@@ -906,6 +910,10 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-tilt img { width: 100%; height: auto; border-radius: 1.400vw; box-shadow: 0 1.500vw 3vw rgb(48 23 40 / 0.1); }
 
   /* ---------- 触れるモックアップ ---------- */
+  .hi-app { background: #e1ded6; }
+  .hi-app iframe { display: block; width: 100%; height: clamp(680px, 100vh, 960px); border: 0; }
+  @media (min-width: 900px) { .hi > .hi-try { display: none; } }
+  @media (max-width: 899px) { .hi-app { display: none; } }
   .hi-try { background: #fff; padding: clamp(80px, 8vw, 150px) 0; }
   .hi-try .hi-stage { display: grid; grid-template-columns: 1fr 397px 1fr; column-gap: clamp(28px, 5vw, 80px); align-items: center; }
   .hi-try__title { font: 400 clamp(44px, 4.600vw, 68px)/1 var(--forum); margin-bottom: 20px; }
