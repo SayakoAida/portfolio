@@ -252,8 +252,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
           {personas.groups.map((g, k) => (
             <li class={`is-${g.color}`} data-reveal style={`--delay:${0.1 + k * 0.12}s`}>
               <b>{g.code}</b>
-              <p>{pick(g.name)}<small>{pick(g.role)}</small></p>
-              {g.img && <img src={pic(`${g.img}.webp`)} alt="" width="198" height="198" loading="lazy" />}
+              <h3 class="hi-stats__title">{pick(g.name)}</h3>
+              <p class="hi-text">{pick(g.role)}</p>
+              <p class="hi-note">{pick(g.how)}</p>
             </li>
           ))}
         </ul>
@@ -768,13 +769,13 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-two .is-b { left: 53%; top: 17%; transform: rotate(8deg); }
 
   /* ---------- 03 ペルソナ ---------- */
-  .hi-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-  .hi-roles li { display: flex; align-items: center; gap: 16px; min-height: 92px; box-sizing: border-box; padding: 14px 20px; border-radius: 20px; }
-  .hi-roles .is-ochre { background: var(--ochre); } .hi-roles .is-blue { background: var(--blue); } .hi-roles .is-lav { background: var(--lav); }
-  .hi-roles b { font: 400 34px/1 var(--forum); }
-  .hi-roles p { font-size: 15px; line-height: 1.5; }
-  .hi-roles small { display: block; font-size: 13px; }
-  .hi-roles img { width: 48px; height: 48px; margin-left: auto; border-radius: 50%; }
+  .hi-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-bottom: clamp(64px, 6vw, 100px); }
+  .hi-roles li { position: relative; padding-top: 24px; border-top: 1px solid var(--plum); }
+  /* グループの色は、線の左はしに小さく置く */
+  .hi-roles li::before { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 5px; background: var(--c); }
+  .hi-roles .is-ochre { --c: var(--ochre); } .hi-roles .is-blue { --c: var(--blue); } .hi-roles .is-lav { --c: #b9b2dc; }
+  .hi-roles b { font: 400 clamp(56px, 6vw, 92px)/1 var(--forum); }
+  .hi-roles .hi-note { margin-top: 4px; }
   .hi-people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .hi-people article { background: #fff; padding: clamp(24px, 2.8vw, 40px); }
   .hi-people header { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: center; }
@@ -979,7 +980,6 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-steps { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
     .hi-index ol { grid-template-columns: 1fr 1fr; }
     .hi-index a { padding-bottom: 18px; }
-    .hi-roles { grid-template-columns: 1fr; }
     .hi-try .hi-stage { grid-template-columns: 1fr 397px; }
     .hi-wall__row { grid-template-columns: 220px 1fr 44px; }
     .hi-rules { grid-template-columns: 1fr; }
@@ -1005,6 +1005,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-why, .hi-split, .hi-gaps, .hi-roles, .hi-voices, .hi-stats, .hi-people, .hi-moments, .hi-pivots, .hi-fonts, .hi-learn, .hi-blue .hi-stage, .hi-try .hi-stage { grid-template-columns: 1fr; }
     .hi-split { row-gap: 18px; }
     .hi-stats { row-gap: 48px; }
+    .hi-roles { row-gap: 40px; }
     .hi-voices figure { min-height: 0; }
     /* 比較表は横にずらして見る。機能の名前の列だけ左に残す */
     .hi-matrix { min-width: 640px; margin-top: 32px; }

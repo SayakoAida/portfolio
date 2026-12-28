@@ -179,9 +179,9 @@ export default {
     lead: { en: "Three groups travel together, but there are only two roles:\nthe person who organizes and the people who are invited.\nI made one persona for each role.", ja: "旅行するのは3つのグループですが、\n役割は「まとめる人」と「招待される人」の2つです。\nそれぞれ1人ずつ、ペルソナにしました。" },
     // 3つのグループと2つの役割の関係
     groups: [
-      { code: "HND", color: "ochre", img: "kenta", name: { en: "Tokyo group", ja: "東京グループ" }, role: { en: "Organizes: Kenta", ja: "まとめる人：健太" } },
-      { code: "KIX", color: "blue", img: "misaki", name: { en: "Osaka group", ja: "大阪グループ" }, role: { en: "Invited: Misaki", ja: "招待される人：美咲" } },
-      { code: "CTS", color: "lav", name: { en: "Sapporo group", ja: "札幌グループ" }, role: { en: "Invited: same role as Misaki", ja: "招待される人：美咲と同じ役割" } },
+      { code: "HND", color: "ochre", name: { en: "Tokyo group", ja: "東京グループ" }, role: { en: "Organizer: Kenta", ja: "まとめる人：健太" }, how: { en: "Books flights for Tokyo and Osaka", ja: "東京と大阪の便をまとめて予約" } },
+      { code: "KIX", color: "blue", name: { en: "Osaka group", ja: "大阪グループ" }, role: { en: "Invited: Misaki", ja: "招待される人：美咲" }, how: { en: "Adds details, and Kenta books the flights", ja: "情報を入力し、便は健太が予約" } },
+      { code: "CTS", color: "lav", name: { en: "Sapporo group", ja: "札幌グループ" }, role: { en: "Invited: a group that books its own flights", ja: "招待される人：自分たちで予約するグループ" }, how: { en: "Shares arrival times in the same trip", ja: "到着時刻は、同じ旅行の中で共有" } },
     ],
     goals: "Goals", pains: "Pain points",
     people: [
