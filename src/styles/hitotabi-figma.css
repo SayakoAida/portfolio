@@ -60,7 +60,7 @@
 .fg-primary, .fg-wordmark, .fg-app { display: flex; align-items: center; justify-content: center; }
 .fg-app > .fg-icon { position: relative !important; left: auto !important; top: auto !important; flex: none; }
 .fg-primary > .fg-t, .fg-wordmark > * { position: static !important; }
-.fg-wordmark { flex-direction: row-reverse; gap: 16px; }
+.fg-wordmark { flex-direction: column-reverse; gap: 14px; }
 .fg-preview { position: absolute; right: var(--side); padding: 0; border: 0; background: none; cursor: zoom-in; }
 .fg-preview img { display: block; width: 100%; height: auto; }
 .fg-graph { width: 100%; height: 230px; }
