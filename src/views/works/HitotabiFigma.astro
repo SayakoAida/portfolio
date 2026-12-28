@@ -183,7 +183,10 @@ const bg = (c) => d.ch[c].f?.[0] ?? "#ffffff";
       </div>
     </section>
 
-    {/* ===== 触れるモックアップ ===== */}
+    {/* ===== 触れるモックアップ ===== パソコンでは作った HTML をそのまま（左に入口、右に画面の一覧）。スマホでは電話の画面だけ */}
+    <section class="fg-app-full">
+      <iframe src={withBase(`${ui.tryIt.src}?site&lang=${lang}`)} title="Hitotabi interactive prototype" loading="lazy"></iframe>
+    </section>
     <section class="fg fg-try">
       <div class="fg-try__text"><h3 data-words>{ui.tryIt.title}</h3><p data-words>{lang === "ja" ? "画面を押して、\n予約の流れを試せます。" : "Press the screen\nto try the booking flow."}</p></div>
       <div class="fg-try__phone" data-reveal><iframe src={withBase(`${ui.tryIt.src}?embed&lang=${lang}`)} title="Hitotabi interactive prototype" loading="lazy" width="375" height="812"></iframe></div>

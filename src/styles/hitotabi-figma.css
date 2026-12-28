@@ -89,7 +89,11 @@
 .hi-doc.is-notes { width: fit-content; max-width: 94vw; background: #eeece6; }
 .hi-doc img[hidden] { display: none; }
 
-/* 触れるモックアップ */
+/* 触れるモックアップ：パソコンでは HTML 全体を画面の高さに合わせて、スマホでは電話の画面だけ */
+.fg-app-full { background: #e1ded6; }
+.fg-app-full iframe { display: block; width: 100%; height: clamp(680px, 100vh, 960px); border: 0; }
+@media (min-width: 900px) { .hi > .fg-try { display: none; } }
+@media (max-width: 899px) { .fg-app-full { display: none; } }
 .fg-try { position: relative; display: flex; justify-content: center; padding: 80px 0; background: #fff; color: #301728; }
 .fg-try__phone { width: 375px; height: 812px; border-radius: 48px; overflow: hidden; background: #eeece6; }
 .fg-try__phone iframe { display: block; width: 375px; height: 812px; border: 0; }
@@ -149,7 +153,7 @@
   .fg-panels > * { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 180px !important; }
   .fg-panels > .fg-primary { grid-column: 1 / -1; height: 240px !important; }
   .fg-wordmark { gap: 8px; }
-  .fg-wordmark .fg-rabbit { width: 40px !important; }
+  .fg-wordmark .fg-rabbit { width: 40px !important; height: auto !important; }
   .fg-persona .fg-row { flex-direction: column !important; }
   .fg-persona .fg-row > * { width: 100%; flex: none !important; }
   .fg-persona, .fg-moment { min-height: 0 !important; padding: 24px !important; }

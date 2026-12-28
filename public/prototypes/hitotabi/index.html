@@ -129,6 +129,8 @@ button.se::after{content:"";position:absolute;inset:-3px -2px}
 <nav class="list" id="list" aria-label="画面一覧"></nav>
 </main>
 <style>
+/* サイトのページに全体を入れるとき（?site）：サイトのメニューと重ならないように上を空ける */
+@media(min-width:701px){.site main{padding-top:84px}.site .list{max-height:calc(100dvh - 108px)}}
 /* ケーススタディのページに埋め込むとき（?embed）：電話の画面だけを見せる */
 .embed #bar,.embed aside,.embed .list{display:none!important}
 .embed body{background:var(--bg)}
@@ -138,6 +140,7 @@ button.se::after{content:"";position:absolute;inset:-3px -2px}
 .embed .bl{backdrop-filter:none;background:linear-gradient(#eeece600,#eeece6 55%)}
 </style>
 <script>
+if (new URLSearchParams(location.search).has('site')) document.documentElement.classList.add('site');
 if (new URLSearchParams(location.search).has('embed')) {
   document.documentElement.classList.add('embed');
   // 枠の幅が狭くても、スマホ用の配置ではなく電話の画面そのものを出す

@@ -359,7 +359,7 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !
 /* 確保の残り時間 */
 setInterval(() => { if (!S.holding) return; S.hold--; document.querySelectorAll('[data-clock]').forEach(x => x.textContent = clock()); if (S.hold <= 0) { S.hold = 0; if (S.id[0] === 's') { S.hold = 1200; toast('確保の時間が切れたので、同じ便を確保し直しました'); } else { S.hist = []; go('o09x'); } } }, 1000);
 /* 画面の高さに合わせて縮める */
-const fit = () => { $('#phone').style.zoom = innerWidth > 700 ? Math.min(1, (innerHeight - 48) / 812) : 1; };
+const fit = () => { $('#phone').style.zoom = innerWidth > 700 ? Math.min(1, (innerHeight - (document.documentElement.classList.contains('site') ? 108 : 48)) / 812) : 1; };
 addEventListener('resize', fit); fit();
 const boot = d => { if (d && d.S) { S = d.S; arrived(); draw(); } else jump(location.hash.slice(1) || 'w'); };
 window.claude?.hot?.snapshot?.(() => ({ S }));
