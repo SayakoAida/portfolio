@@ -111,10 +111,13 @@
   .fg-stack > *, .fg .fg-stack > .fg-n { flex: none !important; width: 100% !important; }
   .fg-stack > .fg-pop { width: auto !important; }
   .fg-t.is-line { white-space: pre-wrap; }
+  .fg-subhead > .fg-t:last-child { flex: 0 1 auto !important; }
   .fg-n:not(.fg-slide *) { max-width: 100%; }
   .fg-title { flex-shrink: 1 !important; }
   .fg-section > :first-child > :last-child { display: none !important; }
   .fg-section { gap: 12px !important; }
+  .fg-section > :last-child > * { width: 90px !important; }
+  .fg-legend > * > .fg-t { flex: 0 1 auto !important; min-width: 0; }
   .fg-section > * { flex: 0 1 auto !important; }
   .fg-section > :last-child > :last-child { display: none !important; }
   .fg-title.fg-n { max-width: 100%; }
@@ -136,7 +139,7 @@
   .fg-sizes { display: grid !important; grid-template-columns: 1fr 1fr; row-gap: 32px !important; }
   .fg-swatches { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px !important; }
   .fg-swatches > div { min-height: 140px !important; }
-  .fg-swatches > .fg-rabbit { display: none; }
+  .fg-swatches > .fg-rabbit { display: none !important; }
   /* 自由に置いた部品を、縦に並べる */
   .fg-free { display: flex !important; flex-direction: column; gap: 6px; height: auto !important; padding: 20px; }
   .fg-free > * { position: static !important; width: 100% !important; }

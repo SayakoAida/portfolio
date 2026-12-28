@@ -47,7 +47,7 @@ const name = n.n;
 let reveal = false, delay = 0.1 + (k % 3) * 0.12;
 const parent = p?.n ?? "";
 if (n.l === "H" && n.w >= 900 && !/^(Section header|Title row|Subhead|Stages|Legend|Stages|Row \/|Header row|Index row|Flow|Swatches|Sizes)/.test(name) && !(name === "Group" && /^(Golden|Next)/.test(parent))) cls.push("fg-stack");
-if (n.k !== "t" && /^(Golden|Scope|How|Emotional|Affinity|Index row|Flow|Swatches|Sizes|Panels|Primary|Wordmark|App icon|Analysis matrix|Section header|Title row|Key stat|Gap|Step|Persona \d|Moment|Preview|Legend|Stages|Row$|Icon$)/.test(name)) cls.push(`fg-${name.split(/[ /]/)[0].toLowerCase()}`);
+if (n.k !== "t" && /^(Subhead|Golden|Scope|How|Emotional|Affinity|Index row|Flow|Swatches|Sizes|Panels|Primary|Wordmark|App icon|Analysis matrix|Section header|Title row|Key stat|Gap|Step|Persona \d|Moment|Preview|Legend|Stages|Row$|Icon$)/.test(name)) cls.push(`fg-${name.split(/[ /]/)[0].toLowerCase()}`);
 if (/^(Image \/|App cards|Cards$)/.test(name)) cls.push("fg-free");
 if (n.c === "50%" && n.w === 12) cls.push("fg-dot");
 if (name === "Arrow" && parent === "Flow") cls.push("fg-arrow");
