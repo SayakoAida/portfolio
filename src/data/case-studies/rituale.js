@@ -71,7 +71,7 @@ export default {
     },
     "block": {
       "title": "Guiding Principles",
-      "num": "01",
+      "num": "04",
       "image": "rm5SHOf5SxZALcZzBU86sRhPHk.webp",
       "items": [
         {
@@ -120,7 +120,7 @@ export default {
     "areas": [
       {
         "title": "Token naming",
-        "num": "02",
+        "num": "05",
         "body": {
           "en": "Each token name combines three parts: Element (such as Fill or Line), Tone (such as Brand or Success), and State (such as Selected or Disabled). Naming tokens by role rather than appearance gives designers and developers a shared language.",
           "ja": "トークンの名前は、Element（FillやLineなど）、Tone（BrandやSuccessなど）、State（SelectedやDisabledなど）の3つを組み合わせて付けています。見た目ではなく役割で名付けることで、デザイナーとエンジニアが同じ言葉でやりとりできます。"
@@ -129,7 +129,7 @@ export default {
       },
       {
         "title": "Micro interactions",
-        "num": "03",
+        "num": "06",
         "body": {
           "en": "Each state gives clear feedback. Hover lightens the button and pressed deepens it, so the change shows at a glance.",
           "ja": "どの状態でも、はっきりとした反応を返します。ホバーで色が明るくなり、押すと深い色になるので、変化がひと目で分かります。"
@@ -138,7 +138,7 @@ export default {
       },
       {
         "title": "Colour",
-        "num": "04",
+        "num": "07",
         "body": {
           "en": "Each colour is named by its role, like textPrimary or strokeStrong, and checked against the contrast it needs: 4.5:1 for text, 3:1 for borders and icons. Decorative lines and fills are exempt.",
           "ja": "色は textPrimary や strokeStrong のように役割で名前をつけ、必要なコントラストを確認しています。文字は4.5:1、枠線やアイコンは3:1です。装飾の線や塗りは対象外です。"
@@ -147,7 +147,7 @@ export default {
       },
       {
         "title": "Typography",
-        "num": "05",
+        "num": "08",
         "body": {
           "en": "A type scale on a 1.125 (Major Second) ratio creates a quiet hierarchy. Instrument Serif for headings, Be Vietnam Pro for legible body copy.",
           "ja": "1.125（Major Second）の比率で文字の大きさを段階づけ、控えめな階層を作りました。見出しには Instrument Serif、読みやすい本文には Be Vietnam Pro を使っています。"
@@ -156,7 +156,7 @@ export default {
       },
       {
         "title": "Foundations",
-        "num": "06",
+        "num": "09",
         "body": {
           "en": "Spacing and border radius follow a 4px scale, so layout stays predictable. Shadows appear in only three places: text fields, the Reflect and Grow knob, and the toggle switch knob.",
           "ja": "余白と角の丸みは4pxの単位にそろえ、レイアウトを予測しやすくしました。影は入力欄、Reflect と Grow のつまみ、切り替えスイッチのつまみの3か所だけに使っています。"
@@ -211,7 +211,7 @@ export default {
     "image": "/images/rituale/09-home-annotated.webp",
     "flow": {
       "title": "One foundation across the whole flow",
-      "num": "07",
+      "num": "10",
       "text": {
         "en": "From onboarding to the daily home screen, timer, journal, and adding a habit, every screen is built on the same foundation.",
         "ja": "オンボーディングから、日々のホーム画面、タイマー、ジャーナル、習慣の追加まで、すべての画面で共通のデザインシステムを採用しています。"
@@ -220,7 +220,7 @@ export default {
     },
     "screens": {
       "title": "Every screen in one place",
-      "num": "08",
+      "num": "11",
       "text": {
         "en": "Every screen and state in the prototype, in light and dark. From onboarding to settings, sheets, and dialogs, they share the same tokens and components.",
         "ja": "プロトタイプの全画面と各状態を、ライトモードとダークモードで並べています。オンボーディングから設定画面、シート、ダイアログまで、共通のトークンとコンポーネントを使い、一貫性を持たせました。"
@@ -233,10 +233,10 @@ export default {
     },
     "tryIt": {
       "title": "Try the prototype",
-      "num": "09",
+      "num": "03",
       "text": {
-        "en": "The working prototype is built with the same tokens and components. Try it right here, or open it from the link below.",
-        "ja": "このプロトタイプも、同じトークンとコンポーネントで作っています。この画面で操作するか、下記のリンクからお試しください。"
+        "en": "This working prototype is built with the design system in this case study. Try it right here, or open it in a new tab.",
+        "ja": "このケーススタディで紹介するデザインシステムを使った、実際に動くプロトタイプです。この画面で操作するか、下のリンクから開いてお試しください。"
       },
       "hints": [
         {
@@ -286,7 +286,7 @@ export default {
       "alt": "Rituale app screens"
     },
     "title": "Next Steps",
-    "num": "10",
+    "num": "12",
     "items": [
       {
         "title": {
