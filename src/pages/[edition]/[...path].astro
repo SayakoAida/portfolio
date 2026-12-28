@@ -7,6 +7,7 @@ import About from "../../views/About.astro";
 import Contact from "../../views/Contact.astro";
 import CaseStudy from "../../views/works/CaseStudy.astro";
 import FashionConnect from "../../views/works/FashionConnect.astro";
+import Hitotabi from "../../views/works/Hitotabi.astro";
 import Rituale from "../../views/works/Rituale.astro";
 import TheRow from "../../views/works/TheRow.astro";
 import Thermea from "../../views/works/Thermea.astro";
@@ -29,7 +30,7 @@ const { lang, page } = Astro.props;
 const views = {
   "/": Home, "/works": Works, "/about": About, "/contact": Contact,
   "/works/fashion-connect": FashionConnect, "/works/rituale-concept": Rituale,
-  "/works/the-row": TheRow, "/works/thermea-spa": Thermea,
+  "/works/the-row": TheRow, "/works/hitotabi": Hitotabi, "/works/thermea-spa": Thermea,
 };
 const cases = Object.values(import.meta.glob("../../data/case-studies/*.js", { eager: true })).map((m) => m.default);
 const View = views[page] ?? CaseStudy;

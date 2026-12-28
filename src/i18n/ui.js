@@ -130,7 +130,7 @@ export function localizePath(path, lang, edition = "") {
 // 移行が終わるまで今の Framer サイトにリンクします。ページを作ったらここに足してください。
 const builtPages = [
   "/", "/works", "/about", "/contact",
-  "/works/fashion-connect", "/works/the-row",
+  "/works/fashion-connect", "/works/the-row", "/works/hitotabi",
   "/works/fanink-marina-rave", "/works/nobis", "/works/onigiri-co", "/works/vvm", "/works/thermea-spa", "/works/rituale-concept",
   "/works/hackergal", "/works/vogue-fno-2016", "/works/vogue-fno-2015", "/works/fanink-future-nostalgia", "/works/fanink-facewear", "/works/fanink-psg-capsule", "/works/auth0-illustration",
 ];

@@ -6,6 +6,7 @@
 // ・order: 数字が大きいほど前に並びます
 
 export const projects = [
+  { slug: "hitotabi", path: "/works/hitotabi", title: { en: "Hitotabi", ja: "Hitotabi" }, date: "2026", hero: "/images/hitotabi/home-front.webp", card: "/images/hitotabi/card.webp", thumb: "/images/hitotabi/thumb.webp", uxTag: "Group Flight Booking", cats: ["ux-casestudy", "branding"], desc: { en: "A group booking app that brings flights from different cities into one trip", ja: "出発地のちがう便をひとつの旅行にまとめる、グループ予約アプリ" }, featured: false, ux: true, order: 3, ready: true },
   { slug: "marina-rave", path: "/works/fanink-marina-rave", title: { en: "Marina rave [Fan Ink]", ja: "Marina rave [Fan Ink]" }, date: "2023", hero: "nkIJMNhd9dRgNLR3TAzbnycOKM.webp", thumb: "XYhnaDR5tERO8N5S1mgLXIL4s.webp", cats: ["print-design", "art-direction", "photoshoot", "branding"], desc: { en: "Campaign Art Direction", ja: "キャンペーン撮影のアートディレクション" }, featured: true, ux: false, order: 4, ready: true },
   { slug: "nobis", path: "/works/nobis", title: { en: "Nobis", ja: "Nobis" }, date: "2022 - 2023", hero: "90suSwYxwpdGLka66ech0cwaEdI.webp", thumb: "RZgpRhokCCJ78F20r0xMMdvlEC0.webp", cats: ["print-design", "branding"], desc: { en: "Graphic Design for an Outerwear Brand", ja: "アウターブランドのグラフィックデザイン" }, featured: true, ux: false, order: 3, ready: true },
   { slug: "onigiri", path: "/works/onigiri-co", title: { en: "Onigiri Co.", ja: "Onigiri Co." }, date: "2025 - 2026", hero: "Iqsxg3iYCHXZ9Dsw9rUhXcsXJo.webp", thumb: "wdtx2yLRjpjql7Quk6wPWRxjnXM.webp", cats: ["branding"], desc: { en: "Brand Identity and Marketing Collateral for an Onigiri Shop", ja: "おにぎり店のブランドアイデンティティと販促ツール" }, featured: true, ux: false, order: 2, ready: true },
@@ -34,12 +35,12 @@ export const categories = [
 ];
 
 // Works ページの並び順（Framer と同じく、年の文字の新しい順。同じ年は Framer の CMS の並び順）
-const cmsOrder = ["auth0", "hackergal", "vvm", "fashion-connect", "vogue-fno-2016", "vogue-fno-2015", "future-nostalgia", "facewear", "marina-rave", "psg-capsule", "nobis", "onigiri", "thermea", "rituale", "the-row"];
+const cmsOrder = ["auth0", "hackergal", "vvm", "fashion-connect", "vogue-fno-2016", "vogue-fno-2015", "future-nostalgia", "facewear", "marina-rave", "psg-capsule", "nobis", "onigiri", "hitotabi", "thermea", "rituale", "the-row"];
 export const worksIndex = [...projects].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : cmsOrder.indexOf(a.slug) - cmsOrder.indexOf(b.slug)));
 
 const byOrder = (a, b) => b.order - a.order;
 export const featuredProjects = projects.filter((p) => p.featured && !p.ux).sort(byOrder).slice(0, 4);
-export const uxProjects = projects.filter((p) => p.ux).sort(byOrder).slice(0, 3);
+export const uxProjects = projects.filter((p) => p.ux).sort(byOrder).slice(0, 4);
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 
 // 版（UX用、グラフィック用）ごとの作品の並び。edition が空なら元のサイトの並び

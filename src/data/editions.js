@@ -11,11 +11,11 @@ export const editions = {
     ogImage: "/og-image-ux.jpg",
     ogAlt: "Sayako Aida, UX Designer",
     // トップの大きな画像
-    hero: { slug: "rituale", front: "/images/rituale/hero.webp", back: "/images/rituale/01-hero.webp", frontMobile: "/images/rituale/hero-mobile.webp", labelsBottom: true },
+    hero: { slug: "hitotabi", front: "/images/hitotabi/home-front.webp", back: "/images/hitotabi/home-back.webp", frontMobile: "/images/hitotabi/home-mobile.webp", labelsBottom: true },
     digitalFirst: true, // UX の作品をクライアントワークより先に出す
-    digital: ["thermea", "rituale", "the-row"],
+    digital: ["hitotabi", "thermea", "rituale", "the-row"],
     featured: ["marina-rave", "nobis"],
-    works: ["thermea", "rituale", "the-row", "onigiri", "nobis", "marina-rave", "hackergal", "auth0"],
+    works: ["hitotabi", "thermea", "rituale", "the-row", "onigiri", "nobis", "marina-rave", "hackergal", "auth0"],
     categoryFirst: "ux-casestudy",
     services: ["UX Design", "Accessibility", "Design Systems", "Prototyping", "Branding"],
     servicesCaption: "Clear, accessible, considered.",
@@ -48,9 +48,11 @@ export const editions = {
   graphic: {
     pageTitle: "Sayako Aida | Graphic & Brand Designer",
     worksDescription: "Selected works by Sayako Aida, graphic and brand designer.",
+    // トップの大きな画像は、グラフィックの作品のまま
+    hero: { slug: "fashion-connect", front: "BSPCHMs7d6kTvTcn0jqgyoKPy4.webp", back: "uzYy9yflRZCBAXxmRJYM7heHPY.webp", frontMobile: "CTYu5eHgO9jDv8WbGcYesBnxsT0.webp" },
     featured: ["marina-rave", "nobis", "onigiri", "vvm", "future-nostalgia", "vogue-fno-2016"],
     digital: ["thermea", "rituale"],
-    works: ["marina-rave", "nobis", "onigiri", "vvm", "future-nostalgia", "facewear", "psg-capsule", "vogue-fno-2016", "vogue-fno-2015", "fashion-connect", "hackergal", "auth0", "thermea", "rituale", "the-row"],
+    works: ["marina-rave", "nobis", "onigiri", "vvm", "future-nostalgia", "facewear", "psg-capsule", "vogue-fno-2016", "vogue-fno-2015", "fashion-connect", "hackergal", "auth0", "hitotabi", "thermea", "rituale", "the-row"],
     text: {
       en: {
         "home.intro.lead": "Graphic & Brand Designer with 6+ years of experience.",

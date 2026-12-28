@@ -34,6 +34,18 @@ Framer の今のサイトを元に、Home と Fashion Connect を英語と日本
 英語と日本語は同じファイルに `en:` と `ja:` で並べて書いてあるので、片方だけ直し忘れることが起きにくくなっています。
 レイアウトは1つなので、デザインを変えると両方の言語に反映されます。
 
+## Hitotabi の紹介動画
+
+`public/videos/` に次の名前で置くと、ケーススタディの「01 / Problem」の前に自動で出ます。ファイルがない言語では、動画の場所ごと出ません。
+
+| 言語 | ファイル |
+| --- | --- |
+| 英語 | public/videos/hitotabi-film-en.mp4 |
+| 日本語 | public/videos/hitotabi-film-ja.mp4 |
+
+GitHub に置けるのは1つ100MBまでです。Web用に書き出したものを使ってください。
+触れるモックアップは `public/prototypes/hitotabi/`、文章は `src/data/case-studies/hitotabi.js` です。
+
 ## 新しい作品を足すとき
 
 1. src/data/projects.js に作品を1行足す
