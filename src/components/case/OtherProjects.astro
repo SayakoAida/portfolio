@@ -14,17 +14,19 @@ if (edition) {
   prev = list.at(at - 1);
   nxt = list[(at + 1) % list.length];
 }
+// 日本語版では英語の単語の間がつながる設定なので、作品名はふつうの空白にもどして、カードの幅で折り返す
+const name = (p) => String(tr(p.title, lang)).replace(/\u00a0/g, " ");
 ---
 <section class="other">
   <p class="body">{t("common.otherProject")}</p>
   <div class="other__items">
     <a class="other__item" href={projectHref(prev, lang, edition)}>
       <img src={img(prev.thumb ?? prev.hero, 800)} alt={tr(prev.title, lang)} loading="lazy" style={prev.thumbAt ? `object-position: ${prev.thumbAt}` : undefined} />
-      <span class="other__name h5">{"‹\u00a0" + tr(prev.title, lang)}</span>
+      <span class="other__name h5">{"‹\u00a0" + name(prev)}</span>
     </a>
     <a class="other__item other__item--next" href={projectHref(nxt, lang, edition)}>
       <img src={img(nxt.thumb ?? nxt.hero, 800)} alt={tr(nxt.title, lang)} loading="lazy" style={nxt.thumbAt ? `object-position: ${nxt.thumbAt}` : undefined} />
-      <span class="other__name h5">{tr(nxt.title, lang) + "\u00a0›"}</span>
+      <span class="other__name h5">{name(nxt) + "\u00a0›"}</span>
     </a>
   </div>
 </section>
@@ -34,7 +36,7 @@ if (edition) {
   .other__item { display: flex; flex-direction: column; gap: 30px; width: 214px; }
   .other__item img { display: block; height: 300px; width: 100%; object-fit: cover; transition: opacity 0.2s; }
   .other__item:hover img { opacity: 0.8; }
-  .other__name { display: block; }
+  .other__name { display: block; overflow-wrap: break-word; }
   .other__item--next .other__name { text-align: right; }
   @media (max-width: 809px) { .other__item { width: 150px; } .other__item img { height: 220px; } }
 </style>
