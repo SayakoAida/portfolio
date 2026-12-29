@@ -78,8 +78,8 @@ export default {
     why: {
       title: "Why I chose these problems",
       body: {
-        en: ["A group with different departure cities and accessibility needs is among the most complex scenarios in flight booking. I chose these problems to demonstrate how I bring clarity to an intricate flow.", "This research does not measure demand. I found eight accounts of travelling from different cities, but four came from a search aimed at this very problem."],
-        ja: ["出発地も、必要なサポートもばらばらなグループ旅行は、予約の中でも特に複雑な場面です。その複雑な流れをどう整理するかをケーススタディでまとめるため、これらの課題を選びました。", "需要がどれだけ高いかは、このリサーチだけではわかりません。出発地がちがう人の悩みは8件見つかりましたが、そのうち4件は狙って探した声だからです。"],
+        en: ["A group with different departure cities and accessibility needs is among the most complex scenarios in flight booking. I chose these problems to demonstrate how I bring clarity to an intricate flow.", "This research does not measure demand. I found eight accounts of travelling from different cities, but four came from a search aimed at this very problem.", "Ideally, this would live inside a flight search service that already works well. I shaped it as a standalone app so the case study could also present the interface, the branding and the wider experience."],
+        ja: ["出発地も、必要なサポートもばらばらなグループ旅行は、予約の中でも特に複雑な場面です。その複雑な流れをどう整理するかをケーススタディでまとめるため、これらの課題を選びました。", "需要がどれだけ高いかは、このリサーチだけではわかりません。出発地がちがう人の悩みは8件見つかりましたが、そのうち4件は狙って探した声だからです。", "本来は、すでに検索がうまくできているサービスに組み込みたい機能です。今回は、UIやブランディングなどほかの領域も見せるため、独立したアプリの形にしました。"],
       },
       alt: { en: "A wheelchair on a quiet beach", ja: "静かな浜辺の車椅子" },
     },
