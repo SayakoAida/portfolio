@@ -1058,9 +1058,11 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi :global(.dbr) { display: none; }
     .hi-body { font-size: 15px; }
     .hi-text { font-size: 14px; }
-    .hi-hero__side { top: 86px; }
+    /* スマホの画面の位置。下の名前との間を45pxほど空け、上の2つの言葉はその少し上に置く（画面の低い機種では今までの位置） */
+    .hi-hero { --phones: clamp(160px, calc(max(100svh, 600px) - 114.2vw - 45px), 236px); }
+    .hi-hero__side { top: max(86px, calc(var(--phones) - 94px)); }
     .is-left { left: var(--pad); } .hi-hero__side.is-right { right: var(--pad); }
-    .hi-hero__phones { padding-top: 24vh; }
+    .hi-hero__phones { padding-top: var(--phones); }
     .hi-index ol { grid-template-columns: 1fr; }
     .hi-roles { grid-template-columns: 1fr; row-gap: 28px; --s: 28px; }
     .hi-roles li { flex-direction: row; padding-right: 0; }
