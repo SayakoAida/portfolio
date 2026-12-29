@@ -188,6 +188,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
             </tbody>
           </table>
         </div>
+        <div class="hi-swipe" aria-hidden="true"><i></i></div>
         <p class="hi-note" data-reveal>{pick(research.matrix.note)}</p>
         <ol class="hi-gaps">
           {research.matrix.gaps.map((g, k) => (
@@ -311,6 +312,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
               <g class="hi-graph__face" style="--k:6"><circle cx={80 + 5 * STEP} cy="74" r="29" /><image href={pic("misaki.webp")} x={80 + 5 * STEP - 28} y="46" width="56" height="56" clip-path="url(#hi-fm)" /></g>
             </svg></div>
           </div>
+          <div class="hi-swipe" aria-hidden="true"><i></i></div>
           <p class="hi-journey__legend hi-note"><span><i class="is-misaki"></i>{pick(personas.journey.names)[0]}</span><span><i class="is-kenta"></i>{pick(personas.journey.names)[1]}</span><span>{pick(personas.journey.note)}</span></p>
           <div class="hi-moments">
             {personas.journey.moments.map((m, k) => (
@@ -376,6 +378,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
             </g></svg>
           </div>
         </div>
+        <div class="hi-swipe" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
@@ -516,6 +519,23 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
 
 <script>
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 横に動かせる表や図の印（下の細い線と、右の端のぼかし）
+  document.querySelectorAll<HTMLElement>(".hi-scroll").forEach((box) => {
+    const bar = box.nextElementSibling as HTMLElement;
+    const mark = () => {
+      const { scrollLeft: x, scrollWidth: all, clientWidth: seen } = box;
+      bar.classList.toggle("is-on", all > seen + 2);
+      box.classList.toggle("is-more", x < all - seen - 2);
+      bar.style.setProperty("--size", `${(seen / all) * 100}%`);
+      bar.style.setProperty("--from", `${Math.max(0, Math.min(1 - seen / all, x / all)) * 100}%`);
+    };
+    box.addEventListener("scroll", mark, { passive: true });
+    const watch = new ResizeObserver(mark);
+    watch.observe(box);
+    if (box.firstElementChild) watch.observe(box.firstElementChild);
+    mark();
+  });
 
   // 数字を0から数え上げる。JavaScript が動かないときは、最初から本当の数字が出ている
   document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
@@ -764,6 +784,11 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-split__title .hi-num { font-family: var(--sans); }
   .hi-scroll { overflow-x: auto; scrollbar-width: none; }
   .hi-scroll::-webkit-scrollbar { display: none; }
+  /* 横に続きがあるときだけ出る印。右の端が薄く消え、下の細い線が、今見ているところを示す */
+  .hi-scroll:global(.is-more) { -webkit-mask-image: linear-gradient(to left, transparent, #000 44px); mask-image: linear-gradient(to left, transparent, #000 44px); }
+  .hi-swipe { display: none; position: relative; height: 1px; margin-top: 22px; background: var(--line); }
+  .hi-swipe:global(.is-on) { display: block; }
+  .hi-swipe i { position: absolute; top: -1px; left: var(--from, 0%); width: var(--size, 50%); height: 3px; border-radius: 2px; background: var(--plum); }
   .hi-matrix { width: 100%; min-width: 860px; margin-top: 56px; border-collapse: collapse; }
   .hi-matrix th, .hi-matrix td { padding: 17px 10px; font-weight: 400; font-size: 14px; line-height: 1.4; text-align: center; border-bottom: 1px solid var(--line); }
   .hi-matrix thead td, .hi-matrix thead th { border-bottom-color: var(--plum); vertical-align: bottom; }
@@ -776,7 +801,7 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-dot.is-2 { background: var(--plum); } .hi-dot.is-1 { background: var(--lav); }
   :global(.js) .hi-dot { transform: scale(0); transition: transform 0.45s var(--spring) calc(0.4s + var(--k) * 0.07s); }
   :global(.js) .is-in .hi-dot { transform: none; }
-  .hi-matrix + *, .hi-scroll + .hi-note { margin-top: 20px; max-width: 760px; }
+  .hi-matrix + *, .hi-swipe + .hi-note { margin-top: 20px; max-width: 760px; }
   .hi-gaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: 56px; }
   .hi-scroll ~ .hi-gaps { max-width: none; }
   .hi-gaps li { padding-top: 20px; border-top: 1px solid var(--plum); }
@@ -1077,8 +1102,6 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-split { row-gap: 18px; }
     .hi-stats { row-gap: 48px; }
     .hi-voices figure { min-height: 0; }
-    /* 比較表は横にずらして見る。機能の名前の列だけ左に残す */
-    /* 携帯でも6列すべてを画面の幅に収める（横に動かさなくても Hitotabi の列まで見える） */
     .hi-matrix { min-width: 0; margin-top: 32px; table-layout: fixed; }
     .hi-matrix th, .hi-matrix td { padding: 14px 2px; font-size: 12px; }
     .hi-matrix thead td { width: 36%; }
@@ -1109,10 +1132,12 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     /* 電話の画面は 375px で組んであるので、狭い画面では全体を縮めて見せる */
     .hi-phone.is-live { justify-self: center; }
   }
-  /* 幅のせまい携帯では、会社の名前を縦向きにする */
+  /* 幅のせまい携帯では、比較表を横にずらして見る。機能の名前の列は左に残し、会社の列は2.5列ぶん見せて、続きがあるとわかるようにする */
   @media (max-width: 560px) {
-    .hi-matrix thead span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; line-height: 1.2; white-space: nowrap; }
-    .hi-matrix thead small { display: none; }
+    .hi-matrix { width: calc(240% - 185px); }
+    .hi-matrix thead td { width: 132px; }
+    .hi-matrix tbody th, .hi-matrix thead td { position: sticky; left: 0; z-index: 1; background: var(--sky); }
+    .hi-matrix .is-key > th { background: #c5d9e6; }
   }
   @media (max-width: 430px) { .hi-phone.is-live { zoom: 0.88; } }
   @media (max-width: 375px) { .hi-phone.is-live { zoom: 0.78; } }
