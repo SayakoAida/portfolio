@@ -60,7 +60,7 @@ export default {
     { id: "learnings", title: "Learnings", side: "Learnings" },
   ],
 
-  film: { label: { en: "AI promo video", ja: "AI PV" }, play: { en: "Play", ja: "再生" }, pause: { en: "Pause", ja: "停止" }, sound: { en: "Sound on", ja: "音を出す" }, mute: { en: "Sound off", ja: "音を消す" }, alt: { en: "Hitotabi AI promo video", ja: "HitotabiのAI PV" } },
+  film: { label: { en: "AI promo video, draft", ja: "AI PV（ドラフト）" }, play: { en: "Play", ja: "再生" }, pause: { en: "Pause", ja: "停止" }, sound: { en: "Sound on", ja: "音を出す" }, mute: { en: "Sound off", ja: "音を消す" }, alt: { en: "Hitotabi AI promo video", ja: "HitotabiのAI PV" } },
 
   problem: {
     eyebrow: "01  /  Problem",
