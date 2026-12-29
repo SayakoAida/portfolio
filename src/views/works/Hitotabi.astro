@@ -818,8 +818,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
   .hi-two { background: radial-gradient(120% 100% at 25% 10%, #e8e3da, #d6cfc5 60%, #c9c1b6); overflow: hidden; }
   .hi-two__phones { position: relative; width: min(1446px, 100%); aspect-ratio: 1446 / 964; margin-inline: auto; }
   .hi-two .hi-phone { position: absolute; width: 20.4%; }
-  .hi-two .is-a { left: 28.6%; top: 32%; transform: rotate(-14deg); }
-  .hi-two .is-b { left: 53%; top: 17%; transform: rotate(8deg); }
+  /* 2台を合わせた形が、背景の上下左右の真ん中に来る位置 */
+  .hi-two .is-a { left: 28.6%; top: 24.9%; transform: rotate(-14deg); }
+  .hi-two .is-b { left: 53%; top: 9.9%; transform: rotate(8deg); }
 
   /* ---------- 03 ペルソナ ---------- */
   /* 3つの荷札。上の高さはそろえる */
@@ -1088,9 +1089,9 @@ const sum = (v) => v.reduce((a, b) => a + b, 0);
     .hi-steps { grid-template-columns: 1fr 1fr; }
     .hi-people header { grid-template-columns: 72px 1fr; gap: 16px; }
     .hi-people header img { width: 72px; height: 72px; }
-    .hi-two__phones { aspect-ratio: 1 / 1.05; }
+    .hi-two__phones { aspect-ratio: 1 / 1.2; }
     .hi-two .hi-phone { width: 40%; }
-    .hi-two .is-a { left: 10%; top: 24%; } .hi-two .is-b { left: 52%; top: 13%; }
+    .hi-two .is-a { left: 11%; top: 19.3%; } .hi-two .is-b { left: 53%; top: 9.7%; }
     .hi-row { aspect-ratio: 1 / 0.95; }
     .hi-row .hi-phone { width: 30%; left: 35%; }
     .hi-row .is-tablet { width: 84%; left: -54%; } .hi-row .is-laptop { width: 92%; left: 77%; }
