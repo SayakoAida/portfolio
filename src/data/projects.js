@@ -34,9 +34,10 @@ export const categories = [
   { slug: "ux-casestudy", title: "UX CASE STUDY" },
 ];
 
-// Works ページの並び順（Framer と同じく、年の文字の新しい順。同じ年は Framer の CMS の並び順）
+// Works ページの並び順（Framer と同じく、年の文字の新しい順。同じ年は Framer の CMS の並び順）。worksTop の作品は、年に関係なく一番前に出す
+const worksTop = ["hitotabi"];
 const cmsOrder = ["auth0", "hackergal", "vvm", "fashion-connect", "vogue-fno-2016", "vogue-fno-2015", "future-nostalgia", "facewear", "marina-rave", "psg-capsule", "nobis", "onigiri", "hitotabi", "thermea", "rituale", "the-row"];
-export const worksIndex = [...projects].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : cmsOrder.indexOf(a.slug) - cmsOrder.indexOf(b.slug)));
+export const worksIndex = [...projects].sort((a, b) => worksTop.includes(b.slug) - worksTop.includes(a.slug) || (a.date < b.date ? 1 : a.date > b.date ? -1 : cmsOrder.indexOf(a.slug) - cmsOrder.indexOf(b.slug)));
 
 const byOrder = (a, b) => b.order - a.order;
 export const featuredProjects = projects.filter((p) => p.featured && !p.ux).sort(byOrder).slice(0, 4);
